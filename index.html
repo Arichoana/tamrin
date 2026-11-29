@@ -62,6 +62,15 @@
   .daycard .dt{font-size:13px; font-weight:700; color:var(--txt)} .dchips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
   .dchip{font:inherit; font-size:22px; line-height:1; padding:7px 14px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--txt); cursor:pointer}
   .dchip.on{background:#23361f; border-color:#7fcf6a; color:#e6ffe0; font-weight:700}
+  /* 🗓 سوئیچِ ۳ روزه / ۲ روزه / هفته‌درمیون (آرمان ۲۹.۱۱) */
+  .dmcard{margin:12px 16px 0; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 14px}
+  .dmcard .dt{font-size:13px; font-weight:700; color:var(--txt)}
+  .dmseg{position:relative; display:flex; margin-top:8px; background:#12151b; border:1px solid var(--line); border-radius:999px; padding:3px}
+  .dmseg button{flex:1; position:relative; z-index:1; font:inherit; font-size:13px; font-weight:700; padding:8px 4px; border:0; border-radius:999px; background:transparent; color:var(--mut); cursor:pointer; transition:color .2s}
+  .dmseg button.on{color:#10131a}
+  .dmseg .dmknob{position:absolute; top:3px; bottom:3px; border-radius:999px; background:linear-gradient(135deg,#7fd6f0,#7fcf6a); transition:left .25s ease,width .25s ease; box-shadow:0 2px 8px rgba(0,0,0,.35)}
+  .dmmsg{font-size:12px; color:var(--mut); margin-top:7px; line-height:1.7}
+  .dmmsg button{font:inherit; font-size:11.5px; padding:3px 10px; margin-inline-start:6px; border-radius:999px; border:1px solid #7fd6f0; background:transparent; color:#7fd6f0; cursor:pointer}
   .dmsg{margin-top:8px; font-size:12px; line-height:1.8; color:var(--mut)} .dmsg:empty{display:none}
   .bodycard{margin:12px 16px 0; background:linear-gradient(135deg,#1d1630,#15121f); border:1px solid #4b3a7a; border-radius:14px; padding:12px 14px}
   .bodycard .bt{font-size:13px; font-weight:700; color:#c9b6ff} .bodycard .bs{font-size:11.5px; color:var(--mut); margin-top:3px; line-height:1.7}
@@ -100,6 +109,7 @@
   .tvwrap video{display:none}
   .tvover{position:absolute; inset:0; z-index:5; display:none; touch-action:none}
   .tvwrap.fs .tvover{display:block}
+  .tvwrap.yt .tvover,.tvwrap.yt .tvhint{display:none!important}   /* آیفون: لایه‌ی سواپ جلوی دکمه‌ی پخشِ یوتیوب رو می‌گرفت (مکری پخش نمی‌شد) */
   .tvctrl{position:absolute; left:0; right:0; bottom:0; z-index:6; display:none; align-items:center; justify-content:center; gap:8px; padding:14px 12px 18px; background:linear-gradient(transparent,rgba(0,0,0,.82))}
   .tvwrap.fs .tvctrl.show{display:flex}
   .tvctrl button{background:rgba(255,255,255,.17); border:none; color:#fff; font-family:inherit; font-size:20px; line-height:1; padding:9px 16px; border-radius:12px; cursor:pointer}
@@ -362,6 +372,7 @@
       <span class="serbtns"><button class="serbtn" id="serPrev" type="button">📚 سری‌های قبلی</button><button class="serbtn ai" id="serAI" type="button">🤖 سریِ بعد با AI</button></span></div>
   </div>
 
+  <div class="dmcard" id="dmcard"><div class="dt">🗓 برنامه‌ی هفته</div><div class="dmseg" id="dmseg"></div><div class="dmmsg" id="dmmsg"></div></div>
   <div class="daycard" id="daycard"><div class="dt">📝 امروز</div><div class="dchips"></div><div class="dmsg"></div></div>
   <div class="bodycard" id="bodycard">
     <div class="bt">📸 تحلیلِ بدن با AI</div>
@@ -715,7 +726,21 @@ if(SERIES[ACTIVE].travel){
     h.appendChild(b);
   });
 }
-const DATA=SERIES[ACTIVE].data;
+// 🗓 حالتِ ۲ روزه (آرمان ۲۹.۱۱: «یکشنبه‌ها حوصلم نمیاد… پا رو پخش کنم تو اون دو روز»).
+// bf_days: '3' = سه روزه (پیش‌فرض) · '2' = دو روزه · 'a0'/'a1' = هفته‌درمیون (۲ روزه تو هفته‌هایی که زوج/فردِ wkIdx با رقمش جوره).
+// برنامه‌ی سه روزه دست نمی‌خوره: فقط یه کپیِ نمایشی ساخته می‌شه. آی‌دیِ حرکت‌ها همونه → رکوردها، روند و چرخشِ هفته‌درمیونِ حرکت‌ها همون می‌مونه.
+const DAYMODE=(function(){ let v='3'; try{ v=localStorage.getItem('bf_days')||'3'; }catch(e){} return /^(3|2|a0|a1)$/.test(v)?v:'3'; })();
+const WKI=Math.floor((new Date(today())-new Date('2026-09-14'))/604800000);   // همون شمارشِ هفته‌ی wkIdx (دوشنبه تا یکشنبه)
+const TWO=!SERIES[ACTIVE].travel && (DAYMODE==='2' || (DAYMODE[0]==='a' && (((WKI%2)+2)%2)===(+DAYMODE[1])));
+const TWO_ADD={push:[],pull:[]};                                             // آی‌دیِ حرکت‌های پا/شکم که به هر روز اضافه شدن
+function split2(D){
+  const tag=e=>(e.mus||'')+' '+e.n, isCore=e=>/شکم|کُر|پلانک/.test(tag(e));
+  const L=D.legs||[], main=L.filter(e=>!OPTRX.test(tag(e))), core=L.filter(isCore), side=L.filter(e=>OPTRX.test(tag(e))&&!isCore(e));
+  const A=main.slice(0,2).concat(core.slice(0,1)), B=main.slice(2,4).concat(core.slice(1,2));   // Push: پرس پا + جلو پا + کرانچ · Pull: پشت پا + ددلیفت رومانیایی + پلانک
+  const xa=[], xb=[]; main.slice(4).concat(side).forEach((e,i)=>(i%2?xa:xb).push(e));        // بقیه (هیپ‌تراست، ساق، داخل/خارج ران) → «اگه وقت داشتی»
+  TWO_ADD.push=A.map(e=>e.id); TWO_ADD.pull=B.map(e=>e.id);
+  return {push:(D.push||[]).concat(A,xa), pull:(D.pull||[]).concat(B,xb), legs:[]}; }
+const DATA=TWO?split2(SERIES[ACTIVE].data):SERIES[ACTIVE].data;
 // ⚡/🌿 حالتِ سری ۱۰۲: تو حالتِ فشرده، طرح و استراحتِ فشرده (schemeX/restX) جای عادی می‌شینه.
 const MODE102X=(function(){ var x=false; try{ x=localStorage.getItem('bf_mode102')==='x'; }catch(e){} return ACTIVE===102&&x; })();
 if(MODE102X) ['push','pull','legs'].forEach(d=>DATA[d].forEach(e=>{ if(e.schemeX)e.scheme=e.schemeX; if(e.restX)e.rest=e.restX; }));
@@ -733,11 +758,12 @@ if(localStorage.getItem('bf_serblock')!==''+ACTIVE){ localStorage.setItem('bf_se
   if(S){ e.scheme=S.sets+(S.reps?' '+S.reps:'')+' · '+S.how; e.rest=S.rest; } }));
 if(!SERIES[ACTIVE].travel){ (function(){
   const st=COACH.st, k=COACH.k, gap=COACH.gap, NM={push:'🟠 Push',pull:'🔵 Pull',legs:'🟢 Legs'};
-  let nxt='push', old='9999'; ['push','pull','legs'].forEach(d=>{ const v=localStorage.getItem('bf_sessdate_'+d)||'0000'; if(v<old){ old=v; nxt=d; } });   // نوبتِ امروز = روزی که از همه دیرتر زده شده
+  let nxt='push', old='9999'; (TWO?['push','pull']:['push','pull','legs']).forEach(d=>{ const v=localStorage.getItem('bf_sessdate_'+d)||'0000'; if(v<old){ old=v; nxt=d; } });   // نوبتِ امروز = روزی که از همه دیرتر زده شده
   const why=gap===null?'هنوز جلسه‌ای ثبت نشده':(gap>=CO_BREAK?faNum(gap)+' روزه باشگاه نرفتی':'آخرین باشگاه: '+(gap===1?'دیروز':faNum(gap)+' روز پیش'));
   const left=st==='light'?(CO_LIGHT+CO_BUILD-k):(st==='build'?(CO_LIGHT+CO_BUILD-Math.min(k,CO_LIGHT+CO_BUILD-1)):0);
   let dots=''; for(let i=0;i<CO_LIGHT+CO_BUILD;i++) dots+=(i<Math.min(k,CO_LIGHT+CO_BUILD)?'●':'○');
-  const sh=d=>SHORT?('<br>⏱ <b>کوتاه: '+(d==='legs'?'۳ حرکتِ پا + ۲ شکم':faNum(SHORT_N)+' حرکت')+' × ۲ ست، حدود ۳۰ دقیقه.</b> بقیه‌ی حرکت‌ها پایینِ صفحه زیرِ «اگه وقت داشتی»ن.'):'';
+  const two=d=>(TWO&&TWO_ADD[d]&&TWO_ADD[d].length)?('<br>🗓 <b>۲ روزه:</b> '+DATA[d].filter(e=>TWO_ADD[d].indexOf(e.id)>=0).map(e=>e.n).join(' + ')+' اومده تهِ همین روز. یکشنبه آزاده.'):'';
+  const sh=d=>(SHORT?('<br>⏱ <b>کوتاه: '+(d==='legs'?'۳ حرکتِ پا + ۲ شکم':(TWO&&TWO_ADD[d]&&TWO_ADD[d].length?faNum(SHORT_N)+' حرکت + '+faNum(TWO_ADD[d].length)+' حرکتِ پا/شکم':faNum(SHORT_N)+' حرکت'))+' × ۲ ست، حدود '+(TWO&&d!=='legs'?'۴۵':'۳۰')+' دقیقه.</b> بقیه‌ی حرکت‌ها پایینِ صفحه زیرِ «اگه وقت داشتی»ن.'):'')+two(d);
   const top=(st==='light'?'🩹 <b>امروز: سبک.</b> '+why+'. از هر حرکت ۲ ست، با وزنه‌ای که روی کارتش نوشته (🎯). هیچ ستی تا ناتوانی نه.'
            :st==='build'?'🔁 <b>امروز: برگشت.</b> '+why+'. '+(SHORT?'۲':'۳')+' ست، با وزنه‌ی 🎯 روی هر کارت. ۲ تکرار ذخیره.'
            :(SHORT?'📈 <b>امروز: عادی.</b> '+why+'. ۲ ست با وزنه‌ی 🎯؛ ستِ دوم تا جایی که دیگه نتونی. همه رو کامل زدی؟ دفعه‌ی بعد خودش وزنه رو می‌بره بالا.'
@@ -837,8 +863,8 @@ function card(e){
   </div>`;
 }
 // ⏱ انتخابِ حالتِ کوتاه. روزِ پا = ۳ حرکتِ پا (دستگاهی و سریع: پرس، جلو پا، پشت پا) + ۲ شکم (آرمان ۲۶.۱۰: «روز پا کمتر بشه و با دو تا شکم عالی»).
-function shortPick(day){ const L=DATA[day], main=L.filter(e=>!OPTRX.test((e.mus||'')+' '+e.n));
-  if(day!=='legs') return (main.length?main:L).slice(0,SHORT_N).map(e=>e.id);
+function shortPick(day){ const add=(TWO&&TWO_ADD[day])||[], L=DATA[day].filter(e=>add.indexOf(e.id)<0), main=L.filter(e=>!OPTRX.test((e.mus||'')+' '+e.n));
+  if(day!=='legs') return (main.length?main:L).slice(0,SHORT_N).map(e=>e.id).concat(add);   // ۲ روزه: ۴ حرکتِ همون روز + حرکت‌های پا/شکمِ اضافه‌شده
   let legs=['legs1','legs2','legs3'].filter(id=>L.some(e=>e.id===id)); if(legs.length<3) legs=main.slice(0,3).map(e=>e.id);
   const core=L.filter(e=>/شکم|کُر|پلانک/.test((e.mus||'')+' '+e.n)).slice(0,2).map(e=>e.id);
   return legs.concat(core); }
@@ -971,6 +997,10 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
 }));
 (function(){ const sv=localStorage.getItem('ui_tab'), t=sv&&document.querySelector('.tab[data-day="'+sv+'"]');   // بازگردانیِ آخرین تبِ فعال بعدِ رفرش (بی‌اسکرول)
   if(t){ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on')); document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on')); t.classList.add('on'); const p=document.getElementById(sv); if(p)p.classList.add('on'); } })();
+// 🗓 ۲ روزه: تبِ Legs قایم می‌شه (حرکت‌هاش رفتن تو Push و Pull). اگه رو Legs بودی → Push.
+if(TWO){ (function(){ const lt=document.querySelector('.tab[data-day="legs"]'); if(!lt) return; lt.style.display='none';
+  if(lt.classList.contains('on')){ lt.classList.remove('on'); document.getElementById('legs').classList.remove('on');
+    const pt=document.querySelector('.tab[data-day="push"]'); pt.classList.add('on'); document.getElementById('push').classList.add('on'); } })(); }
 
 // weight/rep log + live targets
 document.querySelectorAll('input[data-k]').forEach(inp=>{
@@ -1615,7 +1645,8 @@ const API='https://tamrin-api.arichoana.workers.dev', APPKEY='bfk-arman-7q2m9x4t
  const CH=[
   {n:'ایران اینترنشنال',c:'📰 خبر · ۲۴/۷',m:'hls',url:'https://hlspackager.akamaized.net/live/DB/IRAN_INTERNATIONAL/HLS/IRAN_INTERNATIONAL.m3u8',fb:'https://www.youtube.com/channel/UCat6bC0Wrqq9Bcq7EkH_yQw/live'},   // ۱۱.۱۱: امبدِ یوتیوب رو آیفونِ آرمان پخش نمی‌کرد → استریمِ مستقیم
   {n:'رادیو فردا',c:'📻 رادیو · خبر و موسیقی · زنده',m:'hls',url:'https://rferl-ingest.akamaized.net/hls/live/2121659/axia21/master.m3u8',fb:'https://www.radiofarda.com/live/audio/80'},
-  {n:'دکتر آذرخش مکری',c:'🧠 سخنرانی · هر بار یه ویدیوی رندوم',m:'ytrand',list:'UULFcjn40kF25PEYNlmS8_3hdQ',max:100},
+  {n:'دکتر آذرخش مکری',c:'🧠 سخنرانی · هر بار یه ویدیوی رندوم',m:'ytrand',file:'yt_mokri.json'},   // ۲۹.۱۱: لیستِ ثابتِ ۴۶۲ سخنرانیِ بلند (قبلاً videoseries بود و رو آیفون پخش نمی‌شد)
+  {n:'ویدیوهای این هفته',c:'🎲 آرش اعلایی · مریم صادقی (AI) · من زئوس هستم — یه ویدیوی رندوم از ۷ روزِ اخیر',m:'ytweek',ids:['UCS0DKBnrqNadljxEuQ6QZqA','UCUxmjSBn7Blx6eWpeC0I4xQ','UCc3NKJ97DxmkyY41ZvEenxw']},   // آرمان ۲۹.۱۱
   {n:'انقلابِ ملیِ ایران',c:'📢 صدای انقلابِ ملی · پیام‌های شاهزاده رضا پهلوی',m:'hls',url:'https://hls.irannrtv.live/hls/stream.m3u8',fb:'https://iranopasmigirim.com/fa/iran-national-revolution-tv'},
   {n:'کافه فیلم',c:'🎬 فیلم و سریال · ۲۴/۷',m:'hls',url:'https://cafefhls.wns.live/hls/stream.m3u8',fb:'https://cafefilm.wns.live/'},
   {n:'پرشیانا جونیور',c:'🧸 کارتونِ دوبله · مخصوصِ بچه‌ها',m:'hls',url:'https://junhls.persiana.live/hls/stream.m3u8',fb:'https://www.persianagroup.tv/live.html?ch=junior'},
@@ -1695,8 +1726,8 @@ const API='https://tamrin-api.arichoana.workers.dev', APPKEY='bfk-arman-7q2m9x4t
  let curCh=null, curBtn=null, stallI=null, stallN=0, lastCT=0, healN=0;         // 🩺 خوددرمانیِ پخشِ یخ‌زده
  function ensureHls(){ if(window.Hls) return Promise.resolve(true); if(hlsP) return hlsP;   // hls.js فقط اولین بارِ TV لود می‌شه
    hlsP=new Promise(res=>{ const s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js'; s.onload=()=>res(true); s.onerror=()=>res(false); document.head.appendChild(s); }); return hlsP; }
- function showFrame(){ vid.style.display='none'; fr.style.display='block'; }
- function showVid(){ fr.style.display='none'; vid.style.display='block'; }
+ function showFrame(){ vid.style.display='none'; fr.style.display='block'; wrap.classList.add('yt'); }   // ۲۹.۱۱: یوتیوب → لایه‌ی سواپ برداشته می‌شه تا دکمه‌ی پخشِ خودِ یوتیوب رو آیفون زده شه
+ function showVid(){ fr.style.display='none'; vid.style.display='block'; wrap.classList.remove('yt'); }
  function killHls(){ if(hls){ try{hls.destroy()}catch(e){} hls=null; } try{ vid.pause(); vid.removeAttribute('src'); vid.load(); }catch(e){} }
  const canNative=!!(wrap.requestFullscreen || wrap.webkitRequestFullscreen);   // آیفون‌سافاری: false (فقط <video> رو تمام‌صفحه می‌کنه، نه div)
  const forcePseudo=()=>{ try{ return localStorage.getItem('ui_tvpseudo')==='1'; }catch(e){ return false; } };   // سوییچِ مخفی: تمام‌صفحه‌ی داخلِ صفحه رو زوری کن
@@ -1739,8 +1770,21 @@ const API='https://tamrin-api.arichoana.workers.dev', APPKEY='bfk-arman-7q2m9x4t
    stopStall(); if(ch!==curCh) healN=0; curCh=ch; curBtn=b;                     // کانالِ نو → شمارنده‌ی درمان از نو
    wrap.classList.add('on'); bar.classList.add('on'); wrap.scrollIntoView({behavior:'smooth',block:'nearest'});
    killHls(); clearTimeout(wd); fbBtn.style.display='none'; fbBtn.textContent='▶ پلیرِ اصلی'; curFb=null; fr.src='about:blank'; const tc=b.querySelector('.tc');
-   if(ch.m==='ytrand'){ showFrame(); const k=1+Math.floor(Math.random()*(ch.max||50));   // 🎲 یه ویدیوی رندوم از ویدیوهای بلندِ کانال (لیستِ UULF = بدونِ شورتس)
-     fr.src='https://www.youtube-nocookie.com/embed/videoseries?list='+ch.list+'&index='+k+'&autoplay=1&playsinline=1&rel=0'; tc.textContent=ch.c; return; }
+   if(ch.m==='ytrand'||ch.m==='ytweek'){ showFrame(); tc.textContent='🎲 در حالِ انتخابِ ویدیو…';   // 🎲 یه ویدیوی مشخص (نه پلی‌لیست) — رو آیفون مطمئن‌تره
+     try{
+       let L;
+       if(ch.m==='ytrand') L=await (await fetch(ch.file)).json();
+       else { const d=await (await fetch(API+'/ytweek?ch='+ch.ids.join(','))).json(); L=(d&&d.items)||[]; }   // Worker: RSS خودِ یوتیوب، بدونِ شورتس، کش ۳۰ دقیقه
+       if(curCh!==ch) return;                                                     // وسطِ کار کانال عوض شد
+       if(!L||!L.length){ tc.textContent='😕 ویدیویی پیدا نشد — دوباره بزن'; return; }
+       let pool=L;
+       if(ch.m==='ytweek'){ const cs=[...new Set(L.map(x=>x.c))]; const c=cs[Math.floor(Math.random()*cs.length)]; pool=L.filter(x=>x.c===c); }   // اول کانالِ رندوم، بعد ویدیو — کانالِ پرکار همه رو نگیره
+       let x=pool[Math.floor(Math.random()*pool.length)]; if(pool.length>1&&x.v===ch._last) x=pool.find(y=>y.v!==ch._last)||x; ch._last=x.v;
+       fr.src='https://www.youtube-nocookie.com/embed/'+x.v+'?autoplay=1&playsinline=1&rel=0';
+       const ttl=(x.c?x.c.replace(/\s*\(.*$/,'')+' · ':'')+(x.t||''); tc.textContent=ttl.length>80?ttl.slice(0,78)+'…':ttl;
+       curFb='https://www.youtube.com/watch?v='+x.v; fbBtn.href=curFb; fbBtn.textContent='▶ پخش نشد؟ تو یوتیوب'; fbBtn.style.display='inline-block';   // همیشه راهِ یه‌ضربه‌ای به اپِ یوتیوب
+     }catch(e){ tc.textContent='❌ نت وصل نشد — دوباره بزن'; }
+     return; }
    if(ch.m==='site'){ showFrame(); fr.src=ch.url; return; }
    if(ch.m==='hls'){ showVid(); tc.textContent='⏳ در حالِ اتصال…'; curFb=ch.fb||null; fbBtn.href=curFb||'#';   // استریمِ مستقیم با hls.js
      // 🔇 آرمان ۱۱.۱۱: «کانال عوض می‌کنم یهو صدا موت می‌شه» — قبلاً اگه play() رد می‌شد بی‌صدا می‌شد و دیگه هیچ‌وقت صدا برنمی‌گشت.
@@ -1998,6 +2042,30 @@ if(!SERIES[ACTIVE].travel&&(COACH.st!=='normal'||SHORT)) document.querySelectorA
   b.textContent=SHORT?'⏱ کوتاه (۴×۲) — بزن: کامل':'📋 کامل — بزن: کوتاه (۴×۲)';
   b.style.cssText='margin-inline-start:8px;padding:4px 10px;border-radius:999px;border:1px solid #ffcf7a;background:transparent;color:#ffcf7a;font:inherit;font-size:11.5px;cursor:pointer';
   b.onclick=function(){ localStorage.setItem('bf_short',SHORT?'0':'1'); location.reload(); }; sr.appendChild(b); })();
+// 🗓 سوئیچِ برنامه‌ی هفته: ۳ روزه / ۲ روزه / هفته‌درمیون (آرمان ۲۹.۱۱). فقط bf_days عوض می‌شه؛ برنامه و رکوردها دست نمی‌خورن.
+(function(){ const seg=document.getElementById('dmseg'), msg=document.getElementById('dmmsg'), card=document.getElementById('dmcard'); if(!seg) return;
+  if(SERIES[ACTIVE].travel){ card.style.display='none'; return; }
+  const par=((WKI%2)+2)%2, cur=DAYMODE[0]==='a'?'a':DAYMODE;
+  const OPT=[['3','۳ روزه'],['2','۲ روزه'],['a','هفته‌درمیون']];
+  seg.innerHTML='<span class="dmknob"></span>'+OPT.map(o=>'<button type="button" data-v="'+o[0]+'"'+(o[0]===cur?' class="on"':'')+'>'+o[1]+'</button>').join('');
+  const knob=seg.querySelector('.dmknob');
+  function place(b){ if(!b) return; knob.style.left=b.offsetLeft+'px'; knob.style.width=b.offsetWidth+'px'; }
+  const names=d=>DATA[d].filter(e=>TWO_ADD[d].indexOf(e.id)>=0).map(e=>e.n).join('، ');
+  const keep='<br>🔒 رکوردها، روندِ وزنه‌ها و چرخشِ هفتگیِ حرکت‌ها تو هر سه حالت سرِ جاشونه.';
+  let m;
+  if(cur==='3') m='🟠 Push · 🔵 Pull · 🟢 Legs — هر کدوم یه روز.';
+  else if(TWO) m='🟠 Push + '+names('push')+'<br>🔵 Pull + '+names('pull')+'<br>تبِ Legs قایمه؛ ساق و داخل/خارج ران زیرِ «اگه وقت داشتی»ن.';
+  else m='این هفته ۳ روزه‌ست (Push · Pull · Legs).';
+  if(cur==='a') m='📅 این هفته: <b>'+(TWO?'۲ روزه':'۳ روزه')+'</b> · هفته‌ی بعد: '+(TWO?'۳ روزه':'۲ روزه')+' <button type="button" id="dmflip">🔁 جابه‌جا</button><br>'+m+'<br>هفته = دوشنبه تا یکشنبه.';
+  msg.innerHTML=m+keep;
+  place(seg.querySelector('button.on')); requestAnimationFrame(()=>place(seg.querySelector('button.on'))); setTimeout(()=>place(seg.querySelector('button.on')),400);   // فونت دیر برسه، اندازه عوض می‌شه
+  window.addEventListener('resize',()=>place(seg.querySelector('button.on')));
+  function setMode(v){ try{ localStorage.setItem('bf_days',v); }catch(e){} msg.textContent='⏳ برنامه عوض شد، صفحه تازه می‌شه…'; setTimeout(()=>location.reload(),700); }   // تأخیر: سینک فرصت کنه بفرسته
+  seg.addEventListener('click',ev=>{ const b=ev.target.closest('button[data-v]'); if(!b) return; const v=b.dataset.v; if(v===cur) return;
+    seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); place(b);
+    setMode(v==='a'?('a'+par):v); });                                        // هفته‌درمیون: از همین هفته ۲ روزه شروع می‌شه
+  const fl=document.getElementById('dmflip'); if(fl) fl.addEventListener('click',()=>setMode(DAYMODE==='a0'?'a1':'a0'));
+})();
 // 📲 نصب روی گوشی: سرویس‌ورکرِ ساده (همیشه اول شبکه، آپدیت‌ها فوری) — شرطِ دکمه‌ی «نصب» تو کروم/اندروید.
 if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 </script>
