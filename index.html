@@ -971,12 +971,26 @@ Object.keys(META).forEach(id=>{ if(META[id].swap) applyVariant(id, wantAlt(id), 
   function paint(){ b.textContent=on?'↩️ برگرد به این هفته':'👀 ببین هفته‌ی بعد چیه';
     b.style.cssText='margin-inline-start:8px;padding:4px 10px;border-radius:999px;border:1px solid #b7a3ff;background:transparent;color:#b7a3ff;font:inherit;font-size:11.5px;cursor:pointer';
     note.style.display=on?'block':'none'; }
-  b.onclick=function(){ on=!on;
+  // 🛡️ آرمان ۰۶.۱۲: «کلاً حرکت‌ها عوض شده بود، انگار حرکت‌های هفته‌ی بعد رو می‌ذاشت» — یه تپِ اتفاقی روی همین دکمه.
+  // حالا: نوارِ ثابتِ بالای صفحه (هر جا اسکرول کنی دیده می‌شه) + برچسبِ «👀 هفته‌ی بعد» روی هر کارت
+  // + خودش برمی‌گرده: بعد از ۶۰ ثانیه، یا وقتی از اپ می‌ری بیرون.
+  const bar=document.createElement('div'); bar.id='pvbar';
+  bar.style.cssText='display:none;position:fixed;top:0;left:0;right:0;z-index:98;padding:8px 12px;background:#3a2470;color:#fff;font-size:13px;line-height:1.8;text-align:center;font-family:inherit;box-shadow:0 3px 14px rgba(0,0,0,.5)';
+  bar.innerHTML='👀 این برنامه‌ی <b>هفته‌ی بعده</b>، فقط برای دیدن (ثبت قفله) <button type="button" style="margin-inline-start:8px;padding:3px 12px;border-radius:999px;border:1px solid #fff;background:transparent;color:#fff;font:inherit;cursor:pointer">↩️ برگرد به این هفته</button>';
+  let tmr=0;
+  function set(v){ on=v; clearTimeout(tmr);
     Object.keys(META).forEach(id=>{ if(!META[id].swap) return;
       applyVariant(id, on?!autoAlt():wantAlt(id), false);
-      const card=document.getElementById('ex-'+id); if(card) card.querySelectorAll('input').forEach(i=>{ i.disabled=on; }); });
-    paint(); };
-  sr.appendChild(b); sr.parentNode.insertBefore(note, sr.nextSibling); paint();
+      const card=document.getElementById('ex-'+id); if(!card) return;
+      card.querySelectorAll('input').forEach(i=>{ i.disabled=on; });
+      card.style.outline=on?'2px dashed #b7a3ff':'';
+      if(on){ const nm=card.querySelector('.name'); if(nm) nm.insertAdjacentHTML('beforeend','<span class="pvtag" style="margin-inline-start:6px;padding:1px 7px;border-radius:999px;background:#3a2470;color:#e3d9ff;font-size:11px;font-weight:700">👀 هفته‌ی بعد</span>'); } });
+    bar.style.display=on?'block':'none'; paint();
+    if(on) tmr=setTimeout(function(){ if(on) set(false); },60000); }
+  b.onclick=function(){ set(!on); };
+  bar.querySelector('button').onclick=function(){ set(false); };
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden'&&on) set(false); });
+  sr.appendChild(b); sr.parentNode.insertBefore(note, sr.nextSibling); document.body.appendChild(bar); paint();
 })();
 
 // 🎬 پاپ‌آپِ گیفِ حرکاتِ جایگزین
