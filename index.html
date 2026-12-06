@@ -615,7 +615,8 @@ function gymLog(add){ const T=today(); let L=[]; try{ L=JSON.parse(localStorage.
   const i=L.indexOf(T); if(add&&i<0) L.push(T); else if(!add&&i>=0) L.splice(i,1); else return;
   if(L.length>400) L=L.slice(-400); localStorage.setItem('bf_gymlog',JSON.stringify(L)); }
 function blockSessions(){ const bs=localStorage.getItem('bf_blockstart')||today(); return gymDays().filter(d=>d>=bs).length; }
-function blockDue(){ const bs=localStorage.getItem('bf_blockstart')||today(), n=blockSessions(); return n>=CO_ROT || (dDiff(bs,today())>=56 && n>=12); }
+// ⏰ چرخش فقط با جلسه‌های روزهای قبل حساب می‌شه، نه امروز: وسطِ تمرین (بعد از اولین تیک + یه رفرش) برنامه نباید یهو عوض شه (آرمان ۰۶.۱۲).
+function blockDue(){ const T=today(), bs=localStorage.getItem('bf_blockstart')||T, n=gymDays().filter(d=>d>=bs&&d<T).length; return n>=CO_ROT || (dDiff(bs,T)>=56 && n>=12); }
 function isBig(e){ return e.mode==='pyr' || /۱۲۰/.test(e.rest0||e.rest||''); }
 function stageScheme(e,st){ const big=isBig(e), sec=e.unit==='s';
   if(st==='light') return {sets:'۲ ست', reps:sec?'':(big?'× ۱۲':'× ۱۵'), how:'آخرِ هر ست حس کنی ۳ تا دیگه هم می‌تونستی', rest:big?'۹۰ ثانیه':'۶۰ ثانیه'};
@@ -762,7 +763,7 @@ if(!SERIES[ACTIVE].travel){ (function(){
   const why=gap===null?'هنوز جلسه‌ای ثبت نشده':(gap>=CO_BREAK?faNum(gap)+' روزه باشگاه نرفتی':'آخرین باشگاه: '+(gap===1?'دیروز':faNum(gap)+' روز پیش'));
   const left=st==='light'?(CO_LIGHT+CO_BUILD-k):(st==='build'?(CO_LIGHT+CO_BUILD-Math.min(k,CO_LIGHT+CO_BUILD-1)):0);
   let dots=''; for(let i=0;i<CO_LIGHT+CO_BUILD;i++) dots+=(i<Math.min(k,CO_LIGHT+CO_BUILD)?'●':'○');
-  const two=d=>(TWO&&TWO_ADD[d]&&TWO_ADD[d].length)?('<br>🗓 <b>۲ روزه:</b> '+DATA[d].filter(e=>TWO_ADD[d].indexOf(e.id)>=0).map(e=>e.n).join(' + ')+' اومده تهِ همین روز. یکشنبه آزاده.'):'';
+  const two=d=>(TWO&&TWO_ADD[d]&&TWO_ADD[d].length)?('<br>🗓 <b>۲ روزه:</b> '+DATA[d].filter(e=>TWO_ADD[d].indexOf(e.id)>=0).map(e=>'<span class="twonm" data-id="'+e.id+'">'+e.n+'</span>').join(' + ')+' اومده تهِ همین روز. یکشنبه آزاده.'):'';
   const sh=d=>(SHORT?('<br>⏱ <b>کوتاه: '+(d==='legs'?'۳ حرکتِ پا + ۲ شکم':(TWO&&TWO_ADD[d]&&TWO_ADD[d].length?faNum(SHORT_N)+' حرکت + '+faNum(TWO_ADD[d].length)+' حرکتِ پا/شکم':faNum(SHORT_N)+' حرکت'))+' × ۲ ست، حدود '+(TWO&&d!=='legs'?'۴۵':'۳۰')+' دقیقه.</b> بقیه‌ی حرکت‌ها پایینِ صفحه زیرِ «اگه وقت داشتی»ن.'):'')+two(d);
   const top=(st==='light'?'🩹 <b>امروز: سبک.</b> '+why+'. از هر حرکت ۲ ست، با وزنه‌ای که روی کارتش نوشته (🎯). هیچ ستی تا ناتوانی نه.'
            :st==='build'?'🔁 <b>امروز: برگشت.</b> '+why+'. '+(SHORT?'۲':'۳')+' ست، با وزنه‌ی 🎯 روی هر کارت. ۲ تکرار ذخیره.'
@@ -847,7 +848,7 @@ function card(e){
       <div class="badges"><span class="b zone">${e.zone}</span><span class="b mus">${e.mus}</span>${mb}</div>
       <div class="sr">${e.scheme} <span class="rest">· استراحت ${e.rest}</span></div>
       ${e.swap?'<div class="swapwk" id="swapwk-'+e.id+'"></div><button class="swapbtn" data-id="'+e.id+'" type="button">🔁 عوض کن با «'+e.swap.n+'»</button>':''}
-      ${(e.adv||e.tip)?'<div class="howto">🧭 <b>چطوری بزنم:</b> '+[e.adv,e.tip].filter(Boolean).join(' ')+'</div>':''}
+      <div class="howto"${(e.adv||e.tip)?'':' style="display:none"'}>🧭 <b>چطوری بزنم:</b> <span class="howtxt">${[e.adv,e.tip].filter(Boolean).join(' ')}</span></div>
       <details class="info"><summary>ℹ️ کدوم دستگاه · اگه شلوغ بود (بزن تا باز شه)</summary>
       ${e.why?'<div class="why">💡 '+e.why+'</div>':''}
       <div class="deline">🏷️ دستگاه: <b>${e.de}</b>${e.alt?'<br>🔁 شلوغ بود؟ '+altify(e.alt):''}</div>
@@ -934,8 +935,16 @@ function applyVariant(id,useAlt,persist){
   card.querySelector('.deline').innerHTML=sw
     ?'🏷️ دستگاه: <b>'+cur.de+'</b> <span class="swaphint">(جایگزینِ '+e.n+')</span>'
     :'🏷️ دستگاه: <b>'+e.de+'</b>'+(e.alt?'<br>🔁 شلوغ بود؟ '+altify(e.alt):'');
-  const advBox=card.querySelector('details.adv'), at=(cur.adv||'');   // نکته‌ی فرمِ حرکتِ فعلی (اصلی یا جایگزین)
-  if(advBox){ if(at){ advBox.style.display=''; const dd=advBox.querySelector('div'); if(dd) dd.innerHTML=at; } else advBox.style.display='none'; }
+  // 🧭 متن‌های زیرِ کارت مالِ همون حرکتی باشه که الان نشون داده می‌شه (آرمان ۰۶.۱۲: «زیرِ یه تمرین متنِ یه جای دیگه میاد»).
+  // قبلاً اینجا دنبالِ details.adv می‌گشت که از 811091a دیگه نیست → زیرِ جایگزین، «چطوری بزنم»ِ حرکتِ اصلی می‌موند.
+  const hw=card.querySelector('.howto'), ht=sw?[cur.adv,cur.tip].filter(Boolean).join(' '):[e.adv,e.tip].filter(Boolean).join(' ');
+  if(hw){ hw.style.display=ht?'':'none'; const hx=hw.querySelector('.howtxt'); if(hx) hx.innerHTML=ht; }
+  const wy=card.querySelector('.why'), wt=sw?(cur.why||''):(e.why||'');                          // «چرا»ِ حرکتِ اصلی مالِ جایگزین نیست
+  if(wy){ wy.style.display=wt?'':'none'; wy.innerHTML='💡 '+wt; }
+  const zb=card.querySelector('.b.zone'), zt=sw?(cur.zone||''):(e.zone||'');                     // برچسبِ دستگاه/سالن (مثلاً Matrix) هم مالِ همون حرکت
+  if(zb){ zb.style.display=zt?'':'none'; zb.textContent=zt; }
+  const wi=card.querySelector('input[data-k$="w"]'); if(wi) wi.placeholder=sw?(cur.w!=null?''+cur.w:''):(''+e.w);   // وزنه‌ی پیش‌فرضِ دستگاهِ اصلی رو زیرِ دمبل نذار
+  document.querySelectorAll('.twonm[data-id="'+id+'"]').forEach(s=>{ s.textContent=cur.n; });   // اسمِ حرکت تو بنرِ «۲ روزه» بالای روز
   // 🗂️ رکوردها جدا: کلیدِ ورودی‌ها می‌ره رو واریانتِ فعلی و مقدارِ ذخیره‌شده‌ی همون لود می‌شه
   card.querySelectorAll('input[data-k]').forEach(inp=>{ const suf=/w$/.test(inp.dataset.k)?'w':'r'; inp.dataset.k=kb+suf; const sv=localStorage.getItem('bf_'+kb+suf); inp.value=(sv!==null)?sv:''; });
   const t=targets(e,kb); const L=document.getElementById('last-'+id), N=document.getElementById('next-'+id); if(L)L.textContent=t.last; if(N)N.textContent=t.next;
@@ -1955,7 +1964,8 @@ function bodyNote(){ try{ const L=JSON.parse(localStorage.getItem('bf_bodyai')||
  }
  const ab=document.getElementById('serAI'); if(ab) ab.addEventListener('click',function(){ genNext(false); });
  // ⏰ چرخشِ خودکار (آرمان ۱۵.۱۰: «هر ۶ هفته خودت آپدیت کن»): ۱۸ جلسه، یا ۸ هفته با ≥۱۲ جلسه → برنامه‌ی بعد خودش چیده می‌شه. روزی حداکثر یه تلاش.
- try{ if(!SERIES[ACTIVE].travel && blockDue() && localStorage.getItem('bf_autocyc')!==today()){ localStorage.setItem('bf_autocyc',today()); setTimeout(function(){ genNext(true); },4000); } }catch(e){}
+ // روزی که تیک خورده هیچ‌وقت (وسطِ تمرین برنامه عوض نشه) — آرمان ۰۶.۱۲
+ try{ if(!SERIES[ACTIVE].travel && !trainedToday() && blockDue() && localStorage.getItem('bf_autocyc')!==today()){ localStorage.setItem('bf_autocyc',today()); setTimeout(function(){ genNext(true); },4000); } }catch(e){}
 })();
 
 /* ---------- 🔄 سینک بین دستگاه‌ها (ادغامِ کلید‌به‌کلید — آخرین تغییرِ هر کلید برنده) ---------- */
@@ -1974,6 +1984,20 @@ function bodyNote(){ try{ const L=JSON.parse(localStorage.getItem('bf_bodyai')||
    el.style.background=ok?'#1f5c2e':'#7a1f1f'; el.style.color=ok?'#d9ffe4':'#ffd9d9';
    el.textContent=msg; clearTimeout(el._t); el._t=setTimeout(()=>{ el.remove(); }, ok?2600:9000); }
  const syncWarn=msg=>toast(msg,false);
+ // 🏋️ آرمان ۰۶.۱۲: «دارم تمرینِ یه روز رو می‌زنم، چند دقیقه بعد می‌بینم برنامه کلاً عوض شده».
+ // سینکِ برگشت به اپ (visibilitychange) اگه از سرور چیزِ تازه می‌گرفت، کلِ صفحه رو خودش رفرش می‌کرد.
+ // حالا فقط تو ۲۰ ثانیه‌ی اولِ باز شدن و قبل از هر تپی خودش رفرش می‌کنه؛ بعدش فقط یه نوارِ پایین نشون می‌ده.
+ const T0=Date.now(); let touched=false;
+ ['pointerdown','keydown','input'].forEach(function(ev){ document.addEventListener(ev,function(e){ if(e.isTrusted) touched=true; },true); });
+ function freshPage(){ return !touched && Date.now()-T0<20000; }
+ function askReload(){ if(document.getElementById('syncnew')) return;
+   const el=document.createElement('div'); el.id='syncnew';
+   el.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;z-index:99;padding:9px 12px;border-radius:12px;background:#16263a;border:1px solid #3d6a9a;color:#d6e8ff;font-size:12.5px;line-height:1.8;text-align:center;font-family:inherit;box-shadow:0 4px 18px rgba(0,0,0,.5)';
+   el.innerHTML='🔄 یه تغییرِ تازه از یه دستگاهِ دیگه رسید. وسطِ تمرین صفحه رو خودم عوض نمی‌کنم. '+
+     '<button type="button" data-a="r" style="margin:0 6px;padding:3px 12px;border-radius:999px;border:1px solid #7fd6f0;background:transparent;color:#7fd6f0;font:inherit;cursor:pointer">تازه کن</button>'+
+     '<button type="button" data-a="x" style="padding:3px 10px;border-radius:999px;border:1px solid #5a6373;background:transparent;color:#9aa4b2;font:inherit;cursor:pointer">✕</button>';
+   el.addEventListener('click',function(e){ const b=e.target.closest('button'); if(!b) return; if(b.dataset.a==='r') location.reload(); else el.remove(); });
+   document.body.appendChild(el); }
  function btnFlash(txt){ const b=document.getElementById('syncbtn'); if(!b)return; b.textContent=txt; clearTimeout(b._t); b._t=setTimeout(()=>{ b.textContent='🔄 سینک'; },2600); }
  const push=()=>{ try{ ftimeout(API+'/sync?u='+U,{method:'PUT',headers:{'Content-Type':'application/json','X-Key':APPKEY},body:JSON.stringify({v:2,data:snap(),ts:ts})},6000).then(r=>{ if(r&&!r.ok) syncWarn(r.status===401?'⚠️ سینک آپلود نشد — نسخه‌ی اپ قدیمیه؛ صفحه رو یه‌بار کامل رفرش کن':'⚠️ سینک آپلود نشد ('+r.status+') — بعداً خودش دوباره تلاش می‌کنه'); }).catch(()=>{}); }catch(e){} };
  const flush=()=>{ try{ clearTimeout(t); fetch(API+'/sync?u='+U,{method:'PUT',headers:{'Content-Type':'application/json','X-Key':APPKEY},body:JSON.stringify({v:2,data:snap(),ts:ts}),keepalive:true}).catch(()=>{}); }catch(e){} };  // ذخیره‌ی فوریِ آخرین تغییر موقعِ بستن/بک‌گراند (keepalive)
@@ -1982,7 +2006,7 @@ function bodyNote(){ try{ const L=JSON.parse(localStorage.getItem('bf_bodyai')||
    let ok=false, status=0, neterr=false;
    try{ ts=loadTS(); const r=await ftimeout(API+'/sync?u='+U,{method:'PUT',headers:{'Content-Type':'application/json','X-Key':APPKEY},body:JSON.stringify({v:2,data:snap(),ts:ts})},9000); ok=r.ok; status=r.status; }
    catch(e){ neterr=true; }
-   try{ await syncIn(true); }catch(e){}                               // بعدش دانلود — چیزِ جدیدِ دستگاهِ دیگه اومد خودش رفرش می‌کنه
+   try{ await syncIn('force'); }catch(e){}                            // بعدش دانلود — دکمه‌ی دستی: چیزِ جدید اومد، همون لحظه رفرش
    if(b) b.disabled=false;
    if(ok){ toast('✅ سینک شد — دیتات آپلود و هماهنگ شد',true); btnFlash('✅ شد'); }
    else { const why=neterr?'اینترنت/سرور در دسترس نیست':status===401?'کلید/نسخه قدیمیه (۴۰۱) — صفحه رو کامل رفرش کن':('خطای '+status); toast('⚠️ آپلود نشد: '+why,false); btnFlash('⚠️ نشد'); } }
@@ -2026,7 +2050,9 @@ function bodyNote(){ try{ const L=JSON.parse(localStorage.getItem('bf_bodyai')||
        }
      });
      saveTS(ts); ready=true; push();                                 // پوش کن (کلیدایی که محلی برنده شدن هم می‌رن)
-     if(changed && allowReload){ const last=+(sessionStorage.getItem('bf_rl')||0); if(Date.now()-last>2500){ sessionStorage.setItem('bf_rl',''+Date.now()); setTimeout(function(){ location.reload(); }, 400); } }
+     if(changed && allowReload){
+       if(allowReload!=='force' && !freshPage()){ askReload(); }      // 🏋️ وسطِ کار: صفحه خودش عوض نمی‌شه، فقط خبر می‌ده
+       else { const last=+(sessionStorage.getItem('bf_rl')||0); if(Date.now()-last>2500){ sessionStorage.setItem('bf_rl',''+Date.now()); setTimeout(function(){ location.reload(); }, 400); } } }
    }catch(e){ ready=true; }
  }
  syncIn(true);                                                       // باز شدن → آخرین تغییراتِ دستگاهِ دیگه رو بکش
