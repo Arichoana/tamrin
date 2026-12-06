@@ -1987,7 +1987,7 @@ function bodyNote(){ try{ const L=JSON.parse(localStorage.getItem('bf_bodyai')||
  // 🏋️ آرمان ۰۶.۱۲: «دارم تمرینِ یه روز رو می‌زنم، چند دقیقه بعد می‌بینم برنامه کلاً عوض شده».
  // سینکِ برگشت به اپ (visibilitychange) اگه از سرور چیزِ تازه می‌گرفت، کلِ صفحه رو خودش رفرش می‌کرد.
  // حالا فقط تو ۲۰ ثانیه‌ی اولِ باز شدن و قبل از هر تپی خودش رفرش می‌کنه؛ بعدش فقط یه نوارِ پایین نشون می‌ده.
- const T0=Date.now(); let touched=false;
+ const T0=Date.now(), FRESH=!_get(TS); let touched=false, didFirst=false;   // FRESH = آیکون/مرورگرِ تازه (هنوز هیچ مُهری نداره): تا دیتای سرور نیومده، همیشه رفرش
  ['pointerdown','keydown','input'].forEach(function(ev){ document.addEventListener(ev,function(e){ if(e.isTrusted) touched=true; },true); });
  function freshPage(){ return !touched && Date.now()-T0<20000; }
  function askReload(){ if(document.getElementById('syncnew')) return;
@@ -2026,6 +2026,7 @@ function bodyNote(){ try{ const L=JSON.parse(localStorage.getItem('bf_bodyai')||
      else if(a){ out[d]=a; } else { out[d]=b; localChanged=true; } });     // روزِ فقط-ریموت → اضافه به محلی
    return {obj:out, localChanged:localChanged}; }
  async function syncIn(allowReload){
+   const first=!didFirst; didFirst=true;                             // اولین سینکِ این صفحه: صفحه از دیتای محلیِ شاید کهنه ساخته شده → اگه فرق داشت همون اول رفرش
    try{
      ts=loadTS();
      const base=+(_get('bf_t')||0);                                  // مهاجرت: کلیدای قدیمیِ بدون‌زمان، زمانِ گلوبالِ قبلی رو می‌گیرن
@@ -2051,7 +2052,7 @@ function bodyNote(){ try{ const L=JSON.parse(localStorage.getItem('bf_bodyai')||
      });
      saveTS(ts); ready=true; push();                                 // پوش کن (کلیدایی که محلی برنده شدن هم می‌رن)
      if(changed && allowReload){
-       if(allowReload!=='force' && !freshPage()){ askReload(); }      // 🏋️ وسطِ کار: صفحه خودش عوض نمی‌شه، فقط خبر می‌ده
+       if(allowReload!=='force' && !first && !FRESH && !freshPage()){ askReload(); }   // 🏋️ وسطِ کار: صفحه خودش عوض نمی‌شه، فقط خبر می‌ده (اولین سینکِ بعد از لود و دستگاه/آیکونِ تازه همیشه رفرش)
        else { const last=+(sessionStorage.getItem('bf_rl')||0); if(Date.now()-last>2500){ sessionStorage.setItem('bf_rl',''+Date.now()); setTimeout(function(){ location.reload(); }, 400); } } }
    }catch(e){ ready=true; }
  }
