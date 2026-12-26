@@ -61,13 +61,13 @@ def tapped(name,sec):
     close(); press('#vfab',60); time.sleep(1); m=js("return {fab:document.getElementById('vfab').className,tip:document.getElementById('vtip').innerText,ac:window.__ac&&__ac.state,tr:window.__tr||null,ev:__ev};"); shot(name+'_rec'); time.sleep(sec); press('#vfab',60); r=finish(name); r['mid']=m; return r
 fake('a5.m4a')
 step('hold',lambda:hold('02_hold',6500))
-step('apply',lambda:(click('.vb.go'),time.sleep(2),js("return {w:localStorage.getItem('bf_s104c1w'),r:localStorage.getItem('bf_s104c1r'),d:localStorage.getItem('bf_done_s104c1'),w2:localStorage.getItem('bf_s104c2w'),h:localStorage.getItem('bf_s104c1h'),msg:RD().msg,ev:__ev};"))[2])
+step('apply',lambda:(press('.vb.go',60),time.sleep(2),js("return {w:localStorage.getItem('bf_s104c1w'),r:localStorage.getItem('bf_s104c1r'),d:localStorage.getItem('bf_done_s104c1'),w2:localStorage.getItem('bf_s104c2w'),h:localStorage.getItem('bf_s104c1h'),msg:RD().msg,ev:__ev};"))[2])
 step('tap',lambda:tapped('03_tap',5.5))
 step('silent',lambda:(fake('silence.m4a'),hold('04_silent',2800))[1])
 step('real',lambda:(js("navigator.mediaDevices.getUserMedia=c=>window.__realGUM(c).then(s=>{window.__tr=s.getAudioTracks().map(t=>t.label+'|'+t.readyState);return s;});return 1;"),tapped('05_real',4))[1])
 step('cancel',lambda:(close(),press('#vfab',60),time.sleep(1),press('#vtip button',60),time.sleep(.8),js('const r=RD();r.ev=__ev;return r;'))[5])
 step('typed',typed)
-step('days',lambda:(js("document.activeElement.blur();return 1;"),click('.vb.go'),time.sleep(5),js("return {days:localStorage.getItem('bf_days'),legs:document.querySelector('.tab[data-day=legs]').style.display};"))[3])
+step('days',lambda:(js("document.activeElement.blur();return 1;"),press('.vb.go',60),time.sleep(5),js("return {days:localStorage.getItem('bf_days'),legs:document.querySelector('.tab[data-day=legs]').style.display};"))[3])
 for d in ('push','pull','diet','tv'):
     step('tab_'+d,lambda d=d:(js("document.querySelector('.tab[data-day='+A[0]+']').click();return 1;",d),time.sleep(2.5),shot('07_tab_'+d),js('return {over:document.documentElement.scrollWidth-innerWidth};'))[3])
 try: call('DELETE',f'/session/{S}')
