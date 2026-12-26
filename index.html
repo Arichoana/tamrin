@@ -797,7 +797,7 @@ SERIES[104]={name:'سری ۱۰۴ — زاویه‌ی تازه 💪',data:S104,
   localStorage.setItem('bf_ts',JSON.stringify(T));
  }catch(e){} })();
 // ۲۶.۱۲ (آرمان #700 «اپ رو دوباره نصب کردم ولی تمرین‌ها قدیمی‌اند»): نصبِ تازه تا رسیدنِ دیتای سرور سری ۱۰۱ رو نشون می‌داد. حالا از اول سریِ فعلی. مُهر نمی‌خوره، سرور برنده‌ست.
-if(!localStorage.getItem('bf_ist2026')){ localStorage.setItem('bf_ist2026','1'); localStorage.setItem('bf_serial','104'); }
+if(!localStorage.getItem('bf_ist2026')){ localStorage.setItem('bf_ist2026','1'); localStorage.setItem('bf_serial','104'); if(!localStorage.getItem('bf_days')) localStorage.setItem('bf_days','2'); }
 const ACTIVE=(function(){ const c=+(localStorage.getItem('bf_serial')||2); return SERIES[c]?c:2; })();
 const SLBL=SERIES[ACTIVE].lbl||null, SSUB=SERIES[ACTIVE].sub||null;
 const CRD=SERIES[ACTIVE].cardio||'کراس یا تردمیلِ شیب‌دار';   // تو هتلِ استانبول تردمیل و کراس نیست — دوچرخه و پله‌نورد هست
@@ -2106,7 +2106,7 @@ function bodyNote(){ try{ const L=JSON.parse(localStorage.getItem('bf_bodyai')||
  // 🏋️ آرمان ۰۶.۱۲: «دارم تمرینِ یه روز رو می‌زنم، چند دقیقه بعد می‌بینم برنامه کلاً عوض شده».
  // سینکِ برگشت به اپ (visibilitychange) اگه از سرور چیزِ تازه می‌گرفت، کلِ صفحه رو خودش رفرش می‌کرد.
  // حالا فقط تو ۲۰ ثانیه‌ی اولِ باز شدن و قبل از هر تپی خودش رفرش می‌کنه؛ بعدش فقط یه نوارِ پایین نشون می‌ده.
- const T0=Date.now(), FRESH=!_get(TS); let touched=false, didFirst=false;   // FRESH = آیکون/مرورگرِ تازه (هنوز هیچ مُهری نداره): تا دیتای سرور نیومده، همیشه رفرش
+ const T0=Date.now(), PULLED='ui_pulled'; let FRESH=!_get(PULLED), touched=false, didFirst=false, tries=0;   // FRESH = آیکون/مرورگری که هنوز دیتای سرور رو نگرفته: تا نیومده، همیشه رفرش (ui_pulled سینک نمی‌شه)
  ['pointerdown','keydown','input'].forEach(function(ev){ document.addEventListener(ev,function(e){ if(e.isTrusted) touched=true; },true); });
  function freshPage(){ return !touched && Date.now()-T0<20000; }
  function askReload(){ if(document.getElementById('syncnew')) return;
@@ -2150,7 +2150,8 @@ function bodyNote(){ try{ const L=JSON.parse(localStorage.getItem('bf_bodyai')||
      ts=loadTS();
      const base=+(_get('bf_t')||0);                                  // مهاجرت: کلیدای قدیمیِ بدون‌زمان، زمانِ گلوبالِ قبلی رو می‌گیرن
      Object.keys(snap()).forEach(k=>{ if(ts[k]==null) ts[k]=base; }); saveTS(ts);
-     let remote=null; try{ remote=await (await ftimeout(API+'/sync?u='+U,{},6000)).json(); }catch(e){}
+     let remote=null; try{ const rs=await ftimeout(API+'/sync?u='+U,{cache:'no-store'},6000); if(rs.ok) remote=await rs.json(); }catch(e){}
+     if(!remote && tries<10){ tries++; if(FRESH) syncWarn('⏳ رکوردهات هنوز از سرور نیومده، دارم دوباره می‌گیرم…'); setTimeout(function(){ syncIn(true); },3000); }   // ۲۶.۱۲: قبلاً یه بار که نمی‌شد دیگه امتحان نمی‌کرد و آیکونِ تازه خالی می‌موند
      const R=norm(remote); let changed=false;
      if(remote) Object.keys(snap()).forEach(k=>{ if(k!=='bf_cal' && !(+ts[k]>0) && !(+(R.ts[k]||0)>0)) ts[k]=Date.now(); });   // 🩹 ۱۱.۱۱: تیک‌های بی‌مُهرِ سافاری که سرور نداره → الان مُهر و آپلود
      const keys=new Set([].concat(Object.keys(snap()),Object.keys(R.data),Object.keys(ts),Object.keys(R.ts)));
@@ -2170,8 +2171,9 @@ function bodyNote(){ try{ const L=JSON.parse(localStorage.getItem('bf_bodyai')||
        }
      });
      saveTS(ts); ready=true; push();                                 // پوش کن (کلیدایی که محلی برنده شدن هم می‌رن)
+     const fresh=FRESH; if(remote){ FRESH=false; tries=0; _set(PULLED,'1'); }
      if(changed && allowReload){
-       if(allowReload!=='force' && !first && !FRESH && !freshPage()){ askReload(); }   // 🏋️ وسطِ کار: صفحه خودش عوض نمی‌شه، فقط خبر می‌ده (اولین سینکِ بعد از لود و دستگاه/آیکونِ تازه همیشه رفرش)
+       if(allowReload!=='force' && !first && !fresh && !freshPage()){ askReload(); }   // 🏋️ وسطِ کار: صفحه خودش عوض نمی‌شه، فقط خبر می‌ده (اولین سینکِ بعد از لود و دستگاه/آیکونِ تازه همیشه رفرش)
        else { const last=+(sessionStorage.getItem('bf_rl')||0); if(Date.now()-last>2500){ sessionStorage.setItem('bf_rl',''+Date.now()); setTimeout(function(){ location.reload(); }, 400); } } }
    }catch(e){ ready=true; }
  }
