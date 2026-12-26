@@ -9,8 +9,12 @@ concurrency:
   cancel-in-progress: true
 jobs:
   home:
-    runs-on: macos-latest
-    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Test copy and server
@@ -55,4 +59,4 @@ jobs:
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
           mkdir -p /tmp/r && cp -R out/. /tmp/r/ && cp udid.txt /tmp/r/ || true
           git checkout -q --orphan res && git rm -rfq . && git clean -fdxq
-          cp -R /tmp/r/. . && git add -A && git commit -qm "results $GITHUB_SHA" && git push -qf origin HEAD:ios-results-home
+          cp -R /tmp/r/. . && git add -A && git commit -qm "results $GITHUB_SHA" && git push -qf origin HEAD:ios-results-${{ matrix.os }}
