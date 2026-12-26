@@ -1,0 +1,78 @@
+name: ios-app
+on:
+  push:
+    branches: [ios-app]
+permissions:
+  contents: write
+concurrency:
+  group: ios-app
+  cancel-in-progress: true
+jobs:
+  ipa:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          mkdir -p out; brew install -q xcodegen 2>&1 | tail -n 1
+          xcodebuild -version | tee out/xcode.txt; cd ios/app && xcodegen generate -q
+          xcodebuild build -project Tamrin.xcodeproj -target Tamrin -configuration Release -sdk iphoneos ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGN_IDENTITY="" SYMROOT=/tmp/sym OBJROOT=/tmp/obj START_URL=https://arichoana.github.io/tamrin/ > ../../out/build.log 2>&1 || { grep -E "error:" ../../out/build.log | head -20; exit 1; }
+          A=/tmp/sym/Release-iphoneos/Tamrin.app; test ! -e $A/embedded.mobileprovision; test -e $A/Assets.car
+          xcrun lipo $A/Tamrin -verify_arch arm64; xcrun vtool -show-build $A/Tamrin | tee ../../out/macho.txt; plutil -p $A/Info.plist | tee ../../out/info.txt
+          mkdir -p /tmp/p/Payload && ditto $A /tmp/p/Payload/Tamrin.app && cd /tmp/p && /usr/bin/zip -qry "$GITHUB_WORKSPACE/out/Tamrin-1.0.0-unsigned.ipa" Payload
+          cd "$GITHUB_WORKSPACE/out" && shasum -a 256 *.ipa | tee sha256.txt
+      - name: Publish results
+        if: always()
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          mkdir -p /tmp/r && cp -R out/. /tmp/r/
+          git checkout -q --orphan res && git rm -rfq . && git clean -fdxq
+          cp -R /tmp/r/. . && git add -A && git commit -qm "ipa $GITHUB_SHA" && git push -qf origin HEAD:ios-app-ipa-${{ matrix.os }}
+  sim:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test copy and server
+        run: |
+          mkdir -p www out
+          cp ios/aud/*.m4a *.json *.png manifest.webmanifest ios/t.js www/
+          python3 - <<'P'
+          import re
+          s=open('index.html',encoding='utf-8',newline='').read()
+          assert len(re.findall(r"const U ?='arman'",s))==1
+          s=re.sub(r"const U ?='arman'","const U='ciiphone'",s)
+          s=s.replace('<head>','<head><script src="/t.js"></script>',1)
+          open('www/index.html','w',encoding='utf-8',newline='').write(s)
+          P
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 30 -config ios/cert.cnf
+          nohup python3 ios/serve.py > out/serve.log 2>&1 &
+          brew install -q xcodegen 2>&1 | tail -n 1
+          python3 ios/pick.py > udid.txt; cat udid.txt; xcrun simctl boot "$(cut -d' ' -f1 udid.txt)" || true
+      - name: Build
+        run: |
+          cd ios/app && xcodegen generate -q
+          xcodebuild build-for-testing -project Tamrin.xcodeproj -scheme Tamrin -destination "id=$(cut -d' ' -f1 ../../udid.txt)" -derivedDataPath /tmp/dd START_URL=http://localhost:8125/index.html > ../../out/build.log 2>&1 || { grep -E "error:" ../../out/build.log | head -20; exit 1; }
+          plutil -p /tmp/dd/Build/Products/Debug-iphonesimulator/Tamrin.app/Info.plist | grep StartURL | tee ../../out/start.txt | grep localhost
+      - name: Run
+        run: |
+          xcrun simctl bootstatus "$(cut -d' ' -f1 udid.txt)" -b | tail -n 1
+          for i in $(seq 1 60); do curl -sf http://localhost:8125/index.html | grep -q ciiphone && break; sleep 1; done
+          cd ios/app && xcodebuild test-without-building -project Tamrin.xcodeproj -scheme Tamrin -destination "id=$(cut -d' ' -f1 ../../udid.txt)" -derivedDataPath /tmp/dd START_URL=http://localhost:8125/index.html > ../../out/xcodebuild.log 2>&1 || true
+          tail -c 1500 ../../out/xcodebuild.log
+      - name: Publish results
+        if: always()
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          mkdir -p /tmp/r && cp -R out/. /tmp/r/ && cp udid.txt /tmp/r/ || true
+          git checkout -q --orphan res && git rm -rfq . && git clean -fdxq
+          cp -R /tmp/r/. . && git add -A && git commit -qm "sim $GITHUB_SHA" && git push -qf origin HEAD:ios-app-sim-${{ matrix.os }}

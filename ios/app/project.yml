@@ -1,0 +1,34 @@
+name: Tamrin
+options: {deploymentTarget: {iOS: "16.0"}}
+settings:
+  base: {CODE_SIGNING_ALLOWED: "NO", CODE_SIGNING_REQUIRED: "NO", SWIFT_VERSION: "5.0", MARKETING_VERSION: "1.0.0", CURRENT_PROJECT_VERSION: "1", TARGETED_DEVICE_FAMILY: "1", START_URL: ""}
+targets:
+  Tamrin:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: app.tamrin.trainer, ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon}}
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: تمرین
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        StartURL: $(START_URL)
+        NSMicrophoneUsageDescription: برای فرمان صوتی؛ مثلا «هک اسکوات چهل کیلو دوازده تا».
+        NSCameraUsageDescription: برای عکس گرفتن از غذا یا بدن، وقتی خودت دکمه‌ش رو بزنی.
+        NSAppTransportSecurity: {NSAllowsLocalNetworking: true}
+        UIBackgroundModes: [audio]
+        UILaunchScreen: {UIColorName: LaunchBg}
+        UIUserInterfaceStyle: Dark
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+  UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{target: Tamrin}]
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: app.tamrin.uitests, TEST_TARGET_NAME: Tamrin}}
+    info: {path: UITests/Info.plist, properties: {NSAppTransportSecurity: {NSAllowsArbitraryLoads: true}}}
+schemes:
+  Tamrin: {build: {targets: {Tamrin: all, UITests: [test]}}, test: {targets: [UITests]}}
