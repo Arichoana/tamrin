@@ -584,7 +584,10 @@ AISERS.forEach(g=>{ if(g&&g.serial>2&&g.serial!==101&&g.days) SERIES[g.serial]={
 // شدت از رویِ تیک‌های واقعی، نه تقویم. روزِ باشگاه = bf_gymlog + تاریخِ تیکِ جلسه/حرکت + تاریخِ رکوردها.
 // امروز حساب نمی‌شه تا وسطِ تمرین (با تیک زدن) حالت عوض نشه.
 // ≥۸ روز نرفته → 🩹 سبک (۳ جلسه) → 🔁 برگشت (۳ جلسه) → 📈 عادی. تو حالتِ عادی ۵–۷ روز وقفه = یه جلسه‌ی برگشت.
-// وزنه‌ی امروز رو خودِ سایت حساب می‌کنه (سبک ≈ ۰٫۷، برگشت ≈ ۰٫۸۵ِ بهترین رکورد، گرد به پله‌ی دستگاه). درصد هیچ‌جا نشون داده نمی‌شه.
+// وزنه‌ی امروز رو خودِ سایت حساب می‌کنه. درصد هیچ‌جا نشون داده نمی‌شه.
+// 🎯 از آخرین وزنه (آرمان ۲۶.۱۲ «درست کن»: عددِ سیوشده یه چیز بود، 🎯 یه چیزِ دیگه):
+//  • حرکت بعد از آخرین وقفه زده شده → سبک = همون وزنه و همون تکرار · برگشت/عادی = یه پله بیشتر، اگه تکرارِ هدف پر شده؛ وگرنه همون وزنه + یه تکرار.
+//  • هنوز بعد از وقفه زده نشده → سبک ۰٫۷ / برگشت ۰٫۸۵ / عادی ۰٫۹ِ بهترین رکورد، ولی هیچ‌وقت سنگین‌تر از آخرین وزنه.
 // چرخشِ برنامه: ۱۸ جلسه (≈ ۶ هفته تمرینِ واقعی)، یا ۸ هفته با حداقل ۱۲ جلسه → برنامه‌ی بعد خودکار چیده می‌شه (genNext).
 const CO_LIGHT=3, CO_BUILD=3, CO_BREAK=8, CO_ROT=18;
 const AUTO_ROT=false;   // 🔒 آرمان ۲۶.۱۲ «قفل»: سایت دیگه خودش برنامه‌ی AI نمی‌چینه. دکمه‌ی «🤖 سریِ بعد با AI» دستی سر جاشه.
@@ -603,13 +606,13 @@ function gymDays(){ const S={}, ok=v=>/^\d{4}-\d\d-\d\d$/.test(v||'');
   return Object.keys(S).sort(); }
 function dDiff(a,b){ return Math.round((new Date(b)-new Date(a))/86400000); }
 function coachStage(){ const T=today(), days=gymDays().filter(d=>d<T);
-  if(!days.length) return {st:'light',k:0,gap:null};
+  if(!days.length) return {st:'light',k:0,gap:null,from:T};
   const gap=dDiff(days[days.length-1],T);
-  if(gap>=CO_BREAK) return {st:'light',k:0,gap:gap};
-  let k=1; for(let i=days.length-1;i>0;i--){ if(dDiff(days[i-1],days[i])>=CO_BREAK) break; k++; }
+  if(gap>=CO_BREAK) return {st:'light',k:0,gap:gap,from:T};
+  let k=1, from=days[days.length-1]; for(let i=days.length-1;i>0;i--){ if(dDiff(days[i-1],days[i])>=CO_BREAK) break; k++; from=days[i-1]; }   // from = اولین جلسه بعد از آخرین وقفه
   let st=k<CO_LIGHT?'light':(k<CO_LIGHT+CO_BUILD?'build':'normal');
   if(st==='normal'&&gap>=5) st='build';
-  return {st:st,k:k,gap:gap}; }
+  return {st:st,k:k,gap:gap,from:from}; }
 const COACH=coachStage(); if(DAY_TIRED&&COACH.st!=='light'){ COACH.st0=COACH.st; COACH.st='light'; }
 function trainedToday(){ const T=today(); for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i)||''; if(/^bf_(sessdate|done)_/.test(k)&&localStorage.getItem(k)===T) return true; } return false; }
 function gymLog(add){ const T=today(); let L=[]; try{ L=JSON.parse(localStorage.getItem('bf_gymlog')||'[]')||[]; }catch(e){ L=[]; }
@@ -624,44 +627,37 @@ function stageScheme(e,st){ const big=isBig(e), sec=e.unit==='s';
   if(st==='build') return {sets:SHORT?'۲ ست':'۳ ست', reps:sec?'':(big?'× ۱۰':'× ۱۲'), how:'آخرِ هر ست حس کنی ۲ تا دیگه هم می‌تونستی', rest:big?'۱۲۰ ثانیه':'۶۰ ثانیه'};
   if(SHORT) return {sets:'۲ ست', reps:sec?'':(big?'× ۸–۱۰':'× ۱۰–۱۵'), how:'ستِ اول ۱–۲ تا مونده وایسا، ستِ دوم تا جایی که دیگه با فرمِ درست نتونی', rest:big?'۲ دقیقه':'۹۰ ثانیه'};   // ⏱ کم ولی سنگین
   return null; }
-function refW(kb){ let m=+(localStorage.getItem('bf_'+kb+'w')||0)||0;
-  try{ (JSON.parse(localStorage.getItem('bf_'+kb+'h')||'[]')||[]).forEach(q=>{ if(q&&+q.w>m) m=+q.w; }); }catch(e){} return m; }
 function rndStep(v,step){ return Math.max(step, Math.round(v/step)*step); }
 // 🤝 دستگاهِ کمکی (آرمان ۲۶.۱۰: «دیپ با دستگاه، هرچی وزنه سنگین‌تر بذارم راحت‌تره»): بهترین = کمترین کمک؛ سبک = کمکِ بیشتر.
 // بارِ واقعی = وزنِ بدن − کمک. وزنِ بدن = آخرین وزنِ ثبت‌شده‌ی ۴۵ روزِ اخیر، وگرنه ۱۰۳.
 function isAssist(v){ return /assist|کمکی|dip|دیپ/i.test(((v&&v.en)||'')+' '+((v&&v.n)||'')); }
 function bwKg(){ try{ const L=JSON.parse(localStorage.getItem('bf_wt')||'[]')||[]; const q=L.filter(x=>x&&+x.w>0).sort((a,b)=>a.d<b.d?-1:1).pop(); if(q&&dDiff(q.d,today())<=45) return +q.w; }catch(e){} return 103; }
-function minW(kb){ let m=+(localStorage.getItem('bf_'+kb+'w')||0)||0;
-  try{ (JSON.parse(localStorage.getItem('bf_'+kb+'h')||'[]')||[]).forEach(q=>{ if(q&&+q.w>0&&(!m||+q.w<m)) m=+q.w; }); }catch(e){} return m; }
-// 🆕 حرکتِ تازه (سری ۱۰۴): تا ۳ جلسه رکورد نداره، ضریبِ ۰٫۷/۰٫۸۵ معنی نمی‌ده (وزنه‌ی سبکِ بارِ اول هی سبک‌تر می‌شد).
-// بارِ اول = مبنای رکوردِ قدیمی (ref0) یا انتخابِ خودش؛ بارِ ۲ و ۳ = همون قبلی یا یه پله بیشتر. رکوردِ امروز حساب نمی‌شه تا وسطِ تمرین عدد عوض نشه.
+// رکوردهای روزهای قبل (امروز حساب نمی‌شه تا وسطِ تمرین 🎯 عوض نشه)
 function pastH(kb){ try{ const T=today(); return (JSON.parse(localStorage.getItem('bf_'+kb+'h')||'[]')||[]).filter(q=>q&&+q.w>0&&q.d<T).sort((a,b)=>a.d<b.d?-1:1); }catch(e){ return []; } }
+function loggedToday(kb){ try{ return (JSON.parse(localStorage.getItem('bf_'+kb+'h')||'[]')||[]).some(q=>q&&q.d===today()); }catch(e){ return false; } }
 function todayHTML(e,kb,cur){ kb=kb||e.id; const st=COACH.st, sec=e.unit==='s', U=sec?' ثانیه':' kg', noW=!(e.step>0);
-  const V=cur||e, R0=+V.ref0||0, NEW=/^s104/.test(e.id), H=NEW?pastH(kb):[], fresh=NEW&&H.length>0&&H.length<3;
-  const again=l=>' (اگه دفعه‌ی قبل راحت بود؛ وگرنه همون '+faNum(l)+')';
-  const last=NEW?(H.length?+H[H.length-1].w:0):(+(localStorage.getItem('bf_'+kb+'w')||0)||0), S=stageScheme(V!==e&&V.mode?Object.assign({},e,{mode:V.mode,rest0:V.rest,rest:V.rest}):e,st);
-  if(!noW && isAssist(cur||e)){ const bw=bwKg(), own=NEW?(H.length?Math.min.apply(null,H.map(q=>+q.w)):0):minW(kb), best=own||R0, tag0=st==='light'?'🩹 سبک':(st==='build'?'🔁 برگشت':'📈 عادی');
-    let v=0, more='';
-    if(best>0){ if(fresh){ v=st==='light'?last:last-e.step; more=st==='light'?' (مثل دفعه‌ی قبل)':again(last); } else if(st==='light') v=bw-0.7*(bw-best); else if(st==='build') v=bw-0.85*(bw-best); else if(!own) v=bw-0.9*(bw-best); else { v=(last>0?last:best)-e.step; more=' (یه پله کمکِ کمتر از دفعه‌ی قبل)'; }
-      v=Math.min(rndStep(Math.max(v,e.step),e.step), Math.floor(bw/e.step)*e.step); }
-    const wt=best>0?('با کمکِ <b>'+faNum(v)+'</b> kg'+more):'یه وزنه‌ی کمکیِ سنگین که راحت بزنی — عددش رو پایین ثبت کن';
-    const rec=best>0?(own?' · بهترینت: '+faNum(best)+' kg کمک':' · مبنا: '+faNum(best)+' kg کمک ('+V.refN+')'):'';
-    const head=S?(S.sets+(S.reps?' '+S.reps:'')):(e.scheme0||e.scheme);
-    return '<div class="tt">🎯 امروز: '+head+' · '+wt+'</div><div class="ts">'+tag0+' · 🤝 دستگاهِ کمکی: وزنه‌ی بیشتر = راحت‌تر'+(S?' · '+S.how+' · استراحت '+S.rest:' · استراحت '+(e.rest0||e.rest))+rec+'</div>'; }
-  const own=NEW?(H.length?Math.max.apply(null,H.map(q=>+q.w)):0):refW(kb), ref=own||R0;
-  let wt='';
-  if(!noW){
-    if(ref>0){ let v, more='';
-      if(fresh){ v=st==='light'?last:last+e.step; more=st==='light'?' (مثل دفعه‌ی قبل)':again(last); }
-      else if(st==='light') v=rndStep(ref*0.7,e.step); else if(st==='build') v=rndStep(ref*0.85,e.step);
-      else if(last>0&&last>=ref*0.9){ v=last+e.step; more=' (یا یه تکرار بیشتر از دفعه‌ی قبل)'; } else v=rndStep(ref*0.9,e.step);
-      wt=(sec?'هر ست ':(st==='normal'&&e.mode==='pyr'&&!SHORT?'ست آخر با ':'با '))+'<b>'+faNum(v)+'</b>'+U+more; }
-    else wt=sec?'هر ست تا جایی که راحت نگه داری':(st==='normal'?'وزنه‌ای که فقط همین تعداد رو بتونی':'یه وزنه‌ی سبک که راحت بزنی');
+  const V=cur||e, R0=+V.ref0||0, H=pastH(kb), as=!noW&&isAssist(V), dir=as?-1:1;      // دستگاهِ کمکی: کمکِ کمتر = سخت‌تر
+  const E=V!==e&&V.mode?Object.assign({},e,{mode:V.mode,rest0:V.rest,rest:V.rest}):e, S=stageScheme(E,st), big=isBig(E);
+  const last=H.length?+H[H.length-1].w:0, all=H.map(q=>+q.w), own=last?(as?Math.min.apply(null,all):Math.max.apply(null,all)):0, best=own||R0;
+  // 🆕 حرکتِ تازه (سری ۱۰۴) تا ۳ جلسه: رکوردش هنوز وزنه‌ی سبکِ بارِ اوله، درصد گرفتن ازش هی سبک‌ترش می‌کنه.
+  const fresh=/^s104/.test(e.id)&&H.length>0&&H.length<3;
+  const R=sec||!H.length?0:(+H[H.length-1].r||(loggedToday(kb)?0:(+(localStorage.getItem('bf_'+kb+'r')||0)||0))), low=st==='light'?(big?12:15):(st==='build'?(big?10:12):(big?8:10));   // R = تکرارِ آخرین ست، low = کفِ تکرارِ امروز
+  const run=last>0&&(fresh||(H[H.length-1].d>=COACH.from&&!COACH.st0))&&!(st==='light'&&R>0&&R<8);   // ۷ تکرار و کمتر یعنی سنگین بوده → تو سبک همون وزنه نه
+  let v=0, more='', reps=S?S.reps:'';
+  if(!noW&&best>0){
+    if(run){
+      if(st==='light'){ v=last; more=' (مثل دفعه‌ی قبل)'; if(R>0&&R<low) reps='× '+faNum(R); }
+      else if(R>0&&R<low){ v=last; more=' (همون وزنه، یه تکرار بیشتر از دفعه‌ی قبل)'; reps='× '+faNum(R+1); }
+      else { v=last+dir*e.step; more=' (اگه دفعه‌ی قبل راحت بود؛ وگرنه همون '+faNum(last)+')'; }
+    } else { const f=st==='light'?0.7:(st==='build'?0.85:0.9), bw=as?bwKg():0;
+      v=rndStep(as?bw-f*(bw-best):best*f,e.step); if(last>0) v=as?Math.max(v,last):Math.min(v,last); }
+    if(as) v=Math.min(Math.max(v,e.step),Math.floor(bwKg()/e.step)*e.step);
   }
-  const tag=st==='light'?'🩹 سبک':(st==='build'?'🔁 برگشت':'📈 عادی');
-  const rec=(ref>0&&!noW)?(own?' · رکوردت: '+faNum(ref)+U:' · مبنا: '+faNum(ref)+U+' ('+V.refN+')'):'';
-  if(S) return '<div class="tt">🎯 امروز: '+S.sets+(S.reps?' '+S.reps:'')+(wt?' · '+wt:'')+'</div><div class="ts">'+tag+' · '+S.how+' · استراحت '+S.rest+rec+'</div>';
-  return '<div class="tt">🎯 امروز: '+(e.scheme0||e.scheme)+(wt?' · '+wt:'')+'</div><div class="ts">'+tag+' · استراحت '+(e.rest0||e.rest)+rec+'</div>'; }
+  const wt=noW?'':(best>0?(as?'با کمکِ <b>'+faNum(v)+'</b> kg':(sec?'هر ست ':(st==='normal'&&e.mode==='pyr'&&!SHORT?'ست آخر با ':'با '))+'<b>'+faNum(v)+'</b>'+U)+more
+    :(as?'یه وزنه‌ی کمکیِ سنگین که راحت بزنی — عددش رو پایین ثبت کن':(sec?'هر ست تا جایی که راحت نگه داری':(st==='normal'?'وزنه‌ای که فقط همین تعداد رو بتونی':'یه وزنه‌ی سبک که راحت بزنی'))));
+  const tag=st==='light'?'🩹 سبک':(st==='build'?'🔁 برگشت':'📈 عادی'), Ub=as?' kg کمک':U;
+  const rec=(best>0&&!noW)?(own?(as?' · بهترینت: ':' · رکوردت: ')+faNum(own)+Ub:' · مبنا: '+faNum(R0)+Ub+' ('+V.refN+')'):'';
+  return '<div class="tt">🎯 امروز: '+(S?S.sets+(reps?' '+reps:''):(e.scheme0||e.scheme))+(wt?' · '+wt:'')+'</div><div class="ts">'+tag+(as?' · 🤝 دستگاهِ کمکی: وزنه‌ی بیشتر = راحت‌تر':'')+(S?' · '+S.how+' · استراحت '+S.rest:' · استراحت '+(e.rest0||e.rest))+rec+'</div>'; }
 function wk103(){ try{ if(localStorage.getItem('bf_serblock')!=='103') return 1;
   const bs=localStorage.getItem('bf_blockstart')||today(); return Math.max(1,Math.floor((new Date(today())-new Date(bs))/86400000/7)+1); }catch(e){ return 1; } }
 const S103=(function(){
@@ -988,8 +984,9 @@ const META={}, SHORTSET={};   // SHORTSET[day] = آی‌دیِ حرکت‌های
 });
 
 // 📈 روندِ هر حرکت (جمع‌شونده — تاریخچه‌ی وزنه از الان ذخیره می‌شه، خودش رندر می‌شه وقتی بازش کنی)
-function recordHist(id,w){ const k='bf_'+id+'h'; let h; try{ h=JSON.parse(localStorage.getItem(k)||'[]'); }catch(e){ h=[]; }
-  const t=today(), i=h.findIndex(p=>p&&p.d===t); if(i>=0) h[i].w=w; else h.push({d:t,w:w});   // یه نقطه در روز (آخرین مقدارِ همون روز)
+function recordHist(id,w,r,pr){ const k='bf_'+id+'h'; let h; try{ h=JSON.parse(localStorage.getItem(k)||'[]'); }catch(e){ h=[]; }
+  const t=today(), i=h.findIndex(p=>p&&p.d===t); if(i>=0) h[i].w=w; else { const q=h[h.length-1]; if(q&&!q.r&&pr>0) q.r=pr; h.push({d:t,w:w}); }   // یه نقطه در روز (آخرین مقدارِ همون روز) · pr = تکرارِ دفعه‌ی قبل
+  if(r>0) h[h.findIndex(p=>p&&p.d===t)].r=r;
   if(h.length>150) h=h.slice(-150); localStorage.setItem(k,JSON.stringify(h)); }
 function renderTrend(id,box){ let h; try{ h=JSON.parse(localStorage.getItem('bf_'+id+'h')||'[]'); }catch(e){ h=[]; }
   h=(h||[]).filter(p=>p&&isFinite(+p.w)).sort((a,b)=>a.d<b.d?-1:1);
@@ -1134,12 +1131,16 @@ document.querySelectorAll('input[data-k]').forEach(inp=>{
   const K=()=>'bf_'+inp.dataset.k;                                       // کلید هر بار تازه خونده می‌شه — با سواپِ اصلی/جایگزین عوض می‌شه
   const saved=localStorage.getItem(K());
   if(saved!==null) inp.value=saved;
-  inp.addEventListener('focus',()=>{ inp._prev=inp.value; setTimeout(()=>{ try{inp.select();}catch(e){} },0); });   // تپِ اول: کلِ عدد هایلایت شه (ادیتِ راحت)؛ تپِ بعدی خودِ مرورگر مکان‌نما می‌ذاره
+  const logSet=()=>{ const isW=/w$/.test(inp.dataset.k), v=parseFloat(inp.value), kb=inp.dataset.k.slice(0,-1), e=META[kb.split('~')[0]]; inp._typed=false;
+    if(!(isFinite(v)&&v>0)) return;
+    if(isW) recordHist(kb,v,0,parseFloat(localStorage.getItem('bf_'+kb+'r')));                 // 📈 روندِ وزنه (آپسرتِ امروز) — روندِ جایگزین جداست
+    else if(e&&!(e.step>0)) recordHist(kb,v);                                                   // حرکتِ بی‌وزنه (کرانچ): روند از روی تکرار
+    else { const w=parseFloat(localStorage.getItem('bf_'+kb+'w')); if(e&&w>0) recordHist(kb,w,v,parseFloat(inp._prev)); } };   // تکرار کنارِ وزنه‌ی همون روز
+  inp.addEventListener('blur',()=>{ if(inp._typed&&inp.value===inp._prev) logSet(); });      // همون عددِ قبلی رو دوباره زد → مرورگر change نمی‌ده، ولی جلسه‌ی امروزه
+  inp.addEventListener('focus',()=>{ inp._typed=false; inp._prev=inp.value; setTimeout(()=>{ try{inp.select();}catch(e){} },0); });   // تپِ اول: کلِ عدد هایلایت شه (ادیتِ راحت)؛ تپِ بعدی خودِ مرورگر مکان‌نما می‌ذاره
   inp.addEventListener('change',()=>{                                    // 🤔 پرشِ مشکوک نسبت به رکوردِ قبلی؟ فقط می‌پرسه — چیزی رو خودش پاک نمی‌کنه
     const isW=/w$/.test(inp.dataset.k), v=parseFloat(inp.value), p=parseFloat(inp._prev);
-    const kb=inp.dataset.k.slice(0,-1), _id=kb.split('~')[0];            // kb = کلیدِ واریانت · _id = حرکتِ پایه (برای META)
-    if(isW && isFinite(v) && v>0) recordHist(kb, v);                     // 📈 ثبتِ روندِ وزنه (آپسرتِ امروز) — روندِ جایگزین جداست
-    if(!isW && META[_id] && !(META[_id].step>0) && isFinite(v) && v>0) recordHist(kb, v);   // حرکتِ بی‌وزنه (کرانچ): روند از روی تکرار
+    logSet();
     if(!isW||!isFinite(v)||!isFinite(p)||p<=0||v===p) return;
     const up=(v>=p*1.5&&v-p>=5), dn=(v<=p*0.55&&p-v>=5);
     if(!(up||dn)) return;
@@ -1150,13 +1151,13 @@ document.querySelectorAll('input[data-k]').forEach(inp=>{
     clearTimeout(w._t); w._t=setTimeout(()=>{ w.remove(); },15000);
   });
   inp.addEventListener('input',()=>{
-    localStorage.setItem(K(),inp.value);
+    inp._typed=true; localStorage.setItem(K(),inp.value);
     const ok=inp.parentNode.querySelector('.ok'); if(ok){ok.classList.add('show'); clearTimeout(ok._t); ok._t=setTimeout(()=>ok.classList.remove('show'),1100);}
     const kb=inp.dataset.k.slice(0,-1), id=kb.split('~')[0], e=META[id]; if(e){const t=targets(e,kb); document.getElementById('last-'+id).textContent=t.last; document.getElementById('next-'+id).textContent=t.next;}
   });
 });
 
-document.addEventListener('click',ev=>{ const u=ev.target.closest('.undoW'); if(!u) return; const w=u.closest('.bigjump'); if(w&&w._inp){ w._inp.value=w._p; w._inp.dispatchEvent(new Event('input')); } if(w) w.remove(); });
+document.addEventListener('click',ev=>{ const u=ev.target.closest('.undoW'); if(!u) return; const w=u.closest('.bigjump'); if(w&&w._inp){ w._inp.value=w._p; w._inp.dispatchEvent(new Event('input')); w._inp._prev=w._p; w._inp.dispatchEvent(new Event('change')); } if(w) w.remove(); });
 
 // ✅ همه‌ی حرکت‌های اصلیِ روز تیک خورد → «امروز این جلسه رو زدم» خودکار تیک می‌خوره (آرمان ۱۵.۱۰). شکم/پلانک/ساق/داخل‌وخارج‌ران اختیاری‌ان.
 // اگه بعدش یه حرکت رو برداری، جلسه‌ای که خودکار ثبت شده بود هم برمی‌گرده (جلسه‌ی دستی دست‌نخورده می‌مونه).
