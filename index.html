@@ -694,7 +694,7 @@ SERIES[103]=(function(){ const w=wk103();
 })();
 // ⏩ یک‌بار خودکار می‌ره رو ۱۰۳. زمان‌دار ثبت می‌شه تا تو سینک برنده شه و بقیه‌ی دستگاه‌ها هم بیان.
 // دستگاهِ تازه (هنوز bf_ts نداره، مثلاً اپِ تازه نصب‌شده) کاری نمی‌کنه — اول سینک وضعیت رو بیاره، وگرنه شمارشِ هفته از نو می‌شد.
-(function(){ try{ if(localStorage.getItem('bf_s103go')||!localStorage.getItem('bf_ts')) return;
+(function(){ try{ if(localStorage.getItem('bf_s103go')||!localStorage.getItem('bf_ts')||+(localStorage.getItem('bf_serial')||0)>103) return;   // نصبِ تازه که قبل از سینک یه دکمه خورده: برنگرده رو ۱۰۳
   const now=Date.now(); let T={}; try{ T=JSON.parse(localStorage.getItem('bf_ts')||'{}')||{}; }catch(e){}
   const kv={bf_s103go:'1',bf_serial:'103',bf_serblock:'103',bf_blockstart:today()};
   Object.keys(kv).forEach(k=>{ localStorage.setItem(k,kv[k]); T[k]=now; });
@@ -796,8 +796,8 @@ SERIES[104]={name:'سری ۱۰۴ — زاویه‌ی تازه 💪',data:S104,
   Object.keys(kv).forEach(k=>{ localStorage.setItem(k,kv[k]); T[k]=now; });
   localStorage.setItem('bf_ts',JSON.stringify(T));
  }catch(e){} })();
-// ✈️ یک‌بار خودکار می‌بردش رو سریِ استانبول. بعدش هر وقت خواست دستی عوض می‌کنه و دیگه کاری باهاش نداریم.
-if(!localStorage.getItem('bf_ist2026')){ localStorage.setItem('bf_ist2026','1'); localStorage.setItem('bf_serial','101'); }
+// ۲۶.۱۲ (آرمان #700 «اپ رو دوباره نصب کردم ولی تمرین‌ها قدیمی‌اند»): نصبِ تازه تا رسیدنِ دیتای سرور سری ۱۰۱ رو نشون می‌داد. حالا از اول سریِ فعلی. مُهر نمی‌خوره، سرور برنده‌ست.
+if(!localStorage.getItem('bf_ist2026')){ localStorage.setItem('bf_ist2026','1'); localStorage.setItem('bf_serial','104'); }
 const ACTIVE=(function(){ const c=+(localStorage.getItem('bf_serial')||2); return SERIES[c]?c:2; })();
 const SLBL=SERIES[ACTIVE].lbl||null, SSUB=SERIES[ACTIVE].sub||null;
 const CRD=SERIES[ACTIVE].cardio||'کراس یا تردمیلِ شیب‌دار';   // تو هتلِ استانبول تردمیل و کراس نیست — دوچرخه و پله‌نورد هست
