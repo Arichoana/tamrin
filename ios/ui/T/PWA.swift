@@ -33,6 +33,8 @@ final class PWA: XCTestCase {
     for a in [app, sb] { let b = a.alerts.buttons["Allow"].firstMatch; if b.waitForExistence(timeout: 2) { b.tap(); log("ALLOWED in \(a == sb ? "springboard" : "app")"); nap(1); let c = sb.alerts.buttons["Allow"].firstMatch; if c.exists { c.tap(); log("system Allow too") }; return } }
     log("no permission window")
   }
+  func closeSheet(_ app: XCUIApplication) { app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 200, dy: 190)).tap(); nap(1.2) }
+  func hold(_ app: XCUIApplication, _ t: Double) { front = app; app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: micAt.x, dy: micAt.y)).press(forDuration: t); log("held \(t)s"); nap(0.5); shot("hold_\(Int(t))") }
   func testHome() {
     addUIInterruptionMonitor(withDescription: "mic") { _ in true }
     continueAfterFailure = true
@@ -59,9 +61,11 @@ final class PWA: XCTestCase {
     tree("h07_app", app)
     mic(app, "h08_prompt"); tree("h08_prompt_sb", sb)
     allow(app); nap(1); shot("h09_rec")
-    http("/play?f=a5"); nap(7); shot("h10_rec2"); mic(app, "h11_after"); nap(9); shot("h12_sheet"); tree("h12_sheet", app)
-    tap([app], ["✅ اعمال کن"], 3); nap(2.5); shot("h13_applied")
-    mic(app, "h14_second"); allow(app); http("/play?f=a1"); nap(4.5); mic(app, "h15_after"); nap(8); shot("h16_sheet2"); tree("h16_sheet2", app)
-    if let name = mine.last { wa.terminate(); nap(2); sb.icons[name].firstMatch.tap(); nap(6); mic(app, "h17_relaunch"); tree("h17_relaunch_sb", sb) }
+    http("/play?f=a5"); nap(7); shot("h10_rec2"); mic(app, "h11_after"); nap(8); shot("h12_sheet"); closeSheet(app)
+    log("--- hold, real mic"); http("/play?f=a5&d=2"); hold(app, 9); allow(app); nap(9); shot("h14_hold"); closeSheet(app)
+    log("--- tap, ready-made voice"); mic(app, "h15_rec"); nap(6); mic(app, "h16_after"); nap(8); shot("h17_sheet"); tree("h17_sheet", app)
+    tap([app], ["✅ اعمال کن"], 3); nap(1); shot("h18_applied"); nap(2)
+    log("--- hold, ready-made voice"); hold(app, 7.5); nap(9); shot("h19_hold"); closeSheet(app)
+    if let name = mine.last { log("--- relaunch"); XCUIDevice.shared.press(.home); nap(2); wa.terminate(); nap(2); front = sb; if sb.icons[name].firstMatch.waitForExistence(timeout: 5) { sb.icons[name].firstMatch.tap(); nap(7); mic(app, "h20_relaunch"); log("prompt again: \(app.alerts.buttons["Allow"].firstMatch.exists || sb.alerts.buttons["Allow"].firstMatch.exists)") } }
   }
 }
