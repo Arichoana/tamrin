@@ -16,11 +16,17 @@ final class PWA: XCTestCase {
   @discardableResult func tap(_ apps: [XCUIApplication], _ labels: [String], _ wait: Double = 4) -> Bool {
     let p = NSPredicate(format: "label IN %@ OR identifier IN %@", labels, labels), end = Date().addingTimeInterval(wait)
     repeat { for a in apps where a.state != .notRunning {
-        for e in a.descendants(matching: .any).matching(p).allElementsBoundByIndex.reversed() where e.exists && e.isHittable { let l = e.label; e.tap(); log("tapped \(l) type \(e.elementType.rawValue)"); return true } }
+        for q in [a.buttons.matching(p), a.cells.matching(p), a.descendants(matching: .any).matching(p)] {
+          let e = q.firstMatch
+          if e.exists && e.isHittable { let l = e.label, f = e.frame; last = CGPoint(x: f.midX, y: f.midY); at(last); log("tapped \(l) at \(Int(f.midX)),\(Int(f.midY))"); return true } } }
       nap(0.4) } while Date() < end
     log("MISSING \(labels)"); return false
   }
-  func mic(_ n: String) { tap([wa, sb], ["فرمان صوتی"], 6); nap(1.5); shot(n) }
+  var last = CGPoint.zero, micAt = CGPoint.zero
+  func at(_ p: CGPoint) { sb.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y)).tap() }
+  func mic(_ app: XCUIApplication, _ n: String) {
+    if micAt == .zero { if tap([app], ["فرمان صوتی"], 8) { micAt = last } } else { at(micAt); log("mic tap") }
+    nap(1.5); shot(n) }
   func testHome() {
     continueAfterFailure = true
     sf.launch(); nap(3); sf.open(URL(string: base + "/index.html")!); nap(7); shot("h01_safari"); tree("h01_safari", sf)
@@ -36,14 +42,17 @@ final class PWA: XCTestCase {
     XCUIDevice.shared.press(.home); nap(2); shot("h06_home"); tree("h06_home", sb)
     let ic = sb.icons.allElementsBoundByIndex.map { $0.label }; log("icons \(ic)")
     let mine = ic.filter { $0.contains("تمرین") || $0.lowercased().contains("tamrin") || $0.contains("Basic") }
-    guard let name = mine.last else { log("NO ICON"); return }
-    if !sb.icons[name].firstMatch.isHittable { sb.swipeLeft(); nap(1) }
-    sb.icons[name].firstMatch.tap(); nap(7); shot("h07_app"); log("webapp state \(wa.state.rawValue)"); tree("h07_app", wa)
-    mic("h08_prompt"); tree("h08_prompt_sb", sb); tree("h08_prompt_wa", wa)
-    tap([sb, wa], ["Allow", "OK"], 4); nap(1.2); shot("h09_rec")
-    http("/play?f=a5"); nap(7.5); shot("h10_rec2"); mic("h11_after"); nap(9); shot("h12_sheet"); tree("h12_sheet", wa)
-    tap([wa], ["✅ اعمال کن"], 3); nap(2.5); shot("h13_applied")
-    mic("h14_second"); http("/play?f=a1"); nap(4.5); mic("h15_after"); nap(8); shot("h16_sheet2"); tree("h16_sheet2", wa)
-    wa.terminate(); nap(2); sb.icons[name].firstMatch.tap(); nap(6); mic("h17_relaunch"); tree("h17_relaunch_sb", sb)
+    var app = wa
+    if let name = mine.last {
+      if !sb.icons[name].firstMatch.isHittable { sb.swipeLeft(); nap(1) }
+      sb.icons[name].firstMatch.tap(); nap(7); shot("h07_app"); log("webapp state \(wa.state.rawValue)")
+    } else { log("NO ICON, using Safari"); app = sf; sf.activate(); nap(4); shot("h07_app") }
+    tree("h07_app", app)
+    mic(app, "h08_prompt"); tree("h08_prompt_sb", sb)
+    tap([sb, app], ["Allow", "OK"], 4); nap(1.5); shot("h09_rec")
+    http("/play?f=a5"); nap(7); shot("h10_rec2"); mic(app, "h11_after"); nap(9); shot("h12_sheet"); tree("h12_sheet", app)
+    tap([app], ["✅ اعمال کن"], 3); nap(2.5); shot("h13_applied")
+    mic(app, "h14_second"); tap([sb, app], ["Allow"], 1); http("/play?f=a1"); nap(4.5); mic(app, "h15_after"); nap(8); shot("h16_sheet2"); tree("h16_sheet2", app)
+    if let name = mine.last { wa.terminate(); nap(2); sb.icons[name].firstMatch.tap(); nap(6); mic(app, "h17_relaunch"); tree("h17_relaunch_sb", sb) }
   }
 }
