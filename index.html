@@ -2311,7 +2311,7 @@ if(!SERIES[ACTIVE].travel&&(COACH.st!=='normal'||SHORT)) document.querySelectorA
     if(todo.length) btns.push(mk('✅ اعمال کن','vb go',()=>{ 
       try{ todo.filter(i=>!i.late).concat(todo.filter(i=>i.late)).forEach(i=>i.run()); sheet({heard:heard,msg:'✅ انجام شد.',wait:1}); const s=seq; setTimeout(()=>{ if(s===seq) close(); },1300); }
       catch(e){ sheet({heard:heard,msg:'❌ نشد: '+(''+e).slice(0,120),btns:[again()]}); } }));
-    if(other||!items.length) btns.push(mk('📨 بفرست تو تلگرام','vb',()=>{ window.open('https://t.me/ArmanNutrition_bot?text='+encodeURIComponent(heard),'_blank'); }));
+    if(other||!items.length) btns.push(mk('📨 بفرست تو تلگرام','vb',()=>{ try{ const c=navigator.clipboard.writeText(heard); if(c&&c.catch) c.catch(()=>{}); }catch(e){} $('.vmsg').textContent='حرفت کپی هم شد. اگه تو تلگرام خودش نیومده بود، Paste کن.'; window.open('https://t.me/ArmanNutrition_bot?text='+encodeURIComponent(heard),'_blank'); }));
     btns.push(again());
     sheet({heard:heard,items:items,msg:(other||!items.length)?(todo.length?'بقیه‌ش رو':'این رو')+' از اینجا نمی‌تونم. بفرست تو تلگرام، اونجا جوابت رو می‌دم.':'',btns:btns});
   }
@@ -2319,12 +2319,12 @@ if(!SERIES[ACTIVE].travel&&(COACH.st!=='normal'||SHORT)) document.querySelectorA
   // ---- فرستادن
   const b64=blob=>new Promise((ok,no)=>{ const f=new FileReader(); f.onload=()=>ok((''+f.result).split(',')[1]||''); f.onerror=()=>no(f.error); f.readAsDataURL(blob); });
   // 🔇 صدای خالی رو نفرست: هوش مصنوعی از سکوتِ محض هم فرمانِ ساختگی درمیاره (تستِ ۲۶.۱۲). بلندترین تکه‌ی ۵۰ میلی‌ثانیه‌ای ملاکه.
-  async function silent(blob){ try{ const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext, buf=await new OC(1,1,44100).decodeAudioData(await blob.arrayBuffer()), d=buf.getChannelData(0), n=Math.max(1,Math.floor(buf.sampleRate/20)); let top=0;
+  async function silent(blob){ try{ const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext, buf=await new OC(1,1,44100).decodeAudioData(await blob.arrayBuffer()), d=buf.getChannelData(0), n=Math.max(1,Math.floor(buf.sampleRate/20)); let top=0; if(!d.length) return false;   // دیکودِ خالی (سافاری) = نمی‌دونیم، پس بفرست
       for(let i=0;i<d.length;i+=n){ let s=0; const z=Math.min(d.length,i+n); for(let k=i;k<z;k++) s+=d[k]*d[k]; top=Math.max(top,Math.sqrt(s/(z-i))); } return top<0.006; }catch(e){ return false; } }
-  async function send(what){
+  async function send(what,sure){
     const x=ctx||context(), my=++seq, blob=typeof what==='string'?null:what; ctx=null;
     sheet({msg:'⏳ دارم می‌فهمم چی گفتی…',wait:1});
-    if(blob&&await silent(blob)){ if(my===seq) sheet({msg:'چیزی نشنیدم (صدا خالی بود). دوباره بزن و نزدیک‌تر حرف بزن.',btns:[again()]}); return; }
+    if(blob&&!sure&&await silent(blob)){ if(my===seq) sheet({msg:'چیزی نشنیدم (صدا خالی بود). دوباره بزن و نزدیک‌تر حرف بزن.',btns:[again(),mk('حرف زدم، بفرستش','vb',()=>{ ctx=x; send(blob,true); })]}); return; }
     if(my!==seq) return;
     const ac=new AbortController(), to=setTimeout(()=>ac.abort(),40000);
     try{
