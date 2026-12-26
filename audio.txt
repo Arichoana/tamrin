@@ -1,0 +1,16 @@
+BlackHole 2ch
+Null Audio Device
+BlackHole 2ch
+Null Audio Device
+output audio device set to "BlackHole 2ch"
+input audio device set to "BlackHole 2ch"
+BlackHole 2ch
+Audio:
+    Devices:
+        BlackHole 2ch:
+          Default Input Device: Yes
+          Default Output Device: Yes
+          Input Source: Default
+          Output Source: Default
+        Null Audio Device:
+          Default System Output Device: Yes

@@ -1,0 +1,251 @@
+Attributes: Application, 0x10e734de0, pid: 30042, label: 'Safari'
+Element subtree:
+ →Application, 0x10e734de0, pid: 30042, label: 'Safari'
+    Window (Main), 0x10f0382b0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10f03a500, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10f03a620, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10f03a3b0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10f038cf0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10f03a740, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10e23c5f0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10e218ab0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10f129f40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10f128d30, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'SafariWindow?View=Narrow&BarsKeptMinimized=false&UUID=9D7B2C15-35C3-4BF6-9D9D-72FE27C49784&UsingLoweredBar=true&IsSecure=false&IsTabBarAvailable=false'
+                        Other, 0x10e242b30, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10e23c1f0, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10e23eed0, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x10f128e50, {{0.0, 0.0}, {402.0, 49.0}}
+                              Other, 0x10e244e30, {{0.0, 0.0}, {402.0, 49.0}}
+                            Other, 0x10e244f50, {{0.0, 0.0}, {402.0, 62.0}}
+                            ScrollView, 0x10e245070, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10e245190, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'TabDocument?IsLoadedUsingDesktopUserAgent=false&InReaderMode=false&UUID=FA548BF6-E299-4035-BAE1-6AB7BAFBB140&IsPrivate=false&IsPageLoaded=false&WebViewProcessID=30063'
+                                WebView, 0x10e2452b0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'WebView'
+                                  WebView, 0x10e2453d0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    WebView, 0x10e2454f0, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10e245610, {{0.0, 0.0}, {165.0, 359.0}}
+                                        Other, 0x10e245730, {{0.0, 0.0}, {165.0, 359.0}}
+                                          Other, 0x10e245850, {{0.0, 62.0}, {165.0, 359.0}}
+                                            Other, 0x10f12dd30, {{0.0, 62.0}, {165.0, 822.0}}, label: 'برنامه تمرین — Basic-Fit Essen', Focused
+                                              Other, 0x10e245970, {{0.0, 62.0}, {165.0, 88.0}}, label: 'banner', Focused
+                                                StaticText, 0x10e245a90, {{128.0, 72.0}, {28.0, 8.0}}, label: 'BASIC-FIT', value: BASIC-FIT, Focused
+                                                StaticText, 0x10f03a860, {{39.0, 71.0}, {84.0, 10.0}}, label: 'Essen · Frohnhauser Str. 71', value: Essen · Frohnhause..., Focused
+                                                Button, 0x10f03a980, {{6.0, 69.0}, {30.0, 14.0}}, label: '🔄 سینک', Focused
+                                                Other, 0x10f03aaa0, {{6.0, 86.0}, {153.0, 15.0}}, label: 'برنامه تمرین — Push / Pull / Legs', value: 1, Focused
+                                                  StaticText, 0x10f03abc0, {{34.0, 88.0}, {125.0, 11.0}}, label: 'برنامه تمرین — Push / Pull / Legs', value: برنامه تمرین — Pus..., Focused
+                                                Other, 0x10f03ace0, {{6.0, 101.0}, {153.0, 10.0}}, Focused
+                                                  StaticText, 0x10f03ae00, {{70.0, 102.0}, {89.0, 8.0}}, label: '۳ روز در هفته · مقاومتی · هدف: کات + عضله', value: ۳ روز در هفته · مق..., Focused
+                                                StaticText, 0x10f03af20, {{146.0, 117.0}, {9.0, 7.0}}, label: '۱۷۸', value: ۱۷۸, Focused
+                                                StaticText, 0x10f03b040, {{134.0, 117.0}, {13.0, 7.0}}, label: 'سانت', value:  سانت, Focused
+                                                StaticText, 0x10f03b160, {{114.0, 117.0}, {11.0, 7.0}}, label: 'الان:', value: الان: , Focused
+                                                StaticText, 0x10f03b280, {{106.0, 117.0}, {9.0, 7.0}}, label: '۱۰۳', value: ۱۰۳, Focused
+                                                StaticText, 0x10f03b3a0, {{98.0, 117.0}, {10.0, 7.0}}, label: 'کیلو', value:  کیلو, Focused
+                                                StaticText, 0x10f03b4c0, {{76.0, 117.0}, {13.0, 7.0}}, label: 'هدف:', value: هدف: , Focused
+                                                StaticText, 0x10f03b5e0, {{70.0, 117.0}, {7.0, 7.0}}, label: '۸۵', value: ۸۵, Focused
+                                                StaticText, 0x10f03b700, {{52.0, 117.0}, {20.0, 7.0}}, label: '(تا فوریه)', value:  (تا فوریه), Focused
+                                                StaticText, 0x10f03b820, {{36.0, 117.0}, {7.0, 7.0}}, label: '۴۲', value: ۴۲, Focused
+                                                StaticText, 0x10f03b940, {{27.0, 117.0}, {11.0, 7.0}}, label: 'سال', value:  سال, Focused
+                                                StaticText, 0x10f03ba60, {{128.0, 132.0}, {27.0, 7.0}}, label: 'کسری روزانه:', value: کسری روزانه: , Focused
+                                                StaticText, 0x10f03bbd0, {{117.0, 132.0}, {13.0, 7.0}}, label: '~۹۰۰', value: ~۹۰۰, Focused
+                                                StaticText, 0x10f03bcf0, {{106.0, 132.0}, {13.0, 7.0}}, label: 'کالری', value:  کالری, Focused
+                                                StaticText, 0x10f12de50, {{74.0, 132.0}, {22.0, 7.0}}, label: 'جلسات کل:', value: جلسات کل: , Focused
+                                                StaticText, 0x10f12df70, {{71.0, 132.0}, {4.0, 7.0}}, label: '۰', value: ۰, Focused
+                                              Other, 0x10f12e090, {{13.0, 160.0}, {138.0, 8.0}}, Focused
+                                                StaticText, 0x10f03be10, {{105.0, 160.0}, {46.0, 7.0}}, label: '💬 یه حرف برای امروز ·', value: 💬 یه حرف برای امر..., Focused
+                                              Other, 0x10f03bf30, {{6.0, 180.0}, {153.0, 44.0}}, Focused
+                                                StaticText, 0x10f12e2c0, {{135.0, 185.0}, {10.0, 8.0}}, label: '🔑', value: 🔑 , Focused
+                                                StaticText, 0x10f12e3e0, {{53.0, 185.0}, {83.0, 8.0}}, label: 'راز معجزه = Progressive Overload.', value: راز معجزه = Progre..., Focused
+                                                StaticText, 0x10f12e500, {{16.0, 185.0}, {128.0, 17.0}}, label: 'وزنه/تکرارِ واقعی رو ثبت کن؛ بالای هر حرکت', value:  وزنه/تکرارِ واقعی..., Focused
+                                                StaticText, 0x10f12e620, {{73.0, 194.0}, {26.0, 8.0}}, label: '«🎯 امروز»', value: «🎯 امروز», Focused
+                                                StaticText, 0x10f12e740, {{16.0, 194.0}, {128.0, 16.0}}, label: 'دقیقاً می‌گه چند ست، چند تا و چند کیلو — حساب‌کتاب با سایته. 🎬 دکمه‌ی', value:  دقیقاً می‌گه چند ..., Focused
+                                                StaticText, 0x10f12e860, {{20.0, 202.0}, {40.0, 8.0}}, label: '«▶ ویدیوی فرم»', value: «▶ ویدیوی فرم», Focused
+                                                StaticText, 0x10f12e980, {{61.0, 211.0}, {83.0, 8.0}}, label: 'گوشه‌ی هر گیف، ویدیو رو همونجا پلی می‌کنه.', value: گوشه‌ی هر گیف، وید..., Focused
+                                                Button, 0x10f12eaa0, {{9.0, 183.0}, {11.0, 11.0}}, label: '✕', Focused
+                                              StaticText, 0x10f12ebc0, {{91.0, 237.0}, {62.0, 8.0}}, label: '📅 دوره‌ی تمرین — هفته‌ی', value: 📅 دوره‌ی تمرین — ..., Focused
+                                              StaticText, 0x10f12ece0, {{88.0, 236.0}, {4.0, 9.0}}, label: '۱', value: ۱, Focused
+                                              StaticText, 0x10f12ee00, {{78.0, 237.0}, {11.0, 8.0}}, label: 'از ۴', value:  از ۴, Focused
+                                              Button, 0x10f12ef20, {{12.0, 233.0}, {36.0, 15.0}}, label: '🔄 بلوک جدید', Focused
+                                              StaticText, 0x10e2445f0, {{143.0, 267.0}, {10.0, 7.0}}, label: '🏷️', value: 🏷️ , Focused
+                                              StaticText, 0x10e244710, {{139.0, 267.0}, {6.0, 7.0}}, label: '—', value: —, Focused
+                                              Button, 0x10e244830, {{60.0, 263.0}, {46.0, 16.0}}, label: '📚 سری‌های قبلی', Focused
+                                              Button, 0x10e244950, {{12.0, 263.0}, {46.0, 16.0}}, label: '🤖 سریِ بعد با AI', Focused
+                                              Other, 0x10e244a70, {{12.0, 292.0}, {141.0, 10.0}}, Focused
+                                                StaticText, 0x10e243d60, {{114.0, 293.0}, {39.0, 8.0}}, label: '🗓 برنامه‌ی هفته', value: 🗓 برنامه‌ی هفته, Focused
+                                              Other, 0x10e243e80, {{12.0, 325.0}, {141.0, 10.0}}, Focused
+                                                StaticText, 0x10e243fa0, {{131.0, 326.0}, {22.0, 8.0}}, label: '📝 امروز', value: 📝 امروز, Focused
+                                              Other, 0x10e2440c0, {{12.0, 352.0}, {141.0, 10.0}}, Focused
+                                                StaticText, 0x10e2441e0, {{108.0, 353.0}, {45.0, 8.0}}, label: '📸 تحلیلِ بدن با AI', value: 📸 تحلیلِ بدن با AI, Focused
+                                              Other, 0x10e242f30, {{12.0, 362.0}, {141.0, 17.0}}, Focused
+                                                StaticText, 0x10e243050, {{14.0, 363.0}, {139.0, 15.0}}, label: '۱ تا ۳ عکس (جلو، بغل، پشت؛ صبح، با یه نور). عکس‌ها جایی ذخیره نمی‌شن؛ فقط متنِ تحلیل می‌مونه و سریِ بعدیِ برنامه از روش چیده می‌شه.', value: ۱ تا ۳ عکس (جلو، ب..., Focused
+                                              Button, 0x10e2433b0, {{91.0, 381.0}, {62.0, 17.0}}, label: '📸 عکس بده، تحلیل کن', Focused
+                                              Other, 0x10e245ee0, {{12.0, 417.0}, {141.0, 11.0}}, Focused
+                                                StaticText, 0x10e246000, {{71.0, 419.0}, {82.0, 8.0}}, label: '🎯 مسیر به هیکلِ ایده‌آل — جلسه‌ی', value: 🎯 مسیر به هیکلِ ا..., Focused
+                                                StaticText, 0x10e246120, {{68.0, 418.0}, {5.0, 9.0}}, label: '۰', value: ۰, Focused
+                                                StaticText, 0x10e246240, {{47.0, 419.0}, {22.0, 8.0}}, label: 'از ۱۴۴ ·', value:  از ۱۴۴ · , Focused
+                                                StaticText, 0x10e246360, {{41.0, 418.0}, {7.0, 9.0}}, label: '۰٪', value: ۰٪, Focused
+                                              Other, 0x10e246480, {{5.0, 448.0}, {155.0, 9.0}}, Focused
+                                                StaticText, 0x10e2465a0, {{105.0, 448.0}, {55.0, 8.0}}, label: '🔄 ریتمِ امروزت اینجا میاد…', value: 🔄 ریتمِ امروزت ای..., Focused
+                                              Button, 0x10e2466c0, {{72.0, 460.0}, {88.0, 18.0}}, label: '🚲 امروز هوازی زدم (کراس/تردمیل)', Focused
+                                              Other, 0x10e2467e0, {{129.0, 492.0}, {30.0, 31.0}}, Focused
+                                                StaticText, 0x10e246900, {{132.0, 496.0}, {24.0, 8.0}}, label: '🟠 Push', value: 🟠 Push, Focused
+                                                StaticText, 0x10e246a20, {{135.0, 503.0}, {18.0, 16.0}}, label: 'سینه/سرشانه', value: سینه/سرشانه, Focused
+                                              Other, 0x10e246b40, {{98.0, 492.0}, {30.0, 31.0}}, Focused
+                                                StaticText, 0x10f12f040, {{103.0, 496.0}, {20.0, 8.0}}, label: '🔵 Pull', value: 🔵 Pull, Focused
+                                                StaticText, 0x10f12f160, {{102.0, 503.0}, {22.0, 8.0}}, label: 'پشت/بازو', value: پشت/بازو, Focused
+                                              Other, 0x10f12f280, {{68.0, 492.0}, {29.0, 31.0}}, Focused
+                                                StaticText, 0x10f12f3a0, {{71.0, 496.0}, {23.0, 8.0}}, label: '🟢 Legs', value: 🟢 Legs, Focused
+                                                StaticText, 0x10f12f4c0, {{75.0, 503.0}, {15.0, 8.0}}, label: 'پا/شکم', value: پا/شکم, Focused
+                                              Other, 0x10f12f5e0, {{37.0, 492.0}, {30.0, 31.0}}, Focused
+                                                StaticText, 0x10f12f700, {{41.0, 496.0}, {21.0, 8.0}}, label: '🍽️ تغذیه', value: 🍽️ تغذیه, Focused
+                                                StaticText, 0x10f12f820, {{39.0, 503.0}, {25.0, 8.0}}, label: 'رژیم روزانه', value: رژیم روزانه, Focused
+                                              Other, 0x10f12f940, {{6.0, 492.0}, {30.0, 31.0}}, Focused
+                                                StaticText, 0x10f12fa60, {{12.0, 496.0}, {17.0, 8.0}}, label: '📺 TV', value: 📺 TV, Focused
+                                                StaticText, 0x10f12fb80, {{15.0, 503.0}, {11.0, 8.0}}, label: 'زنده', value: زنده, Focused
+                                              Other, 0x10f12fca0, {{7.0, 532.0}, {151.0, 35.0}}, Focused
+                                                StaticText, 0x10f12fdc0, {{19.0, 537.0}, {135.0, 26.0}}, label: '🔥 گرم‌کردن: ۵ دقیقه هوازی سبک + ۱ ست سبکِ حرکتِ اول. 📏 قانونِ پیشرفت: سقفِ تکرار رو تو همه‌ی ست‌ها زدی؟ جلسه‌ی بعد وزنه یه پله بالا. حرکاتِ جدید رو هفته‌ی ۱–۲ سبک بزن تا فرم بشینه.', value: 🔥 گرم‌کردن: ۵ دقی..., Focused
+                                              Other, 0x10f130200, {{6.0, 571.0}, {153.0, 21.0}}, Focused
+                                                Button, 0x10f130320, {{6.0, 572.0}, {152.0, 20.0}}, label: '📈 پیشرفتِ من ▾, 📈 پیشرفتِ من ▾', Focused
+                                                  Button, 0x10e246c60, {{116.0, 578.0}, {37.0, 8.0}}, label: '📈 پیشرفتِ من', value: 📈 پیشرفتِ من, Focused
+                                                  Button, 0x10e246d80, {{12.0, 578.0}, {5.0, 8.0}}, label: '▾', Focused
+                                              Other, 0x10e246ea0, {{6.0, 596.0}, {153.0, 22.0}}, Focused
+                                                Button, 0x10e246fc0, {{6.0, 597.0}, {152.0, 20.0}}, label: '🚲 هوازی (Cardio) ▾, 🚲 هوازی (Cardio) ▾', Focused
+                                                  Button, 0x10e2470e0, {{103.0, 603.0}, {50.0, 8.0}}, label: '🚲 هوازی (Cardio)', value: 🚲 هوازی (Cardio), Focused
+                                                  Button, 0x10e247200, {{12.0, 603.0}, {5.0, 8.0}}, label: '▾', Focused
+                                              Other, 0x10e247470, {{6.0, 621.0}, {153.0, 22.0}}, Focused
+                                                Button, 0x10e247590, {{6.0, 622.0}, {152.0, 20.0}}, label: '🏟️ همه‌ی دستگاه‌های باشگاه (مرجع آلمانی) ▾, 🏟️ همه‌ی دستگاه‌های باشگاه (مرجع آلمانی) ▾', Focused
+                                                  Button, 0x10e2476b0, {{50.0, 628.0}, {103.0, 8.0}}, label: '🏟️ همه‌ی دستگاه‌های باشگاه (مرجع آلمانی)', value: 🏟️ همه‌ی دستگاه‌ه..., Focused
+                                                  Button, 0x10e2477d0, {{12.0, 628.0}, {5.0, 8.0}}, label: '▾', Focused
+                                              Other, 0x10e2478f0, {{0.0, 642.0}, {165.0, 209.0}}, label: 'content information', Focused
+                                                Other, 0x10e247a10, {{6.0, 655.0}, {153.0, 11.0}}, label: '🎯 پلکانی یا تا ناتوانی؟', value: 3, Focused
+                                                  StaticText, 0x10e247b30, {{94.0, 656.0}, {65.0, 9.0}}, label: '🎯 پلکانی یا تا ناتوانی؟', value: 🎯 پلکانی یا تا نا..., Focused
+                                                Other, 0x10e247c50, {{6.0, 667.0}, {153.0, 40.0}}, Focused
+                                                  Other, 0x10e247d70, {{6.0, 667.0}, {145.0, 19.0}}, label: 'پلکانی ↗ (سنگینِ چندمفصلی): هر ست وزنه بالاتر، تکرار کمتر؛ ست آخریک تکرار مونده به ناتوانی.', Focused
+                                                    Other, 0x10e247e90, {{155.0, 668.0}, {3.0, 8.0}}, label: '•', Focused
+                                                    StaticText, 0x10e247fb0, {{127.0, 668.0}, {24.0, 8.0}}, label: 'پلکانی ↗', value: پلکانی ↗, Focused
+                                                    StaticText, 0x10e2480d0, {{7.0, 668.0}, {121.0, 8.0}}, label: '(سنگینِ چندمفصلی): هر ست وزنه بالاتر، تکرار کمتر؛ ست آخر', value: •  (سنگینِ چندمفصل..., Focused
+                                                    StaticText, 0x10e2481f0, {{93.0, 677.0}, {58.0, 8.0}}, label: 'یک تکرار مونده به ناتوانی', value: یک تکرار مونده به ..., Focused
+                                                    StaticText, 0x10e248310, {{92.0, 677.0}, {2.0, 8.0}}, label: '.', value: ., Focused
+                                                  Other, 0x10e248430, {{6.0, 687.0}, {145.0, 20.0}}, label: 'تا ناتوانی 🔥 (ایزوله): وزنه ثابت، ست آخر تا جایی که دیگه نتونی با فرم درست.', Focused
+                                                    Other, 0x10e248550, {{155.0, 688.0}, {3.0, 8.0}}, label: '•', Focused
+                                                    StaticText, 0x10e248670, {{119.0, 688.0}, {33.0, 8.0}}, label: 'تا ناتوانی 🔥', value: تا ناتوانی 🔥, Focused
+                                                    StaticText, 0x10e248790, {{41.0, 688.0}, {80.0, 8.0}}, label: '(ایزوله): وزنه ثابت، ست آخر تا جایی که', value:  (ایزوله): وزنه ثا..., Focused
+                                                    StaticText, 0x10e2488b0, {{16.0, 688.0}, {26.0, 8.0}}, label: 'دیگه نتونی', value: دیگه نتونی, Focused
+                                                    StaticText, 0x10e2489d0, {{11.0, 688.0}, {140.0, 17.0}}, label: 'با فرم درست.', value: •  با فرم درست., Focused
+                                                Other, 0x10e240f00, {{6.0, 711.0}, {153.0, 12.0}}, label: '📅 چرخه‌ی ۴ هفته‌ای و سری‌ها', value: 3, Focused
+                                                  StaticText, 0x10e241020, {{79.0, 712.0}, {80.0, 9.0}}, label: '📅 چرخه‌ی ۴ هفته‌ای و سری‌ها', value: 📅 چرخه‌ی ۴ هفته‌ا..., Focused
+                                                Other, 0x10e241140, {{6.0, 724.0}, {153.0, 68.0}}, Focused
+                                                  Other, 0x10e240190, {{6.0, 724.0}, {145.0, 19.0}}, label: 'هر سری ۴ هفته — حرکت‌ها ثابت، فقط وزنه/تکرار بالا (قانونِ پیشرفت: سقفِ تکرار تو همه‌ی ست‌ها = وزنه یه پله بالا).', Focused
+                                                    Other, 0x10e2402b0, {{155.0, 725.0}, {3.0, 8.0}}, label: '•', Focused
+                                                    StaticText, 0x10e2403d0, {{132.0, 725.0}, {19.0, 8.0}}, label: 'هر سری', value: هر سری , Focused
+                                                    StaticText, 0x10e2404f0, {{118.0, 725.0}, {16.0, 8.0}}, label: '۴ هفته', value: ۴ هفته, Focused
+                                                    StaticText, 0x10f130440, {{15.0, 725.0}, {136.0, 17.0}}, label: '— حرکت‌ها ثابت، فقط وزنه/تکرار بالا (قانونِ پیشرفت: سقفِ تکرار تو همه‌ی ست‌ها = وزنه یه پله بالا).', value: •  — حرکت‌ها ثابت،..., Focused
+                                                  Other, 0x10f130560, {{6.0, 744.0}, {145.0, 28.0}}, label: 'آخرِ هفته‌ی ۴ دکمه‌ی «🤖 سریِ بعد با AI» رو بزن — از رو رکوردهای خودت سریِ تازه می‌چینه. دیلودِ جدا نمی‌خواد؛ هفته‌ی اولِ هر سریِ جدید خودش سبکه.', Focused
+                                                    Other, 0x10f1307c0, {{154.0, 745.0}, {4.0, 8.0}}, label: '•', Focused
+                                                    StaticText, 0x10f1308e0, {{110.0, 745.0}, {41.0, 8.0}}, label: 'آخرِ هفته‌ی ۴ دکمه‌ی', value: آخرِ هفته‌ی ۴ دکمه..., Focused
+                                                    StaticText, 0x10f130a00, {{63.0, 745.0}, {49.0, 8.0}}, label: '«🤖 سریِ بعد با AI»', value: «🤖 سریِ بعد با AI», Focused
+                                                    StaticText, 0x10e240610, {{11.0, 745.0}, {140.0, 26.0}}, label: 'رو بزن — از رو رکوردهای خودت سریِ تازه می‌چینه. دیلودِ جدا نمی‌خواد؛ هفته‌ی اولِ هر سریِ جدید خودش سبکه.', value: •  رو بزن — از رو ..., Focused
+                                                  Other, 0x10f130b20, {{6.0, 773.0}, {145.0, 19.0}}, label: 'سری‌های قبلی همیشه از «📚 سری‌های قبلی» قابل دیدنن (فقط‌خواندنی — هیچ دیتایی گم نمی‌شه).', Focused
+                                                    Other, 0x10f130c40, {{155.0, 774.0}, {3.0, 8.0}}, label: '•', Focused
+                                                    StaticText, 0x10f03c050, {{102.0, 774.0}, {49.0, 8.0}}, label: 'سری‌های قبلی همیشه از', value: سری‌های قبلی همیشه..., Focused
+                                                    StaticText, 0x10f03c170, {{56.0, 774.0}, {47.0, 8.0}}, label: '«📚 سری‌های قبلی»', value: «📚 سری‌های قبلی», Focused
+                                                    StaticText, 0x10f03c290, {{9.0, 774.0}, {142.0, 17.0}}, label: 'قابل دیدنن (فقط‌خواندنی — هیچ دیتایی گم نمی‌شه).', value: •  قابل دیدنن (فقط..., Focused
+                                                Button, 0x10f03c3b0, {{6.0, 799.0}, {153.0, 20.0}}, label: '🗑️ پاک کردن داده‌های من', Focused
+                                                Other, 0x10f03c4d0, {{6.0, 823.0}, {153.0, 16.0}}, Focused
+                                                  StaticText, 0x10f03c5f0, {{27.0, 824.0}, {132.0, 14.0}}, label: 'ساخته‌شده برای آرمان · دستگاه‌های واقعی کلوب Frohnhauser Str. 71 · گیف: fitnessprogramer.com · ویدیو: YouTube', value: ساخته‌شده برای آرم..., Focused
+                                    Other, 0x10e240730, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                      Other, 0x10e248d20, {{396.0, 65.0}, {3.0, 744.0}}
+                                    Other, 0x10e248e40, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x10e248f60, {{65.0, 868.0}, {272.0, 3.0}}
+                                    Other, 0x10f03c710, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                      Other, 0x10f03c830, {{396.0, 65.0}, {3.0, 744.0}}
+                                    Other, 0x10e249080, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                      Other, 0x10e2491a0, {{65.0, 868.0}, {272.0, 3.0}}
+                              Other, 0x10e2492c0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x10e2493e0, {{59.0, 868.0}, {284.0, 3.0}}
+                              Other, 0x10e249500, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                Other, 0x10e249620, {{59.0, 868.0}, {284.0, 3.0}}
+                            Other, 0x10e249740, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10e249860, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10e249980, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10e249aa0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x10e249bc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10e249ce0, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x10e249e00, {{0.0, 0.0}, {402.0, 874.0}}
+                                        CollectionView, 0x10e249f20, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'StartPageCollectionView'
+                                          Other, 0x10e24a040, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x10e24a160, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Cell, 0x10e24a280, {{16.0, 82.0}, {370.0, 298.7}}, identifier: 'onboardingItemIdentifierContent-CustomizeStartPage'
+                                            Other, 0x10e24a3a0, {{16.0, 82.0}, {370.0, 298.7}}
+                                              Other, 0x10e24a4c0, {{16.0, 82.0}, {370.0, 298.7}}
+                                            Other, 0x10e24a5e0, {{16.0, 82.0}, {370.0, 298.7}}
+                                              Other, 0x10e24a700, {{36.0, 102.0}, {330.0, 258.7}}
+                                                StaticText, 0x10e24a820, {{159.3, 102.0}, {83.7, 20.3}}, label: 'Start Page'
+                                                Other, 0x10e24a940, {{46.0, 134.3}, {310.0, 130.0}}
+                                                  Image, 0x10e24aa60, {{46.0, 134.3}, {310.0, 130.0}}, identifier: 'SafariOnboardingCustomizeStartPage'
+                                                StaticText, 0x10f03c950, {{36.0, 276.3}, {330.0, 38.0}}, label: 'Customize your wallpaper and sections that appear when creating new tabs.'
+                                                Button, 0x10f03ca70, {{36.0, 326.3}, {330.0, 34.3}}, identifier: 'onboardingButton-CustomizeStartPage', label: 'Customize Start Page'
+                                                  StaticText, 0x10f03cb90, {{114.7, 333.3}, {172.3, 20.3}}, label: 'Customize Start Page'
+                                              Button, 0x10f130d60, {{347.0, 98.0}, {23.0, 23.0}}, label: 'close'
+                                          Other, 0x10e24ab80, {{16.0, 410.7}, {370.0, 36.3}}, identifier: 'privacyReportIdentifierHeader'
+                                            Other, 0x10e24aca0, {{16.0, 410.7}, {150.7, 26.3}}
+                                              StaticText, 0x10f03ccb0, {{16.0, 410.7}, {150.7, 26.3}}, label: 'Privacy Report'
+                                          Cell, 0x10f130e80, {{16.0, 447.0}, {370.0, 78.0}}, identifier: 'privacyReportIdentifierContent'
+                                            Other, 0x10f130fa0, {{16.0, 447.0}, {370.0, 78.0}}
+                                              Other, 0x10f1310c0, {{16.0, 447.0}, {370.0, 78.0}}
+                                            Other, 0x10f1311e0, {{16.0, 447.0}, {370.0, 78.0}}
+                                              StaticText, 0x10f131300, {{36.0, 467.0}, {21.0, 38.0}}, label: '0 blocked trackers'
+                                              StaticText, 0x10f131420, {{77.0, 467.0}, {289.0, 38.0}}, identifier: 'TrackersPreventedCount?TrackingPreventionDataExists=false', label: 'In the last seven days, Safari has prevented 0 trackers from profiling you.'
+                                          Cell, 0x10f131540, {{16.0, 555.0}, {370.0, 50.3}}, identifier: 'com.apple.mobilesafari.framework-customization-sectionContent'
+                                            Other, 0x10f131660, {{16.0, 555.0}, {370.0, 50.3}}
+                                              Other, 0x10f131780, {{165.7, 563.0}, {71.0, 34.3}}
+                                              Button, 0x10f1318a0, {{165.7, 563.0}, {71.0, 34.3}}, identifier: 'customizationsSheetButton', label: 'Edit'
+                                                StaticText, 0x10f1319c0, {{185.7, 570.0}, {31.0, 20.3}}, label: 'Edit'
+                                          Other, 0x10f131ae0, {{369.0, 62.0}, {30.0, 714.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                            Other, 0x10f131c00, {{396.0, 739.0}, {3.0, 34.0}}
+                                          Other, 0x10e24adc0, {{62.0, 743.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                            Other, 0x10e24aee0, {{65.0, 770.0}, {272.0, 3.0}}
+                                          Other, 0x10e24b000, {{369.0, 62.0}, {30.0, 714.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                            Other, 0x10e24b120, {{396.0, 739.0}, {3.0, 34.0}}
+                                          Other, 0x10e24b240, {{62.0, 743.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                            Other, 0x10e24b360, {{65.0, 770.0}, {272.0, 3.0}}
+                                  Other, 0x10e24b480, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x10e24b5a0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10e24b6c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'CapsuleViewController'
+                          Other, 0x10e24b7e0, {{0.0, 0.0}, {402.0, 62.0}}
+                            Other, 0x10e24b900, {{0.0, 0.0}, {402.0, 62.0}}
+                          Other, 0x10e734a70, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x10e735120, {{0.0, 776.0}, {402.0, 98.0}}
+                              Other, 0x10e735470, {{0.0, 776.0}, {402.0, 98.0}}
+                                Other, 0x10e7357e0, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x10e735b50, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x10e735ea0, {{0.0, 776.0}, {402.0, 98.0}}
+                                      Other, 0x10f131d20, {{0.0, 776.0}, {402.0, 98.0}}
+                                  Other, 0x10f131e40, {{0.0, 776.0}, {402.0, 98.0}}
+                                    Other, 0x10f131f60, {{0.0, 776.0}, {402.0, 98.0}}
+                            Other, 0x10f132080, {{34.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x10f1321a0, {{34.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x10f1322c0, {{34.0, 792.0}, {48.0, 48.0}}, label: 'Back', Disabled
+                            Other, 0x10f1323e0, {{90.0, 792.0}, {222.0, 48.0}}
+                              Other, 0x10f132500, {{90.0, 792.0}, {222.0, 48.0}}
+                                Other, 0x10f132620, {{90.0, 792.0}, {222.0, 48.0}}
+                                  Other, 0x10f132740, {{90.0, 792.0}, {222.0, 48.0}}, identifier: 'CapsuleNavigationBar?isSelected=true&isDistractionControlOverlayUp=false', Selected
+                                    Button, 0x10f132860, {{94.0, 796.0}, {40.0, 40.0}}, identifier: 'PageFormatMenuButton', label: 'Page Menu'
+                                      StaticText, 0x10f132980, {{94.0, 796.0}, {0.0, 0.0}}
+                                    TextField, 0x10f132aa0, {{165.7, 806.0}, {71.0, 20.3}}, identifier: 'TabBarItemTitle', label: 'Address', value: ‎localhost
+                                    Button, 0x10f132bc0, {{279.3, 806.0}, {17.7, 20.3}}, identifier: 'StopButton', label: 'Close'
+                            Other, 0x10f132ce0, {{320.0, 792.0}, {48.0, 48.0}}
+                              Other, 0x10f132e00, {{320.0, 792.0}, {48.0, 48.0}}
+                                Button, 0x10f132f20, {{320.0, 792.0}, {48.0, 48.0}}, label: 'More'
+                  Other, 0x10f133040, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10f133160, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10f133280, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10f1333a0, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x10e24ba20, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10e24bb40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10e24bc60, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10e734de0, pid: 30042, label: 'Safari'
+Query chain:
+ →Find: Application 'com.apple.mobilesafari'
+  Output: {
+    Application, 0x10e241940, pid: 30042, label: 'Safari'
+  }

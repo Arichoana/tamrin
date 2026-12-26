@@ -1,0 +1,58 @@
+19:13:58 page false 402x714
+19:14:54 tapped Close at 364,620
+19:15:00 MISSING ["Share", "ShareButton"]
+19:15:04 tapped More at 344,816
+19:15:32 tapped Share at 251,542
+19:16:35 MISSING ["Add to Home Screen"]
+19:16:40 MISSING ["View More", "Show More", "View More Actions"]
+19:17:12 MISSING ["Add to Home Screen"]
+19:17:24 MISSING ["Add to Home Screen"]
+19:17:54 tapped Add to Home Screen at 201,590
+19:18:48 tapped Add at 354,110
+19:19:29 icons ["", "", "Maps", "Calendar", "Calendar", "Photos", "Reminders", "News", "Maps", "Health", "Wallet", "Settings", "Fitness", "Watch", "Contacts", "Files", "Preview", "Utilities folder", "T-Runner", "تمرین", "Shortcuts", "Shortcuts", "Safari", "Messages"]
+19:19:41 page true 402x874
+19:19:45 webapp state 4
+19:20:16 pointerdown 35877
+19:20:16 pointerup 35922
+19:20:16 click 36134
+19:20:16 tapped فرمان صوتی at 362,746
+19:20:45 gum 1 ok 27883ms Mock audio device 1 live muted=false {"deviceId":"E6315399F1A0D1800171B1717FB70E851526A455","echoCancellation":true,"groupId":"5F43529E740DB13C52C028433FA0231CC0FE6D3E","sampleRate":44100,"volume":1}
+19:20:46 ALLOWED in app
+19:21:13 mic tap
+19:21:13 pointerdown 91304
+19:21:13 pointerup 91370
+19:21:13 click 91390
+19:21:13 recorded 1 audio/mp4; codecs=mp4a.40.2 467211 bytes, len 1232832 peak 0.6091 rms 0.1160
+19:21:13 voice 1 mime audio/mp4; codecs=mp4a.40.2 bytes 467211
+19:21:15 answer 1 200 2961ms {"heard":"","actions":[],"other":""}
+19:21:28 --- hold, real mic
+19:21:39 pointerdown 117229
+19:21:40 gum 2 ok 88ms Mock audio device 1 live muted=false {"deviceId":"E6315399F1A0D1800171B1717FB70E851526A455","echoCancellation":true,"groupId":"5F43529E740DB13C52C028433FA0231CC0FE6D3E","sampleRate":44100,"volume":1}
+19:21:46 pointerup 126224
+19:21:46 held 9.0s
+19:21:46 recorded 2 audio/mp4; codecs=mp4a.40.2 100954 bytes, len 399296 peak 0.6128 rms 0.1180
+19:21:46 voice 2 mime audio/mp4; codecs=mp4a.40.2 bytes 100954
+19:21:49 answer 2 200 2614ms {"heard":"","actions":[],"other":""}
+19:21:57 no permission window
+19:22:10 --- tap, ready-made voice
+19:22:13 pointerdown 153000
+19:22:13 pointerup 153103
+19:22:13 gum 3 fake running
+19:22:13 mic tap
+19:22:30 pointerdown 169900
+19:22:30 mic tap
+19:22:30 pointerup 169978
+19:22:30 recorded 3 audio/mp4; codecs=mp4a.40.2 64162 bytes, len 225733 peak 0.4638 rms 0.0598
+19:22:30 voice 3 mime audio/mp4; codecs=mp4a.40.2 bytes 64162
+19:22:34 answer 3 200 4220ms {"heard":"هک اسکات 40 کیلو 12 تا، لانجم 10 کیلو 15 تا","actions":[{"t":"log","id":"s104c1","variant":"shown","w":40,"r":12},{"t":"log","id":"s104c2","variant":"shown","w":10,"r":15}],"other":""}
+19:23:09 tapped ✅ اعمال کن at 291,734
+19:23:14 --- hold, ready-made voice
+19:23:17 gum 4 fake running
+19:23:17 pointerdown 216560
+19:23:24 held 7.5s
+19:23:24 pointerup 224059
+19:23:24 recorded 4 audio/mp4; codecs=mp4a.40.2 64162 bytes, len 225733 peak 0.4638 rms 0.0598
+19:23:24 voice 4 mime audio/mp4; codecs=mp4a.40.2 bytes 64162
+19:23:29 answer 4 200 5039ms { "heard": "هک اسکوات 40 کیلو 12 تا لانج هم 10 کیلو 15 تا", "actions": [ { "t": "log", "id": "s104c1", "variant": "shown", "w": 40, "r": 12 }, { "t": "log", "id": "s104c2", "variant": "shown", "w": 10, "r": 15 } ], "other": "" }
+19:23:40 --- relaunch
+19:24:13 page true 402x874
