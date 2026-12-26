@@ -1,0 +1,47 @@
+name: ios-test
+on:
+  push:
+    branches: [ios-test]
+permissions:
+  contents: write
+concurrency:
+  group: ios-test
+  cancel-in-progress: true
+jobs:
+  sim:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test copy and server
+        run: |
+          mkdir -p www out
+          cp ios/aud/*.m4a *.json *.png manifest.webmanifest www/
+          python3 - <<'P'
+          import re
+          s=open('index.html',encoding='utf-8',newline='').read()
+          assert len(re.findall(r"const U ?='arman'",s))==1
+          s=re.sub(r"const U ?='arman'","const U='ciiphone'",s)
+          open('www/index.html','w',encoding='utf-8',newline='').write(s)
+          P
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 30 -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost" -addext "basicConstraints=critical,CA:TRUE" -addext "extendedKeyUsage=serverAuth"
+          nohup python3 ios/serve.py > out/serve.log 2>&1 &
+      - name: Boot iPhone simulator
+        run: |
+          sw_vers | tr '\n' ' '; xcodebuild -version | tr '\n' ' '
+          xcrun simctl list devices available | grep -E "^--|iPhone" | tail -n 20
+          python3 ios/pick.py > udid.txt; cat udid.txt
+          U=$(cut -d' ' -f1 udid.txt)
+          xcrun simctl boot "$U" || true
+          xcrun simctl bootstatus "$U" -b | tail -n 2
+          xcrun simctl keychain "$U" add-root-cert cert.pem || true
+          sudo safaridriver --enable || true
+      - name: Run
+        run: python3 ios/run.py "$(cut -d' ' -f1 udid.txt)" || true
+      - name: Publish results
+        if: always()
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          mkdir -p /tmp/r && cp -R out/. /tmp/r/ && cp udid.txt /tmp/r/ || true
+          git checkout -q --orphan ios-results && git rm -rfq . && git clean -fdxq
+          cp -R /tmp/r/. . && git add -A && git commit -qm "results $GITHUB_SHA" && git push -qf origin ios-results
