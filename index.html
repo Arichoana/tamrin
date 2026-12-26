@@ -587,6 +587,7 @@ AISERS.forEach(g=>{ if(g&&g.serial>2&&g.serial!==101&&g.days) SERIES[g.serial]={
 // وزنه‌ی امروز رو خودِ سایت حساب می‌کنه (سبک ≈ ۰٫۷، برگشت ≈ ۰٫۸۵ِ بهترین رکورد، گرد به پله‌ی دستگاه). درصد هیچ‌جا نشون داده نمی‌شه.
 // چرخشِ برنامه: ۱۸ جلسه (≈ ۶ هفته تمرینِ واقعی)، یا ۸ هفته با حداقل ۱۲ جلسه → برنامه‌ی بعد خودکار چیده می‌شه (genNext).
 const CO_LIGHT=3, CO_BUILD=3, CO_BREAK=8, CO_ROT=18;
+const AUTO_ROT=false;   // 🔒 آرمان ۲۶.۱۲ «قفل»: سایت دیگه خودش برنامه‌ی AI نمی‌چینه. دکمه‌ی «🤖 سریِ بعد با AI» دستی سر جاشه.
 // ⏱ حالتِ کوتاه (آرمان ۲۶.۱۰: «نیم ساعت، ۴ حرکت هر کدوم ۲ ست انگیزه می‌ده — همیشه این‌طوری باشه تا خودم بگم»).
 // پیش‌فرض روشن؛ دکمه‌ی کنارِ اسمِ سری خاموش/روشنش می‌کنه (bf_short='0' = کامل). هر روز ۴ حرکتِ اصلی × ۲ ست، بقیه زیرِ «اگه وقت داشتی».
 // 📝 پرچم‌های امروز (آرمان ۱۱.۱۱: «اگه روش زدم اتومات برنامه‌ی اون روز عوض می‌شه»): 😴 → سبک و کوتاه، 💑/🤒 → روزِ استراحت.
@@ -1160,8 +1161,8 @@ function refreshBlock(){   // 🧠 دوره = جلسه‌های واقعیِ ه�
   document.getElementById('wkBar').style.width=(Math.min(n/CO_ROT,1)*100)+'%';
   const note=document.getElementById('wkNote');
   const stT=COACH.st==='light'?'🩹 الان: سبک':(COACH.st==='build'?'🔁 الان: برگشت':'📈 الان: عادی');
-  if(n<CO_ROT){ note.textContent=stT+' · بعد از '+faNum(CO_ROT)+' جلسه (حدود ۶ هفته تمرینِ واقعی) برنامه‌ی جدید خودش چیده می‌شه — '+faNum(CO_ROT-n)+' جلسه مونده.'; note.className='block-note'; }
-  else { note.textContent='✅ '+faNum(CO_ROT)+' جلسه تموم شد — برنامه‌ی جدید خودکار چیده می‌شه (اگه نشد، «🤖 سریِ بعد با AI» رو بزن).'; note.className='block-note warn'; }
+  if(n<CO_ROT){ note.textContent=stT+' · بعد از '+faNum(CO_ROT)+' جلسه (حدود ۶ هفته تمرینِ واقعی) '+(AUTO_ROT?'برنامه‌ی جدید خودش چیده می‌شه':'نوبتِ برنامه‌ی تازه‌ست، 🔒 خودش عوض نمی‌شه')+' — '+faNum(CO_ROT-n)+' جلسه مونده.'; note.className='block-note'; }
+  else { note.textContent='✅ '+faNum(CO_ROT)+' جلسه تموم شد — '+(AUTO_ROT?'برنامه‌ی جدید خودکار چیده می‌شه (اگه نشد، «🤖 سریِ بعد با AI» رو بزن).':'وقتِ برنامه‌ی تازه‌ست. 🔒 خودش عوض نمی‌شه؛ تو تلگرام بهم بگو.'); note.className='block-note warn'; }
 }
 document.getElementById('newBlock').addEventListener('click',()=>{
   if(confirm('بلوک جدید شروع بشه؟ شمارش هفته از ۱ شروع می‌شه.')){localStorage.setItem(BK,today()); refreshBlock();}
@@ -1979,7 +1980,7 @@ function bodyNote(){ try{ const L=JSON.parse(localStorage.getItem('bf_bodyai')||
  const ab=document.getElementById('serAI'); if(ab) ab.addEventListener('click',function(){ genNext(false); });
  // ⏰ چرخشِ خودکار (آرمان ۱۵.۱۰: «هر ۶ هفته خودت آپدیت کن»): ۱۸ جلسه، یا ۸ هفته با ≥۱۲ جلسه → برنامه‌ی بعد خودش چیده می‌شه. روزی حداکثر یه تلاش.
  // روزی که تیک خورده هیچ‌وقت (وسطِ تمرین برنامه عوض نشه) — آرمان ۰۶.۱۲
- try{ if(!SERIES[ACTIVE].travel && !trainedToday() && blockDue() && localStorage.getItem('bf_autocyc')!==today()){ localStorage.setItem('bf_autocyc',today()); setTimeout(function(){ genNext(true); },4000); } }catch(e){}
+ try{ if(AUTO_ROT && !SERIES[ACTIVE].travel && !trainedToday() && blockDue() && localStorage.getItem('bf_autocyc')!==today()){ localStorage.setItem('bf_autocyc',today()); setTimeout(function(){ genNext(true); },4000); } }catch(e){}
 })();
 
 /* ---------- 🔄 سینک بین دستگاه‌ها (ادغامِ کلید‌به‌کلید — آخرین تغییرِ هر کلید برنده) ---------- */
