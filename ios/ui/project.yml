@@ -1,0 +1,13 @@
+name: T
+options: {bundleIdPrefix: test.pwa, deploymentTarget: {iOS: "18.0"}}
+settings: {base: {CODE_SIGNING_ALLOWED: "NO", SWIFT_VERSION: "5.0", GENERATE_INFOPLIST_FILE: "YES"}}
+targets:
+  App: {type: application, platform: iOS, sources: [App]}
+  T:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [T]
+    dependencies: [{target: App}]
+    info: {path: T/Info.plist, properties: {NSAppTransportSecurity: {NSAllowsArbitraryLoads: true}}}
+schemes:
+  T: {build: {targets: {App: all, T: [test]}}, test: {targets: [T]}}

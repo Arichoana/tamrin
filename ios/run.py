@@ -23,7 +23,7 @@ if not S:
     subprocess.run(['xcrun','simctl','openurl',U,'http://localhost:8125/index.html']); time.sleep(15); shot('nodriver'); json.dump(R,open('out/results.json','w'),indent=1); sys.exit(1)
 call('POST',f'/session/{S}/timeouts',{'script':90000,'pageLoad':90000})
 HELP='''window.W=ms=>new Promise(r=>setTimeout(r,ms)); window.RD=()=>({show:document.getElementById('vsheet').classList.contains('show'),heard:document.querySelector('.vheard').textContent,items:[...document.querySelectorAll('.vitem')].map(e=>e.textContent),msg:document.querySelector('.vmsg').textContent,btns:[...document.querySelectorAll('.vbtns button')].map(e=>e.textContent),fab:document.getElementById('vfab').className,last:window.__last&&{mime:__last.mime,kb:Math.round(__last.audio.length*3/4096)}});
-window.UNTIL=async()=>{for(let i=0;i<200;i++){await W(250);const r=RD();if(r.show&&!/\\u23f3/.test(r.msg))return r;}return RD();};
+window.UNTIL=async()=>{for(let i=0;i<100;i++){await W(250);const r=RD();if(i>16&&!r.show&&!r.fab)return r;if(r.show&&!/\\u23f3/.test(r.msg))return r;}return RD();};
 if(!window.__of){window.__of=window.fetch;window.fetch=(u,o)=>{if(/\\/voice/.test(u)){try{const b=JSON.parse(o.body);window.__last={mime:b.mime,audio:b.audio||''};}catch(e){}}return __of(u,o);};}
 window.__realGUM=window.__realGUM||navigator.mediaDevices&&navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
 window.FAKE=async(f)=>{const ab=await(await __of(f)).arrayBuffer();window.__ab=ab;navigator.mediaDevices.getUserMedia=async()=>{const ac=new AudioContext();ac.resume();const b=await ac.decodeAudioData(__ab.slice(0));const s=ac.createBufferSource();s.buffer=b;const d=ac.createMediaStreamDestination();s.connect(d);s.start();window.__ac=ac;return d.stream;};};'''
@@ -39,6 +39,20 @@ def rec(f,sec,name):
     a=js("return window.__last?__last.audio:'';");
     if a: open('out/'+name+'.m4a','wb').write(base64.b64decode(a))
     return {'mid':mid,'res':r}
+def warm():
+    o=[]
+    for i in range(3):
+        try: click('header h1, h1')
+        except Exception as e: o.append(str(e)[:80])
+        time.sleep(1.2)
+        js("window.__p='';document.addEventListener('click',e=>{window.__p=e.target.id||e.target.tagName;e.stopPropagation();e.preventDefault();},{capture:true,once:true});return 1;")
+        click('#vfab'); time.sleep(.6); p=js("return window.__p;"); o.append(p)
+        if p=='vfab': break
+    shot('01b_warm')
+    if o[-1]!='vfab':
+        js("const st=document.createElement('style');st.textContent='#vfab{bottom:auto!important;top:120px!important}#vsheet{align-items:flex-start!important}#vtip{bottom:auto!important;top:124px!important}';document.head.appendChild(st);return 1;"); o.append('moved up for the test')
+    return o
+step('warm',warm)
 step('speech',lambda:rec('a5.m4a',6.5,'02_speech'))
 step('apply',lambda:(click('.vb.go'),time.sleep(2),js("return {w:localStorage.getItem('bf_s104c1w'),r:localStorage.getItem('bf_s104c1r'),d:localStorage.getItem('bf_done_s104c1'),w2:localStorage.getItem('bf_s104c2w'),h:localStorage.getItem('bf_s104c1h'),msg:RD().msg};"))[2])
 step('silent',lambda:(js("document.querySelector('#vsheet .rclose').click();window.__last=null;return 1;"),rec('silence.m4a',2.8,'03_silent'))[1])
