@@ -1,0 +1,369 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild build -project Tamrin.xcodeproj -target Tamrin -configuration Release -sdk iphoneos ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGN_IDENTITY= SYMROOT=/tmp/sym OBJROOT=/tmp/obj "START_URL=https://arichoana.github.io/tamrin/"
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGN_IDENTITY = 
+    OBJROOT = /tmp/obj
+    ONLY_ACTIVE_ARCH = YES
+    SDKROOT = iphoneos26.5
+    START_URL = https://arichoana.github.io/tamrin/
+    SYMROOT = /tmp/sym
+
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'Tamrin' in project 'Tamrin' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/tamrin/tamrin/ios/app/App/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 576650068cd450f72512070d4a3f420d
+Build description path: /tmp/obj/XCBuildData/576650068cd450f72512070d4a3f420d.xcbuilddata
+CreateBuildDirectory /tmp/sym
+    cd /Users/runner/work/tamrin/tamrin/ios/app/Tamrin.xcodeproj
+    builtin-create-build-directory /tmp/sym
+
+CreateBuildDirectory /tmp/obj
+    cd /Users/runner/work/tamrin/tamrin/ios/app/Tamrin.xcodeproj
+    builtin-create-build-directory /tmp/obj
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+    cd /Users/runner/work/tamrin/tamrin/ios/app/Tamrin.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+
+WriteAuxiliaryFile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin-c7bb73652c973c5be24ce7b9d76a47dc-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/tamrin/tamrin/ios/app/Tamrin.xcodeproj
+    write-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin-c7bb73652c973c5be24ce7b9d76a47dc-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /tmp/sym/Release-iphoneos
+    cd /Users/runner/work/tamrin/tamrin/ios/app/Tamrin.xcodeproj
+    builtin-create-build-directory /tmp/sym/Release-iphoneos
+
+CreateBuildDirectory /tmp/obj/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/tamrin/tamrin/ios/app/Tamrin.xcodeproj
+    builtin-create-build-directory /tmp/obj/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/obj/ExplicitPrecompiledModules
+    cd /Users/runner/work/tamrin/tamrin/ios/app/Tamrin.xcodeproj
+    builtin-create-build-directory /tmp/obj/ExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/obj/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/tamrin/tamrin/ios/app/Tamrin.xcodeproj
+    builtin-create-build-directory /tmp/obj/EagerLinkingTBDs/Release-iphoneos
+
+WriteAuxiliaryFile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin.hmap (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    write-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin.hmap
+
+WriteAuxiliaryFile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin.DependencyStaticMetadataFileList (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    write-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin.DependencyMetadataFileList (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    write-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-project-headers.hmap (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    write-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-own-target-headers.hmap (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    write-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-generated-files.hmap (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    write-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-all-target-headers.hmap (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    write-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-all-non-framework-target-headers.hmap (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    write-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin_const_extract_protocols.json (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    write-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.SwiftFileList (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    write-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.SwiftFileList
+
+WriteAuxiliaryFile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.SwiftConstValuesFileList (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    write-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.LinkFileList (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    write-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.LinkFileList
+
+WriteAuxiliaryFile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin-OutputFileMap.json (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    write-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin-OutputFileMap.json
+
+MkDir /tmp/sym/Release-iphoneos/Tamrin.app (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    /bin/mkdir -p /tmp/sym/Release-iphoneos/Tamrin.app
+
+MkDir /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_output/unthinned (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    /bin/mkdir -p /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_output/unthinned
+
+MkDir /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_output/thinned (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    /bin/mkdir -p /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/tamrin/tamrin/ios/app/App/Assets.xcassets (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/tamrin/tamrin/ios/app/App/Assets.xcassets --compile /tmp/sym/Release-iphoneos/Tamrin.app --output-format human-readable-text --notices --warnings --export-dependency-info /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_dependencies --output-partial-info-plist /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --platform iphoneos --bundle-identifier app.tamrin.trainer --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources/GeneratedAssetSymbols.h
+/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /tmp/sym/Release-iphoneos/Tamrin.app /Users/runner/work/tamrin/tamrin/ios/app/App/Assets.xcassets (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/tamrin/tamrin/ios/app/App/Assets.xcassets --compile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_dependencies_thinned --output-partial-info-plist /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_generated_info.plist_thinned
+/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver Tamrin normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Tamrin -O -whole-module-optimization @/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -Xfrontend -serialize-debugging-options -swift-version 5 -I /tmp/sym/Release-iphoneos -F /tmp/sym/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/obj/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-generated-files.hmap -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-own-target-headers.hmap -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-project-headers.hmap -Xcc -I/tmp/sym/Release-iphoneos/include -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources-normal/arm64 -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources/arm64 -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin-Swift.h -working-directory /Users/runner/work/tamrin/tamrin/ios/app -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation Tamrin normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Tamrin -O -whole-module-optimization @/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -Xfrontend -serialize-debugging-options -swift-version 5 -I /tmp/sym/Release-iphoneos -F /tmp/sym/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/obj/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-generated-files.hmap -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-own-target-headers.hmap -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-project-headers.hmap -Xcc -I/tmp/sym/Release-iphoneos/include -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources-normal/arm64 -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources/arm64 -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin-Swift.h -working-directory /Users/runner/work/tamrin/tamrin/ios/app -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/SwiftShims-7U1DIK5EYTJH2CE6OVLXSTTMT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_stdbool-5DQFERKZMR8U20PCKUTJI0KYV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_stddef-5GO2Y2D91AVUNR7J741R82QN7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/_AvailabilityInternal-4AEK8ZTN73LJG28QK4HE87B6B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/ptrcheck-9GUQ4O3I0KODASPOMHH3ZVAIA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/ptrauth-5VC4BL0MRUZEOSUS2TL3ODZPO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_float-5H24K7M4QH5Y7A9R4HBYDYD4I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/_DarwinFoundation1-73A6DLC28026EA0C1X58SWVU1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_stdarg-D0WOWWPVBW1O8T8O3LAFSJ71P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/_SwiftConcurrencyShims-EEQWPXUMNH0CTG2YE16YJBPOD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/DeveloperToolsSupport-16RRQHWQPL3D6E7ZDE4R9QIEH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_limits-AAXAU0GGIA372X4OXSI4OTSNC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/_DarwinFoundation2-1CF2EYMP5UYRXVQ7V3NIE9KP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_tgmath-8QIP2QD58AR8RTIP8DA8OTCA7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/sys_types-DK9PHYPRB29JSMPTRLZIYNXR3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_stdint-7I6U0G785UWEKTLP6Y3B00NIM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_intrinsics-3SNBBO7P9M8XDRS22RSMHAZSW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_stdatomic-6WXI48AKUCE60K0KU697PBX2W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/_DarwinFoundation3-98686R56B6UKCZBPRKDSKSXU2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_inttypes-CCI0BSAU571MJFQZT8D7PV0LV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/Darwin-AG9MJ2ZS0ZYP87A0C2ECTE2OF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/simd-BT1ZM276I8NQ27F6EVURO0VWT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/MachO-EARKS6GKSSGX5S2UCGFVUX8QO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/ObjectiveC-6RUWFUEFN001BSZFUJ6SURDP1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/os_object-64HP3KQFYXUNZ9K231FHOW2NG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/os_workgroup-A7N0HAOZQ7R2JF0SZ7BUIOS60.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/Spatial-70U5PEARPC4Q2A3L6Q0F0Q0RQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/Dispatch-1O3SFRJHEI9BXABG1UO7GO4Z0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/dnssd-72MWKI68C2ZOHD2A6A9ZEVJOG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/CoreFoundation-5XL7HJHDNCS96YWW0LNZ8UNLS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/XPC-5693WQN1EK30SE1YIMZSUXWNJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/CoreGraphics-67DEQG8V7B45PNET0D1CJPYS4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/Security-5GTGEGOXGAF1X2H4YG4NK9UCG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/os-37MH7E2HWUSOM6NQUKTM9XVZ0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/CFNetwork-7ODPAOHOGNMMJCY5AXVEB4JRW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/ImageIO-1PSUDUBKTZCTZCWM3V07I7UME.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/CoreText-4HEZXMK29PGVD62OKQYFJCNXH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/Foundation-4YNQ9FYLNX1UNWZCRASDELKOR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/IOSurface-1C19TKFB41DW1VLHUK3BZCT78.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/OSLog-4JAGKKSWH25520VHBH891IAJ8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/FileProvider-BUJ6V7DSON8VFKSLLQOZL1BZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/UserNotifications-3DQ2S79SL80L5FFVLQLMLBLKZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/UniformTypeIdentifiers-CDGK15QVN8AQ87N9JEUE1XNU2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/Network-33VE4HCM4EIGNF6BEEU352C3L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/DataDetection-4TG3KIVZOL73JQPZV0G27RAYU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/CoreData-7AZ20GK78IMV33LPN9TWQ0YLT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/CoreTransferable-1A75LO75KY57H4JPL2L6IG10B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/Metal-2J1R2C77BYFMBE9QO7X7ATP4P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/OpenGLES-5CRLTIHPD9OP909U7XURV88ES.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/Symbols-7IMLNZOON7O4O2CGJ4AVIGO9G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/UIUtilities-BAXPFZB8ALICVU2ON41M9TUIC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/Accessibility-7LXR1ZBEO010K4SXS4VNSQ3RK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/CoreVideo-4PTKL0TDTJTZ7LZE19MMV89PP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/QuartzCore-ARCTF7YXVWWCT3X0NRRKZNOU2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/CoreImage-BR7AE55KPJHFB1SDPESLLKZVN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/SwiftUICore-6QSUJOOZXJGFPNZLX9GAZG6VC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/UIKit-EBSI5X2M5HLH13SYJF4H0O42J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/SwiftUI-9PFAO2W4W9T6BQOC1BU2N4TB8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/obj/SwiftExplicitPrecompiledModules/WebKit-8UA8DZ9W0NPLAW1Z74GFS8RGY.pcm
+
+SwiftCompile normal arm64 Compiling\ TamrinApp.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/tamrin/tamrin/ios/app/App/TamrinApp.swift /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/simd.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreTransferable.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DataDetection.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Accessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreGraphics.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUICore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/QuartzCore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Network.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_WebKit_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Metal.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/WebKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreVideo.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/os.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreImage.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Spatial.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UIKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreData.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/FileProvider.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Symbols.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/OSLog.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Distributed.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreText.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DeveloperToolsSupport.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /tmp/obj/SwiftExplicitPrecompiledModules/os-37MH7E2HWUSOM6NQUKTM9XVZ0.pcm /tmp/obj/SwiftExplicitPrecompiledModules/Darwin-AG9MJ2ZS0ZYP87A0C2ECTE2OF.pcm /tmp/obj/SwiftExplicitPrecompiledModules/FileProvider-BUJ6V7DSON8VFKSLLQOZL1BZ.pcm /tmp/obj/SwiftExplicitPrecompiledModules/SwiftUICore-6QSUJOOZXJGFPNZLX9GAZG6VC.pcm /tmp/obj/SwiftExplicitPrecompiledModules/Metal-2J1R2C77BYFMBE9QO7X7ATP4P.pcm /tmp/obj/SwiftExplicitPrecompiledModules/QuartzCore-ARCTF7YXVWWCT3X0NRRKZNOU2.pcm /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_inttypes-CCI0BSAU571MJFQZT8D7PV0LV.pcm /tmp/obj/SwiftExplicitPrecompiledModules/Spatial-70U5PEARPC4Q2A3L6Q0F0Q0RQ.pcm /tmp/obj/SwiftExplicitPrecompiledModules/CoreData-7AZ20GK78IMV33LPN9TWQ0YLT.pcm /tmp/obj/SwiftExplicitPrecompiledModules/CoreTransferable-1A75LO75KY57H4JPL2L6IG10B.pcm /tmp/obj/SwiftExplicitPrecompiledModules/IOSurface-1C19TKFB41DW1VLHUK3BZCT78.pcm /tmp/obj/SwiftExplicitPrecompiledModules/WebKit-8UA8DZ9W0NPLAW1Z74GFS8RGY.pcm /tmp/obj/SwiftExplicitPrecompiledModules/CFNetwork-7ODPAOHOGNMMJCY5AXVEB4JRW.pcm /tmp/obj/SwiftExplicitPrecompiledModules/Accessibility-7LXR1ZBEO010K4SXS4VNSQ3RK.pcm /tmp/obj/SwiftExplicitPrecompiledModules/SwiftUI-9PFAO2W4W9T6BQOC1BU2N4TB8.pcm /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_stdbool-5DQFERKZMR8U20PCKUTJI0KYV.pcm /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_stdatomic-6WXI48AKUCE60K0KU697PBX2W.pcm /tmp/obj/SwiftExplicitPrecompiledModules/os_object-64HP3KQFYXUNZ9K231FHOW2NG.pcm /tmp/obj/SwiftExplicitPrecompiledModules/simd-BT1ZM276I8NQ27F6EVURO0VWT.pcm /tmp/obj/SwiftExplicitPrecompiledModules/UniformTypeIdentifiers-CDGK15QVN8AQ87N9JEUE1XNU2.pcm /tmp/obj/SwiftExplicitPrecompiledModules/DeveloperToolsSupport-16RRQHWQPL3D6E7ZDE4R9QIEH.pcm /tmp/obj/SwiftExplicitPrecompiledModules/ptrauth-5VC4BL0MRUZEOSUS2TL3ODZPO.pcm /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_stdint-7I6U0G785UWEKTLP6Y3B00NIM.pcm /tmp/obj/SwiftExplicitPrecompiledModules/_AvailabilityInternal-4AEK8ZTN73LJG28QK4HE87B6B.pcm /tmp/obj/SwiftExplicitPrecompiledModules/MachO-EARKS6GKSSGX5S2UCGFVUX8QO.pcm /tmp/obj/SwiftExplicitPrecompiledModules/_DarwinFoundation2-1CF2EYMP5UYRXVQ7V3NIE9KP.pcm /tmp/obj/SwiftExplicitPrecompiledModules/Foundation-4YNQ9FYLNX1UNWZCRASDELKOR.pcm /tmp/obj/SwiftExplicitPrecompiledModules/SwiftShims-7U1DIK5EYTJH2CE6OVLXSTTMT.pcm /tmp/obj/SwiftExplicitPrecompiledModules/UIKit-EBSI5X2M5HLH13SYJF4H0O42J.pcm /tmp/obj/SwiftExplicitPrecompiledModules/CoreText-4HEZXMK29PGVD62OKQYFJCNXH.pcm /tmp/obj/SwiftExplicitPrecompiledModules/ptrcheck-9GUQ4O3I0KODASPOMHH3ZVAIA.pcm /tmp/obj/SwiftExplicitPrecompiledModules/Network-33VE4HCM4EIGNF6BEEU352C3L.pcm /tmp/obj/SwiftExplicitPrecompiledModules/ImageIO-1PSUDUBKTZCTZCWM3V07I7UME.pcm /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_limits-AAXAU0GGIA372X4OXSI4OTSNC.pcm /tmp/obj/SwiftExplicitPrecompiledModules/DataDetection-4TG3KIVZOL73JQPZV0G27RAYU.pcm /tmp/obj/SwiftExplicitPrecompiledModules/Security-5GTGEGOXGAF1X2H4YG4NK9UCG.pcm /tmp/obj/SwiftExplicitPrecompiledModules/_SwiftConcurrencyShims-EEQWPXUMNH0CTG2YE16YJBPOD.pcm /tmp/obj/SwiftExplicitPrecompiledModules/Symbols-7IMLNZOON7O4O2CGJ4AVIGO9G.pcm /tmp/obj/SwiftExplicitPrecompiledModules/_DarwinFoundation3-98686R56B6UKCZBPRKDSKSXU2.pcm /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_stdarg-D0WOWWPVBW1O8T8O3LAFSJ71P.pcm /tmp/obj/SwiftExplicitPrecompiledModules/UserNotifications-3DQ2S79SL80L5FFVLQLMLBLKZ.pcm /tmp/obj/SwiftExplicitPrecompiledModules/CoreImage-BR7AE55KPJHFB1SDPESLLKZVN.pcm /tmp/obj/SwiftExplicitPrecompiledModules/OSLog-4JAGKKSWH25520VHBH891IAJ8.pcm /tmp/obj/SwiftExplicitPrecompiledModules/_DarwinFoundation1-73A6DLC28026EA0C1X58SWVU1.pcm /tmp/obj/SwiftExplicitPrecompiledModules/Dispatch-1O3SFRJHEI9BXABG1UO7GO4Z0.pcm /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_intrinsics-3SNBBO7P9M8XDRS22RSMHAZSW.pcm /tmp/obj/SwiftExplicitPrecompiledModules/CoreFoundation-5XL7HJHDNCS96YWW0LNZ8UNLS.pcm /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_float-5H24K7M4QH5Y7A9R4HBYDYD4I.pcm /tmp/obj/SwiftExplicitPrecompiledModules/UIUtilities-BAXPFZB8ALICVU2ON41M9TUIC.pcm /tmp/obj/SwiftExplicitPrecompiledModules/os_workgroup-A7N0HAOZQ7R2JF0SZ7BUIOS60.pcm /tmp/obj/SwiftExplicitPrecompiledModules/dnssd-72MWKI68C2ZOHD2A6A9ZEVJOG.pcm /tmp/obj/SwiftExplicitPrecompiledModules/OpenGLES-5CRLTIHPD9OP909U7XURV88ES.pcm /tmp/obj/SwiftExplicitPrecompiledModules/sys_types-DK9PHYPRB29JSMPTRLZIYNXR3.pcm /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_stddef-5GO2Y2D91AVUNR7J741R82QN7.pcm /tmp/obj/SwiftExplicitPrecompiledModules/ObjectiveC-6RUWFUEFN001BSZFUJ6SURDP1.pcm /tmp/obj/SwiftExplicitPrecompiledModules/CoreGraphics-67DEQG8V7B45PNET0D1CJPYS4.pcm /tmp/obj/SwiftExplicitPrecompiledModules/CoreVideo-4PTKL0TDTJTZ7LZE19MMV89PP.pcm /tmp/obj/SwiftExplicitPrecompiledModules/_Builtin_tgmath-8QIP2QD58AR8RTIP8DA8OTCA7.pcm /tmp/obj/SwiftExplicitPrecompiledModules/XPC-5693WQN1EK30SE1YIMZSUXWNJ.pcm /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin-dependencies-1.json (in target 'Tamrin' from project 'Tamrin')
+
+CompileSwift normal arm64 (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling TamrinApp.swift, GeneratedAssetSymbols.swift (in target 'Tamrin' from project 'Tamrin')
+
+SwiftDriver\ Compilation\ Requirements Tamrin normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Tamrin -O -whole-module-optimization @/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios16.0 -g -Xfrontend -serialize-debugging-options -swift-version 5 -I /tmp/sym/Release-iphoneos -F /tmp/sym/Release-iphoneos -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/com.apple.DeveloperTools/26.6-17F113/Xcode/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/obj/SwiftExplicitPrecompiledModules -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-generated-files.hmap -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-own-target-headers.hmap -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin-project-headers.hmap -Xcc -I/tmp/sym/Release-iphoneos/include -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources-normal/arm64 -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources/arm64 -Xcc -I/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin-Swift.h -working-directory /Users/runner/work/tamrin/tamrin/ios/app -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources/Tamrin-Swift.h /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin-Swift.h (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    builtin-swiftHeaderTool -arch arm64 /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin-Swift.h -o /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/DerivedSources/Tamrin-Swift.h
+
+Copy /tmp/sym/Release-iphoneos/Tamrin.swiftmodule/arm64-apple-ios.swiftmodule /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.swiftmodule (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.swiftmodule /tmp/sym/Release-iphoneos/Tamrin.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /tmp/sym/Release-iphoneos/Tamrin.swiftmodule/arm64-apple-ios.swiftdoc /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.swiftdoc (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.swiftdoc /tmp/sym/Release-iphoneos/Tamrin.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /tmp/sym/Release-iphoneos/Tamrin.swiftmodule/arm64-apple-ios.abi.json /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.abi.json (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.abi.json /tmp/sym/Release-iphoneos/Tamrin.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /tmp/sym/Release-iphoneos/Tamrin.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.swiftsourceinfo (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.swiftsourceinfo /tmp/sym/Release-iphoneos/Tamrin.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /tmp/sym/Release-iphoneos/Tamrin.app/Tamrin normal (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/tmp/obj/EagerLinkingTBDs/Release-iphoneos -L/tmp/sym/Release-iphoneos -F/tmp/obj/EagerLinkingTBDs/Release-iphoneos -F/tmp/sym/Release-iphoneos -filelist /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin_lto.o -Xlinker -dependency_info -Xlinker /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.swiftmodule @/tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin-linker-args.resp -o /tmp/sym/Release-iphoneos/Tamrin.app/Tamrin
+
+LinkAssetCatalog /Users/runner/work/tamrin/tamrin/ios/app/App/Assets.xcassets (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    builtin-linkAssetCatalog --thinned /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_output/thinned --thinned-dependencies /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_generated_info.plist_thinned --unthinned /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_output/unthinned --unthinned-dependencies /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_generated_info.plist_unthinned --output /tmp/sym/Release-iphoneos/Tamrin.app --plist-output /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_generated_info.plist
+note: Emplaced /tmp/sym/Release-iphoneos/Tamrin.app/AppIcon76x76@2x~ipad.png (in target 'Tamrin' from project 'Tamrin')
+note: Emplaced /tmp/sym/Release-iphoneos/Tamrin.app/Assets.car (in target 'Tamrin' from project 'Tamrin')
+note: Emplaced /tmp/sym/Release-iphoneos/Tamrin.app/AppIcon60x60@2x.png (in target 'Tamrin' from project 'Tamrin')
+
+ProcessInfoPlistFile /tmp/sym/Release-iphoneos/Tamrin.app/Info.plist /Users/runner/work/tamrin/tamrin/ios/app/App/Info.plist (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    builtin-infoPlistUtility /Users/runner/work/tamrin/tamrin/ios/app/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/sym/Release-iphoneos/Tamrin.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /tmp/sym/Release-iphoneos/Tamrin.app/Info.plist
+
+ExtractAppIntentsMetadata (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.uS7hfD/Metal.xctoolchain --module-name Tamrin --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier app.tamrin.trainer --output /tmp/sym/Release-iphoneos/Tamrin.app --target-triple arm64-apple-ios16.0 --binary-file /tmp/sym/Release-iphoneos/Tamrin.app/Tamrin --dependency-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin_dependency_info.dat --stringsdata-file /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.SwiftFileList --metadata-file-list /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin.DependencyMetadataFileList --static-metadata-file-list /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Objects-normal/arm64/Tamrin.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-26 20:00:22.965 appintentsmetadataprocessor[2308:10402] Starting appintentsmetadataprocessor export
+2026-12-26 20:00:23.001 appintentsmetadataprocessor[2308:10402] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /tmp/sym/Release-iphoneos/Tamrin.app (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/sym/Release-iphoneos/Tamrin.app/Tamrin --scan-folder /tmp/sym/Release-iphoneos/Tamrin.app/Frameworks --scan-folder /tmp/sym/Release-iphoneos/Tamrin.app/PlugIns --scan-folder /tmp/sym/Release-iphoneos/Tamrin.app/SystemExtensions --scan-folder /tmp/sym/Release-iphoneos/Tamrin.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.uS7hfD/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/sym/Release-iphoneos/Tamrin.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+GenerateDSYMFile /tmp/sym/Release-iphoneos/Tamrin.app.dSYM /tmp/sym/Release-iphoneos/Tamrin.app/Tamrin (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /tmp/sym/Release-iphoneos/Tamrin.app/Tamrin -o /tmp/sym/Release-iphoneos/Tamrin.app.dSYM
+
+AppIntentsSSUTraining (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/sym/Release-iphoneos/Tamrin.app/Info.plist --temp-dir-path /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/ssu --bundle-id app.tamrin.trainer --product-path /tmp/sym/Release-iphoneos/Tamrin.app --extracted-metadata-path /tmp/sym/Release-iphoneos/Tamrin.app/Metadata.appintents --metadata-file-list /tmp/obj/Tamrin.build/Release-iphoneos/Tamrin.build/Tamrin.DependencyMetadataFileList --source-file /tmp/sym/Release-iphoneos/Tamrin.app/Info.plist --archive-ssu-assets
+2026-12-26 20:00:23.103 appintentsnltrainingprocessor[2314:10413] Parsing options for appintentsnltrainingprocessor
+2026-12-26 20:00:23.104 appintentsnltrainingprocessor[2314:10413] Starting AppIntents SSU YAML Generation
+2026-12-26 20:00:23.115 appintentsnltrainingprocessor[2314:10413] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /tmp/sym/Release-iphoneos/Tamrin.app (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    builtin-RegisterExecutionPolicyException /tmp/sym/Release-iphoneos/Tamrin.app
+
+Validate /tmp/sym/Release-iphoneos/Tamrin.app (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    builtin-validationUtility /tmp/sym/Release-iphoneos/Tamrin.app -shallow-bundle -infoplist-subpath Info.plist
+warning: All interface orientations must be supported unless the app requires full screen. (in target 'Tamrin' from project 'Tamrin')
+
+Touch /tmp/sym/Release-iphoneos/Tamrin.app (in target 'Tamrin' from project 'Tamrin')
+    cd /Users/runner/work/tamrin/tamrin/ios/app
+    /usr/bin/touch -c /tmp/sym/Release-iphoneos/Tamrin.app
+
+** BUILD SUCCEEDED **
+
