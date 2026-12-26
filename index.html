@@ -2377,13 +2377,19 @@ if(!SERIES[ACTIVE].travel&&(COACH.st!=='normal'||SHORT)) document.querySelectorA
       rec.onstop=()=>{ const type=(rec&&rec.mimeType)||mt||(parts[0]&&parts[0].type)||'audio/mp4', short=Date.now()-t0<500; stream.getTracks().forEach(t=>t.stop()); rec=null; idle(); quiet.forEach(m=>{ try{ const p=m.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} });
         if(cancel) return; if(short||!parts.length){ sheet({msg:'خیلی کوتاه بود. بزن، حرفت رو بگو، دوباره بزن.',btns:[again()]}); return; } send(new Blob(parts,{type:type})); };
       rec.start(); t0=Date.now(); btn.classList.add('rec'); tip.classList.add('show');
-      const paint=()=>{ const s=Math.floor((Date.now()-t0)/1000); btn.textContent='⏹'; tip.firstChild.textContent='دارم گوش می‌دم… '+faNum(s)+' ثانیه. تموم شد؟ دوباره بزن.'; if(s>=MAXS) stop(); }; paint(); tick=setInterval(paint,250);
+      const paint=()=>{ const s=Math.floor((Date.now()-t0)/1000); btn.textContent='⏹'; tip.firstChild.textContent='دارم گوش می‌دم… '+faNum(s)+' ثانیه. تموم شد؟ '+(mine?'ول کن یا ':'')+'دوباره بزن.'; if(s>=MAXS) stop(); }; paint(); tick=setInterval(paint,250);
     }catch(e){ if(stream) stream.getTracks().forEach(t=>t.stop()); rec=null; idle(); const n=(e&&e.name)||(''+e);
       sheet({msg:n==='NotAllowedError'?'🎙 اجازه‌ی میکروفن بسته‌ست. دوباره بزن و «Allow» رو انتخاب کن. اگه نپرسید: Settings آیفون ← Apps ← Safari ← Microphone. فعلاً همین پایین بنویس.':'🎙 ضبط نشد ('+n+'). فعلاً همین پایین بنویس.'}); }
     finally{ busy=false; }
   }
   const stop=()=>{ if(rec&&rec.state!=='inactive') rec.stop(); };
-  btn.addEventListener('click',()=>{ if(rec) stop(); else start(); });
+  // دو جور کار می‌کنه: یه تپ = شروع، تپِ بعدی = تموم · یا مثلِ ویسِ تلگرام نگه دار و ول کن. (شبیه‌سازِ آیفون ۲۶.۱۲: نگه داشتن، click نمی‌داد و متن رو انتخاب می‌کرد)
+  let downT=0, mine=false, ptr=false;
+  btn.addEventListener('pointerdown',e=>{ if(e.button) return; ptr=true; downT=Date.now(); mine=!rec&&!busy; if(mine) start(); else stop(); });
+  btn.addEventListener('pointerup',()=>{ if(mine&&rec&&Date.now()-downT>700&&Date.now()-t0>500) stop(); mine=false; });
+  btn.addEventListener('pointercancel',()=>{ mine=false; });
+  btn.addEventListener('contextmenu',e=>e.preventDefault());
+  btn.addEventListener('click',()=>{ if(ptr){ ptr=false; return; } if(rec) stop(); else start(); });   // صفحه‌خوان/کیبورد: click بدونِ pointer
   tip.querySelector('button').addEventListener('click',()=>{ cancel=true; stop(); });
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&rec){ cancel=true; stop(); } });
   ov.addEventListener('click',e=>{ if(e.target===ov||e.target.closest('.rclose')) close(); });
