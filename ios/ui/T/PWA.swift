@@ -18,16 +18,23 @@ final class PWA: XCTestCase {
     repeat { for a in apps where a.state != .notRunning {
         for q in [a.buttons.matching(p), a.cells.matching(p), a.descendants(matching: .any).matching(p)] {
           let e = q.firstMatch
-          if e.exists && e.isHittable { let l = e.label, f = e.frame; last = CGPoint(x: f.midX, y: f.midY); at(last); log("tapped \(l) at \(Int(f.midX)),\(Int(f.midY))"); return true } } }
+          if e.exists && e.isHittable { let l = e.label, f = e.frame; last = CGPoint(x: f.midX, y: f.midY); e.tap(); log("tapped \(l) at \(Int(f.midX)),\(Int(f.midY))"); return true } } }
       nap(0.4) } while Date() < end
     log("MISSING \(labels)"); return false
   }
   var last = CGPoint.zero, micAt = CGPoint.zero
-  func at(_ p: CGPoint) { sb.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y)).tap() }
+  var front: XCUIApplication?
+  func at(_ p: CGPoint) { (front ?? sb).coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: p.x, dy: p.y)).tap() }
   func mic(_ app: XCUIApplication, _ n: String) {
+    front = app
     if micAt == .zero { if tap([app], ["فرمان صوتی"], 8) { micAt = last } } else { at(micAt); log("mic tap") }
     nap(1.5); shot(n) }
+  func allow(_ app: XCUIApplication) {
+    for a in [app, sb] { let b = a.alerts.buttons["Allow"].firstMatch; if b.waitForExistence(timeout: 2) { b.tap(); log("ALLOWED in \(a == sb ? "springboard" : "app")"); nap(1); let c = sb.alerts.buttons["Allow"].firstMatch; if c.exists { c.tap(); log("system Allow too") }; return } }
+    log("no permission window")
+  }
   func testHome() {
+    addUIInterruptionMonitor(withDescription: "mic") { _ in true }
     continueAfterFailure = true
     sf.launch(); nap(3); sf.open(URL(string: base + "/index.html")!); nap(7); shot("h01_safari"); tree("h01_safari", sf)
     tap([sf], ["Close", "Dismiss", "close"], 3); nap(1)
@@ -49,10 +56,10 @@ final class PWA: XCTestCase {
     } else { log("NO ICON, using Safari"); app = sf; sf.activate(); nap(4); shot("h07_app") }
     tree("h07_app", app)
     mic(app, "h08_prompt"); tree("h08_prompt_sb", sb)
-    tap([sb, app], ["Allow", "OK"], 4); nap(1.5); shot("h09_rec")
+    allow(app); nap(1); shot("h09_rec")
     http("/play?f=a5"); nap(7); shot("h10_rec2"); mic(app, "h11_after"); nap(9); shot("h12_sheet"); tree("h12_sheet", app)
     tap([app], ["✅ اعمال کن"], 3); nap(2.5); shot("h13_applied")
-    mic(app, "h14_second"); tap([sb, app], ["Allow"], 1); http("/play?f=a1"); nap(4.5); mic(app, "h15_after"); nap(8); shot("h16_sheet2"); tree("h16_sheet2", app)
+    mic(app, "h14_second"); allow(app); http("/play?f=a1"); nap(4.5); mic(app, "h15_after"); nap(8); shot("h16_sheet2"); tree("h16_sheet2", app)
     if let name = mine.last { wa.terminate(); nap(2); sb.icons[name].firstMatch.tap(); nap(6); mic(app, "h17_relaunch"); tree("h17_relaunch_sb", sb) }
   }
 }
