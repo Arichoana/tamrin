@@ -31,7 +31,8 @@ jobs:
           P
           openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 30 -config ios/cert.cnf
           nohup python3 ios/serve.py > out/serve.log 2>&1 &
-          sleep 3; curl -sf http://localhost:8125/index.html | grep -c ciiphone; curl -skf https://localhost:8443/t.js | wc -c
+          for i in $(seq 1 60); do curl -skf https://localhost:8443/t.js -o /dev/null && break; sleep 1; done; echo "server after $i s"
+          curl -sf http://localhost:8125/index.html | grep -c ciiphone || { cat out/serve.log; exit 1; }
       - name: Virtual microphone
         run: |
           brew install -q xcodegen switchaudio-osx 2>&1 | tail -n 2
