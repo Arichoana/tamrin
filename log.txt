@@ -1,0 +1,17 @@
+17:33:30 tapped Close at 364,620
+17:33:34 MISSING ["Share", "ShareButton"]
+17:33:37 tapped More at 344,816
+17:33:47 tapped Share at 251,542
+17:34:03 MISSING ["Add to Home Screen"]
+17:34:05 tapped View More at 333,795
+17:34:18 tapped Add to Home Screen at 201,640
+17:34:35 tapped Add at 354,110
+17:35:52 icons ["", "", "Maps", "Calendar", "Calendar", "Photos", "Reminders", "News", "Maps", "Health", "Wallet", "Settings", "Fitness", "Watch", "Contacts", "Files", "Preview", "Utilities folder", "T-Runner", "تمرین", "Shortcuts", "Passwords", "Safari", "Messages"]
+17:36:09 webapp state 4
+17:36:19 tapped فرمان صوتی at 362,746
+17:36:24 ALLOWED in app
+17:36:36 mic tap
+17:36:57 MISSING ["✅ اعمال کن"]
+17:37:11 mic tap
+17:37:23 no permission window
+17:37:29 mic tap

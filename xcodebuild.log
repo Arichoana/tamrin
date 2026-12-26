@@ -1,0 +1,900 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project T.xcodeproj -scheme T -destination id=2842ADE0-EA39-4B18-B79F-3874B9EB5ECE -derivedDataPath /tmp/dd
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+{ platform:iOS Simulator, arch:x86_64, id:2842ADE0-EA39-4B18-B79F-3874B9EB5ECE, OS:26.5, name:iPhone 17 }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'T' in project 'T'
+        ➜ Explicit dependency on target 'App' in project 'T'
+    Target 'App' in project 'T' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 017b7cd206a4ef8187b8321f2f206b1c
+Build description path: /tmp/dd/Build/Intermediates.noindex/XCBuildData/017b7cd206a4ef8187b8321f2f206b1c.xcbuilddata
+CreateBuildDirectory /tmp/dd/Build/Products
+    cd /Users/runner/work/tamrin/tamrin/ios/ui/T.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Products
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex
+    cd /Users/runner/work/tamrin/tamrin/ios/ui/T.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/tamrin/tamrin/ios/ui/T.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CreateBuildDirectory /tmp/dd/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/tamrin/tamrin/ios/ui/T.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T-9c82ce09ca64f58b5f67a5252a7e4b03-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/tamrin/tamrin/ios/ui/T.xcodeproj
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T-9c82ce09ca64f58b5f67a5252a7e4b03-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/tamrin/tamrin/ios/ui/T.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/tamrin/tamrin/ios/ui/T.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/tamrin/tamrin/ios/ui/T.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T.hmap (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T.DependencyStaticMetadataFileList (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T.DependencyMetadataFileList (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-project-headers.hmap (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-own-target-headers.hmap (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-generated-files.hmap (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-all-target-headers.hmap (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-all-non-framework-target-headers.hmap (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/ProductTypeInfoPlistAdditions.plist (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T_const_extract_protocols.json (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.SwiftFileList (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.SwiftFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.SwiftConstValuesFileList (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.LinkFileList (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.LinkFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T-OutputFileMap.json (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/empty-App.plist (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/empty-App.plist
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_const_extract_protocols.json (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftFileList (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftConstValuesFileList (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.LinkFileList (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.LinkFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-OutputFileMap.json (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App.hmap (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App.DependencyStaticMetadataFileList (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App.DependencyMetadataFileList (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-project-headers.hmap (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-own-target-headers.hmap (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-generated-files.hmap (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-all-target-headers.hmap (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-all-non-framework-target-headers.hmap (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-DebugDylibPath-normal-arm64.txt (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-DebugDylibInstallName-normal-arm64.txt (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    write-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest
+
+MkDir /tmp/dd/Build/Products/Debug-iphonesimulator/App.app (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug-iphonesimulator/App.app
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/__preview.dylib normal (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/tmp/dd/Build/Products/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -install_name @rpath/App.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_dependency_info.dat -o /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/__preview.dylib
+
+ProcessInfoPlistFile /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/Info.plist /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/empty-App.plist (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-infoPlistUtility /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/empty-App.plist -producttype com.apple.product-type.application -genpkginfo /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/Info.plist
+
+SwiftDriver App normal arm64 com.apple.xcode.tools.swift.compiler (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name App -Onone @/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -F /tmp/dd/Build/Products/Debug-iphonesimulator -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-Swift.h -working-directory /Users/runner/work/tamrin/tamrin/ios/ui -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/DeveloperToolsSupport-5Y332BQTZ0WV8NXKDNDT5A95P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_stdarg-268EQEQZDUD6V3CEHKTODWLXF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_stdbool-8XLNB4HG7FAAO8XBX8B9FPFK7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_SwiftConcurrencyShims-YSGBX46BN2KNFK5XJLVGHB3P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/SwiftShims-C23EZFKUR14EOIXGRD6NCJW4N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_float-4U0K5KED6USVLJF2N883IA1UM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/ptrauth-EO90QZH9PM0TDUI0FUJXGU5UM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/ptrcheck-EIUDL08BRHIWW03PEZTDRRMIH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_AvailabilityInternal-44L0B0FR5EUSER9KJ1YUG7YFR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_stddef-B8MKV6G4X8QGM2KA31XLRW4H7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_DarwinFoundation1-3KHRXPI6H0WNO32LF29G9Z7R2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_limits-BDP5YWZCPH2T7XWND9YMOWNB6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_DarwinFoundation2-3F2XYU46081BJMJ1Q5QW0YZQK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/sys_types-5U2CLS0UQ17VEY0DIRWRUZQE7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_tgmath-7V83RHJ9P51ZSWZEETYX9UJQJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_stdint-68IZ5UYJ39PPPIM8I92GWDYBI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_stdatomic-3U4TP3CYIKT3DGQ6C967195ZA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_intrinsics-A0QG0WCELP0QVK6G4J0TFE1OD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_DarwinFoundation3-8VFVIWB6NNQOBQXATW5W7OPCY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/_Builtin_inttypes-4KYSC572LVTDGW0COLBYPF9OG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Darwin-7HISZVUYAFRL0OR65Y5D3RSUA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/simd-1DV7TJOT382OXT87MSZHYWID.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/ObjectiveC-D285FDLIJM3XF8J47DXJAM6GZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/MachO-7TITKNIPA2NZEFNLPK5A13A7M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Spatial-5VHQOBB1WAY80KM1JGH0R6KF6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/os_object-9L0H1CZGF4QQ6ZB2LZJB8H75U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/os_workgroup-8ZVIVCF37VB9WY5P1GK7IXGJM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Dispatch-9L6RDQCFZ625XFP425PYL5Y1H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreFoundation-CH1C5B6NX9YE1LDP4R2L15I48.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/XPC-LB2R402ZGFFKRQGQMA0FRDP5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/os-8OACVNA2I68STD7AVTZVL6ACG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CFNetwork-BXWVPPJ8KPUEVO5VBLLEHXD5Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreGraphics-7ZOX92HNO5W4D82RWB634OR6E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Security-9GUXF41TIDMY34ZL9F1HXSLMZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Foundation-6OFEHI7AYTI1J5FGAW31RXR06.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreText-CCX2C0GCMQC9KGVWFCEVXR553.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/ImageIO-28XRQ7EG427KNQEAG64HUSZ4E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/UniformTypeIdentifiers-73UAY5YVA43RAMMZ3GAJLF5KZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Accessibility-AD8RGAFMS58TJAZKV6NGTKRSP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/OSLog-5IG8M4FS1QEFQ91GVHMQJE7DW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/FileProvider-8217HDDZR0DFEVBKC8GXK4672.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreTransferable-E58LD4DJZ2WM2QQW285K57LK7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/UIUtilities-EIS2FGADA6T45THJYQ1CB3D2X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/DataDetection-5VNG3WGFZOM3J353D49QGVLAF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreData-CAC7LHEMLNEVCI9EJW7SN4RT8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Symbols-2L5RUQE3NSQ0V89MV2FIQAD2T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/UserNotifications-5ZRBPG9H0U1RFTJ7M6CIJ2Z66.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/OpenGLES-7HLDUNTQF3TD8T88REDM3G2J9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/IOSurface-5NLDO0A7K5NA6SICV56JTOK51.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/Metal-6731IE3Y0QR8SYUBUUKBM1X3G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreVideo-79CI0TRNF1BOCXRJ875GJRKJI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/CoreImage-9HTNHHW6R002DSHY4XAZ68VM4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/QuartzCore-4O2VN3DQ70EDT8QL8EU5XLL1B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/SwiftUICore-CC854WK625ZRBJ8DYW2JD4D4V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/UIKit-6K6JQOW6S77WDPES0D7IJ31O5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/ModuleCache.noindex/SwiftUI-TRFETXF9V6XQCPIFGOQG3Y8N.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ App (in target 'App' from project 'T')
+
+SwiftCompile normal arm64 /Users/runner/work/tamrin/tamrin/ios/ui/App/App.swift (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    
+
+SwiftCompile normal arm64 Compiling\ App.swift /Users/runner/work/tamrin/tamrin/ios/ui/App/App.swift (in target 'App' from project 'T')
+SwiftCompile normal arm64 /Users/runner/work/tamrin/tamrin/ios/ui/App/App.swift (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for App (in target 'App' from project 'T')
+
+SwiftDriver\ Compilation\ Requirements App normal arm64 com.apple.xcode.tools.swift.compiler (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name App -Onone @/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -F /tmp/dd/Build/Products/Debug-iphonesimulator -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-Swift.h -working-directory /Users/runner/work/tamrin/tamrin/ios/ui -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/DerivedSources/App-Swift.h /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-Swift.h (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-swiftHeaderTool -arch arm64 /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-Swift.h -o /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/DerivedSources/App-Swift.h
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/App.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftmodule (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftmodule /tmp/dd/Build/Products/Debug-iphonesimulator/App.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/App.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftdoc (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftdoc /tmp/dd/Build/Products/Debug-iphonesimulator/App.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/App.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.abi.json (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.abi.json /tmp/dd/Build/Products/Debug-iphonesimulator/App.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/App.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftsourceinfo (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftsourceinfo /tmp/dd/Build/Products/Debug-iphonesimulator/App.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver T normal arm64 com.apple.xcode.tools.swift.compiler (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name T -Onone @/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T-Swift.h -working-directory /Users/runner/work/tamrin/tamrin/ios/ui -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-DJ7Q1EPX6XQEHX0XM5ZCEBUKC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-2PBZ9MKQH6E58BZGMEGRRGSIV.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-I9GKARSR93K0.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-2JIJHPYIF30RD.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ T (in target 'T' from project 'T')
+
+SwiftCompile normal arm64 /Users/runner/work/tamrin/tamrin/ios/ui/T/PWA.swift (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    
+
+SwiftCompile normal arm64 Compiling\ PWA.swift /Users/runner/work/tamrin/tamrin/ios/ui/T/PWA.swift (in target 'T' from project 'T')
+
+SwiftCompile normal arm64 /Users/runner/work/tamrin/tamrin/ios/ui/T/PWA.swift (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for T (in target 'T' from project 'T')
+
+SwiftDriver\ Compilation\ Requirements T normal arm64 com.apple.xcode.tools.swift.compiler (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name T -Onone @/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T-Swift.h -working-directory /Users/runner/work/tamrin/tamrin/ios/ui -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/DerivedSources/T-Swift.h /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T-Swift.h (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-swiftHeaderTool -arch arm64 /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T-Swift.h -o /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/DerivedSources/T-Swift.h
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/T.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.swiftmodule (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.swiftmodule /tmp/dd/Build/Products/Debug-iphonesimulator/T.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/T.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.swiftdoc (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.swiftdoc /tmp/dd/Build/Products/Debug-iphonesimulator/T.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/T.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.abi.json (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.abi.json /tmp/dd/Build/Products/Debug-iphonesimulator/T.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/T.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.swiftsourceinfo (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.swiftsourceinfo /tmp/dd/Build/Products/Debug-iphonesimulator/T.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling PWA.swift (in target 'T' from project 'T')
+
+SwiftDriver\ Compilation T normal arm64 com.apple.xcode.tools.swift.compiler (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name T -Onone @/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T-Swift.h -working-directory /Users/runner/work/tamrin/tamrin/ios/ui -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling App.swift (in target 'App' from project 'T')
+
+SwiftDriver\ Compilation App normal arm64 com.apple.xcode.tools.swift.compiler (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name App -Onone @/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios18.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -F /tmp/dd/Build/Products/Debug-iphonesimulator -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-Swift.h -working-directory /Users/runner/work/tamrin/tamrin/ios/ui -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/App.debug.dylib normal (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/dd/Build/Products/Debug-iphonesimulator -F/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -filelist /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.LinkFileList -install_name @rpath/App.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.swiftmodule @/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/App.debug.dylib
+
+ConstructStubExecutorLinkFileList /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-ExecutorLinkFileList-normal-arm64.txt (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    construct-stub-executor-link-file-list /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/App.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'App' from project 'T')
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/App normal (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/tmp/dd/Build/Products/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App-ExecutorLinkFileList-normal-arm64.txt /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/App.debug.dylib -o /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/App
+
+ExtractAppIntentsMetadata (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.9BuKTq/Metal.xctoolchain --module-name App --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 18.0 --bundle-identifier test.pwa.App --output /tmp/dd/Build/Products/Debug-iphonesimulator/App.app --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/App --dependency-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App_dependency_info.dat --stringsdata-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftFileList --metadata-file-list /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App.DependencyMetadataFileList --static-metadata-file-list /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/Objects-normal/arm64/App.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-26 17:31:48.106 appintentsmetadataprocessor[6813:25781] Starting appintentsmetadataprocessor export
+2026-12-26 17:31:48.129 appintentsmetadataprocessor[6813:25781] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /tmp/dd/Build/Products/Debug-iphonesimulator/App.app (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/App.debug.dylib --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/Frameworks --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/PlugIns --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/SystemExtensions --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.9BuKTq/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/Info.plist --temp-dir-path /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/ssu --bundle-id test.pwa.App --product-path /tmp/dd/Build/Products/Debug-iphonesimulator/App.app --extracted-metadata-path /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/Metadata.appintents --metadata-file-list /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/App.build/App.DependencyMetadataFileList --source-file /tmp/dd/Build/Products/Debug-iphonesimulator/App.app/Info.plist --archive-ssu-assets
+2026-12-26 17:31:48.268 appintentsnltrainingprocessor[6814:25783] Parsing options for appintentsnltrainingprocessor
+2026-12-26 17:31:48.275 appintentsnltrainingprocessor[6814:25783] Starting AppIntents SSU YAML Generation
+2026-12-26 17:31:48.280 appintentsnltrainingprocessor[6814:25783] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/App.app (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/App.app
+
+Validate /tmp/dd/Build/Products/Debug-iphonesimulator/App.app (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-validationUtility /tmp/dd/Build/Products/Debug-iphonesimulator/App.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /tmp/dd/Build/Products/Debug-iphonesimulator/App.app (in target 'App' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    /usr/bin/touch -c /tmp/dd/Build/Products/Debug-iphonesimulator/App.app
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest/T normal (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -bundle -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/dd/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/Developer/Library/Frameworks -filelist /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.swiftmodule @/tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest/T
+
+ProcessInfoPlistFile /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest/Info.plist /Users/runner/work/tamrin/tamrin/ios/ui/T/Info.plist (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-infoPlistUtility /Users/runner/work/tamrin/tamrin/ios/ui/T/Info.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/ProductTypeInfoPlistAdditions.plist -o /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest/Info.plist
+
+CopySwiftLibs /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest/T --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest/Frameworks --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest/PlugIns --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest/SystemExtensions --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.9BuKTq/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.9BuKTq/Metal.xctoolchain --module-name T --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 18.0 --bundle-identifier test.pwa.T --output /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest --target-triple arm64-apple-ios18.0-simulator --binary-file /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest/T --dependency-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T_dependency_info.dat --stringsdata-file /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.SwiftFileList --metadata-file-list /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T.DependencyMetadataFileList --static-metadata-file-list /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/Objects-normal/arm64/T.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-26 17:31:49.207 appintentsmetadataprocessor[6820:25828] Starting appintentsmetadataprocessor export
+2026-12-26 17:31:49.209 appintentsmetadataprocessor[6820:25828] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest/Info.plist --temp-dir-path /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/ssu --bundle-id test.pwa.T --product-path /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest --extracted-metadata-path /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest/Metadata.appintents --metadata-file-list /tmp/dd/Build/Intermediates.noindex/T.build/Debug-iphonesimulator/T.build/T.DependencyMetadataFileList --source-file /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest/Info.plist --archive-ssu-assets
+2026-12-26 17:31:49.261 appintentsnltrainingprocessor[6821:25829] Parsing options for appintentsnltrainingprocessor
+2026-12-26 17:31:49.262 appintentsnltrainingprocessor[6821:25829] Starting AppIntents SSU YAML Generation
+2026-12-26 17:31:49.262 appintentsnltrainingprocessor[6821:25829] No AppShortcuts found - Skipping.
+
+MkDir /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app
+
+CopyAndPreserveArchs /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/T-Runner (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/T-Runner -extract arm64
+
+CopyPlistFile /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME T-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER test.pwa.T.xctrunner --macro-expansion TESTPRODUCTNAME T --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER test.pwa.T --copy-value UIDeviceFamily /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest/Info.plist --outdir /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/Frameworks
+
+RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    builtin-RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest
+
+Touch /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest (in target 'T' from project 'T')
+    cd /Users/runner/work/tamrin/tamrin/ios/ui
+    /usr/bin/touch -c /tmp/dd/Build/Products/Debug-iphonesimulator/T-Runner.app/PlugIns/T.xctest
+
+2026-12-26 17:32:43.289209+0000 T-Runner[8646:30616] [Default] Running tests...
+objc[8646]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106a90310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106b18398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-26 17:32:51.608.
+Test Suite 'T.xctest' started at 2026-12-26 17:32:51.609.
+Test Suite 'PWA' started at 2026-12-26 17:32:51.609.
+Test Case '-[T.PWA testHome]' started.
+    t =     0.00s Start Test at 2026-12-26 17:32:51.610
+    t =     1.10s Set Up
+    t =     1.11s Open com.apple.mobilesafari
+    t =     1.11s     Launch com.apple.mobilesafari
+    t =    12.13s         Setting up automation session
+    t =    12.43s         Wait for com.apple.mobilesafari to idle
+    t =    16.55s Open com.apple.mobilesafari with URL http://localhost:8125/index.html
+    t =    16.55s     Launch com.apple.mobilesafari
+    t =    16.59s         Setting up automation session
+    t =    16.59s         Wait for com.apple.mobilesafari to idle
+2026-12-26 17:33:18.257127+0000 T-Runner[8646:31065] [connection] nw_socket_handle_socket_event [C1.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:33:18.258163+0000 T-Runner[8646:31065] [connection] nw_endpoint_flow_failed_with_error [C1.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    27.44s Requesting snapshot of accessibility hierarchy for app with pid 9224
+    t =    34.58s Requesting snapshot of accessibility hierarchy for app with pid 9224
+2026-12-26 17:33:27.032317+0000 T-Runner[8646:31065] [connection] nw_socket_handle_socket_event [C2.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:33:27.032724+0000 T-Runner[8646:31065] [connection] nw_endpoint_flow_failed_with_error [C2.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    35.87s Checking existence of `Button (First Match)`
+    t =    35.91s Find the Button (First Match)
+    t =    35.96s Find the "xmark.circle.fill" Button
+    t =    35.99s Find the "xmark.circle.fill" Button
+    t =    36.03s Tap "xmark.circle.fill" Button
+    t =    36.03s     Wait for com.apple.mobilesafari to idle
+    t =    36.03s     Find the "xmark.circle.fill" Button
+    t =    36.07s     Check for interrupting elements affecting "xmark.circle.fill" Button
+    t =    36.37s     Synthesize event
+    t =    37.21s     Wait for com.apple.mobilesafari to idle
+2026-12-26 17:33:29.155872+0000 T-Runner[8646:33139] [connection] nw_socket_handle_socket_event [C3.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:33:29.156126+0000 T-Runner[8646:33139] [connection] nw_endpoint_flow_failed_with_error [C3.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    41.17s Checking existence of `Button (First Match)`
+    t =    41.41s Checking existence of `Cell (First Match)`
+    t =    41.63s Checking existence of `Any (First Match)`
+2026-12-26 17:33:33.960645+0000 T-Runner[8646:31061] [connection] nw_socket_handle_socket_event [C4.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:33:33.961366+0000 T-Runner[8646:31061] [connection] nw_endpoint_flow_failed_with_error [C4.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    42.48s Checking existence of `Button (First Match)`
+    t =    42.51s Find the Button (First Match)
+    t =    42.57s Find the "MoreMenuButton" Button
+    t =    42.59s Find the "MoreMenuButton" Button
+    t =    42.64s Tap "MoreMenuButton" Button
+    t =    42.64s     Wait for com.apple.mobilesafari to idle
+    t =    42.64s     Find the "MoreMenuButton" Button
+    t =    42.69s     Check for interrupting elements affecting "MoreMenuButton" Button
+    t =    42.87s     Synthesize event
+    t =    43.46s     Wait for com.apple.mobilesafari to idle
+2026-12-26 17:33:36.414667+0000 T-Runner[8646:33433] [connection] nw_socket_handle_socket_event [C5.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:33:36.415637+0000 T-Runner[8646:33433] [connection] nw_endpoint_flow_failed_with_error [C5.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:33:39.621884+0000 T-Runner[8646:31069] [connection] nw_socket_handle_socket_event [C6.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:33:39.622523+0000 T-Runner[8646:31069] [connection] nw_endpoint_flow_failed_with_error [C6.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    48.05s Requesting snapshot of accessibility hierarchy for app with pid 9224
+    t =    52.57s Requesting snapshot of accessibility hierarchy for app with pid 9224
+2026-12-26 17:33:44.854172+0000 T-Runner[8646:33433] [connection] nw_socket_handle_socket_event [C7.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:33:44.854913+0000 T-Runner[8646:33433] [connection] nw_endpoint_flow_failed_with_error [C7.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    53.35s Checking existence of `Button (First Match)`
+    t =    53.38s Find the Button (First Match)
+    t =    53.42s Find the "ShareButton" Button
+    t =    53.46s Find the "ShareButton" Button
+    t =    53.50s Tap "ShareButton" Button
+    t =    53.50s     Wait for com.apple.mobilesafari to idle
+    t =    53.50s     Find the "ShareButton" Button
+    t =    53.53s     Check for interrupting elements affecting "ShareButton" Button
+    t =    53.67s     Synthesize event
+    t =    54.01s     Wait for com.apple.mobilesafari to idle
+2026-12-26 17:33:47.538301+0000 T-Runner[8646:34319] [connection] nw_socket_handle_socket_event [C8.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:33:47.538634+0000 T-Runner[8646:34319] [connection] nw_endpoint_flow_failed_with_error [C8.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:33:54.155293+0000 T-Runner[8646:31061] [connection] nw_socket_handle_socket_event [C9.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:33:54.155525+0000 T-Runner[8646:31061] [connection] nw_endpoint_flow_failed_with_error [C9.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    62.60s Requesting snapshot of accessibility hierarchy for app with pid 9224
+    t =    66.99s Requesting snapshot of accessibility hierarchy for app with pid 9224
+2026-12-26 17:33:59.205800+0000 T-Runner[8646:31069] [connection] nw_socket_handle_socket_event [C10.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:33:59.206029+0000 T-Runner[8646:31069] [connection] nw_endpoint_flow_failed_with_error [C10.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    67.61s Requesting snapshot of accessibility hierarchy for app with pid 1829
+    t =    68.05s Requesting snapshot of accessibility hierarchy for app with pid 1829
+2026-12-26 17:33:59.897457+0000 T-Runner[8646:33433] [connection] nw_socket_handle_socket_event [C11.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:33:59.897628+0000 T-Runner[8646:33433] [connection] nw_endpoint_flow_failed_with_error [C11.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    68.30s Checking existence of `Button (First Match)`
+    t =    68.77s Checking existence of `Cell (First Match)`
+    t =    69.12s Checking existence of `Any (First Match)`
+    t =    69.48s Checking existence of `Button (First Match)`
+    t =    69.53s Checking existence of `Cell (First Match)`
+    t =    69.59s Checking existence of `Any (First Match)`
+    t =    70.08s Checking existence of `Button (First Match)`
+    t =    70.38s Checking existence of `Cell (First Match)`
+    t =    70.68s Checking existence of `Any (First Match)`
+    t =    71.07s Checking existence of `Button (First Match)`
+    t =    71.10s Checking existence of `Cell (First Match)`
+    t =    71.14s Checking existence of `Any (First Match)`
+2026-12-26 17:34:03.234409+0000 T-Runner[8646:31061] [connection] nw_socket_handle_socket_event [C12.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:34:03.234701+0000 T-Runner[8646:31061] [connection] nw_endpoint_flow_failed_with_error [C12.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    71.64s Checking existence of `Button (First Match)`
+    t =    71.97s Checking existence of `Cell (First Match)`
+    t =    72.26s Find the Cell (First Match)
+    t =    72.53s Find the "actionGroupCell" Cell
+    t =    72.81s Find the "actionGroupCell" Cell
+    t =    73.15s Tap "actionGroupCell" Cell
+    t =    73.15s     Wait for com.apple.mobilesafari to idle
+    t =    73.16s     Find the "actionGroupCell" Cell
+    t =    73.46s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    73.69s     Synthesize event
+    t =    74.07s     Wait for com.apple.mobilesafari to idle
+2026-12-26 17:34:05.716493+0000 T-Runner[8646:33140] [connection] nw_socket_handle_socket_event [C13.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:34:05.717900+0000 T-Runner[8646:33140] [connection] nw_endpoint_flow_failed_with_error [C13.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:34:08.160180+0000 T-Runner[8646:31065] [connection] nw_socket_handle_socket_event [C14.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:34:08.160411+0000 T-Runner[8646:31065] [connection] nw_endpoint_flow_failed_with_error [C14.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    76.56s Requesting snapshot of accessibility hierarchy for app with pid 9224
+    t =    82.13s Requesting snapshot of accessibility hierarchy for app with pid 9224
+2026-12-26 17:34:14.401038+0000 T-Runner[8646:33433] [connection] nw_socket_handle_socket_event [C15.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:34:14.401182+0000 T-Runner[8646:33433] [connection] nw_endpoint_flow_failed_with_error [C15.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    82.85s Checking existence of `Button (First Match)`
+    t =    83.22s Checking existence of `Cell (First Match)`
+    t =    83.51s Find the Cell (First Match)
+    t =    83.83s Find the "actionGroupCell" Cell
+    t =    84.24s Find the "actionGroupCell" Cell
+    t =    84.71s Tap "actionGroupCell" Cell
+    t =    84.71s     Wait for com.apple.mobilesafari to idle
+    t =    84.72s     Find the "actionGroupCell" Cell
+    t =    85.04s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    85.26s     Synthesize event
+    t =    85.79s     Wait for com.apple.mobilesafari to idle
+2026-12-26 17:34:17.990221+0000 T-Runner[8646:34991] [connection] nw_socket_handle_socket_event [C16.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:34:17.990585+0000 T-Runner[8646:34991] [connection] nw_endpoint_flow_failed_with_error [C16.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:34:18.552572+0000 T-Runner[8646:31061] [connection] nw_socket_handle_socket_event [C17.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:34:18.552758+0000 T-Runner[8646:31061] [connection] nw_endpoint_flow_failed_with_error [C17.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:34:22.005584+0000 T-Runner[8646:34991] [connection] nw_socket_handle_socket_event [C18.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:34:22.005976+0000 T-Runner[8646:34991] [connection] nw_endpoint_flow_failed_with_error [C18.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    90.41s Requesting snapshot of accessibility hierarchy for app with pid 9224
+    t =    98.43s Requesting snapshot of accessibility hierarchy for app with pid 9224
+2026-12-26 17:34:31.025136+0000 T-Runner[8646:33140] [connection] nw_socket_handle_socket_event [C19.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:34:31.025373+0000 T-Runner[8646:33140] [connection] nw_endpoint_flow_failed_with_error [C19.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    99.44s Checking existence of `Button (First Match)`
+    t =    99.84s Find the Button (First Match)
+    t =   100.24s Find the "Add" Button
+    t =   100.60s Find the "Add" Button
+    t =   100.99s Tap "Add" Button
+    t =   100.99s     Wait for com.apple.mobilesafari to idle
+    t =   100.99s     Find the "Add" Button
+    t =   101.40s     Check for interrupting elements affecting "Add" Button
+    t =   101.64s     Synthesize event
+    t =   102.14s     Wait for com.apple.mobilesafari to idle
+2026-12-26 17:34:35.238199+0000 T-Runner[8646:31069] [connection] nw_socket_handle_socket_event [C20.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:34:35.239222+0000 T-Runner[8646:31069] [connection] nw_endpoint_flow_failed_with_error [C20.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:34:39.762484+0000 T-Runner[8646:31061] [connection] nw_socket_handle_socket_event [C21.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:34:39.762698+0000 T-Runner[8646:31061] [connection] nw_endpoint_flow_failed_with_error [C21.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   108.18s Pressing Home button
+2026-12-26 17:34:42.764267+0000 T-Runner[8646:34991] [connection] nw_socket_handle_socket_event [C22.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:34:42.764617+0000 T-Runner[8646:34991] [connection] nw_endpoint_flow_failed_with_error [C22.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   111.16s Requesting snapshot of accessibility hierarchy for app with pid 1829
+2026-12-26 17:35:48.728970+0000 T-Runner[8646:31065] [connection] nw_socket_handle_socket_event [C23.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:35:48.731402+0000 T-Runner[8646:31065] [connection] nw_endpoint_flow_failed_with_error [C23.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   177.77s Get all elements bound by index for: Descendants matching type Icon
+    t =   178.20s Find the Icon (Element at index 0)
+    t =   178.42s Find the Icon (Element at index 1)
+    t =   178.52s Find the Icon (Element at index 2)
+    t =   178.64s Find the Icon (Element at index 3)
+    t =   178.79s Find the Icon (Element at index 4)
+    t =   178.89s Find the Icon (Element at index 5)
+    t =   179.00s Find the Icon (Element at index 6)
+    t =   179.08s Find the Icon (Element at index 7)
+    t =   179.17s Find the Icon (Element at index 8)
+    t =   179.27s Find the Icon (Element at index 9)
+    t =   179.34s Find the Icon (Element at index 10)
+    t =   179.45s Find the Icon (Element at index 11)
+    t =   179.53s Find the Icon (Element at index 12)
+    t =   179.63s Find the Icon (Element at index 13)
+    t =   179.70s Find the Icon (Element at index 14)
+    t =   179.77s Find the Icon (Element at index 15)
+    t =   179.87s Find the Icon (Element at index 16)
+    t =   179.96s Find the Icon (Element at index 17)
+    t =   180.05s Find the Icon (Element at index 18)
+    t =   180.15s Find the Icon (Element at index 19)
+    t =   180.23s Find the Icon (Element at index 20)
+    t =   180.32s Find the Icon (Element at index 21)
+    t =   180.41s Find the Icon (Element at index 22)
+    t =   180.49s Find the Icon (Element at index 23)
+2026-12-26 17:35:52.174837+0000 T-Runner[8646:36366] [connection] nw_socket_handle_socket_event [C24.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:35:52.175079+0000 T-Runner[8646:36366] [connection] nw_endpoint_flow_failed_with_error [C24.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   180.57s Find the "تمرین" Icon
+    t =   180.67s Swipe left Application 'com.apple.springboard'
+    t =   180.67s     Wait for com.apple.springboard to idle
+    t =   180.68s     Find the Application 'com.apple.springboard'
+    t =   180.75s     Check for interrupting elements affecting " " Application
+    t =   180.87s     Synthesize event
+    t =   181.45s     Wait for com.apple.springboard to idle
+    t =   183.01s Tap "تمرین" Icon
+    t =   183.02s     Wait for com.apple.springboard to idle
+    t =   183.02s     Find the "تمرین" Icon
+    t =   183.12s     Check for interrupting elements affecting "تمرین" Icon
+    t =   183.21s     Synthesize event
+    t =   188.66s     Wait for com.apple.springboard to idle
+2026-12-26 17:36:09.102996+0000 T-Runner[8646:34991] [connection] nw_socket_handle_socket_event [C25.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:36:09.103924+0000 T-Runner[8646:34991] [connection] nw_endpoint_flow_failed_with_error [C25.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:36:09.190730+0000 T-Runner[8646:31065] [connection] nw_socket_handle_socket_event [C26.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:36:09.190873+0000 T-Runner[8646:31065] [connection] nw_endpoint_flow_failed_with_error [C26.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   197.59s Requesting snapshot of accessibility hierarchy for app with pid 14379
+    t =   201.88s Requesting snapshot of accessibility hierarchy for app with pid 14379
+2026-12-26 17:36:17.544992+0000 T-Runner[8646:45561] [connection] nw_socket_handle_socket_event [C27.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:36:17.545239+0000 T-Runner[8646:45561] [connection] nw_endpoint_flow_failed_with_error [C27.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   205.99s Checking existence of `Button (First Match)`
+    t =   206.23s Find the Button (First Match)
+    t =   206.94s Find the "فرمان صوتی" Button
+    t =   207.21s Find the "فرمان صوتی" Button
+    t =   207.48s Tap "فرمان صوتی" Button
+    t =   207.48s     Wait for com.apple.webapp to idle
+    t =   207.48s     Find the "فرمان صوتی" Button
+    t =   207.71s     Check for interrupting elements affecting "فرمان صوتی" Button
+    t =   207.89s     Synthesize event
+    t =   208.27s     Wait for com.apple.webapp to idle
+2026-12-26 17:36:19.892088+0000 T-Runner[8646:47425] [connection] nw_socket_handle_socket_event [C28.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:36:19.892235+0000 T-Runner[8646:47425] [connection] nw_endpoint_flow_failed_with_error [C28.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:36:21.853255+0000 T-Runner[8646:34991] [connection] nw_socket_handle_socket_event [C29.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:36:21.853666+0000 T-Runner[8646:34991] [connection] nw_endpoint_flow_failed_with_error [C29.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   210.26s Requesting snapshot of accessibility hierarchy for app with pid 1829
+    t =   210.83s Requesting snapshot of accessibility hierarchy for app with pid 1829
+2026-12-26 17:36:22.514554+0000 T-Runner[8646:47425] [connection] nw_socket_handle_socket_event [C30.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:36:22.514930+0000 T-Runner[8646:47425] [connection] nw_endpoint_flow_failed_with_error [C30.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   211.00s Waiting 2.0s for "Allow" Button to exist
+    t =   212.04s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =   212.04s         Checking existence of `"Allow" Button`
+    t =   212.11s Tap "Allow" Button
+    t =   212.11s     Wait for com.apple.webapp to idle
+    t =   212.11s     Find the "Allow" Button
+    t =   212.14s     Check for interrupting elements affecting "Allow" Button
+    t =   212.20s     Synthesize event
+    t =   212.57s     Wait for com.apple.webapp to idle
+2026-12-26 17:36:24.200610+0000 T-Runner[8646:47417] [connection] nw_socket_handle_socket_event [C31.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:36:24.201258+0000 T-Runner[8646:47417] [connection] nw_endpoint_flow_failed_with_error [C31.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   213.61s Checking existence of `"Allow" Button`
+2026-12-26 17:36:26.739032+0000 T-Runner[8646:34991] [connection] nw_socket_handle_socket_event [C32.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:36:26.739399+0000 T-Runner[8646:34991] [connection] nw_endpoint_flow_failed_with_error [C32.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:36:26.765783+0000 T-Runner[8646:47417] [connection] nw_socket_handle_socket_event [C33.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:36:26.766028+0000 T-Runner[8646:47417] [connection] nw_endpoint_flow_failed_with_error [C33.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:36:34.665109+0000 T-Runner[8646:47417] [connection] nw_socket_handle_socket_event [C34.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:36:34.665407+0000 T-Runner[8646:47417] [connection] nw_endpoint_flow_failed_with_error [C34.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   223.14s Tap Application 'com.apple.webapp'[0.00, 0.00] -> (362.0, 746.0)
+    t =   223.14s     Wait for com.apple.webapp to idle
+    t =   223.16s     Find the Application 'com.apple.webapp'
+    t =   223.39s     Check for interrupting elements affecting "Web" Application
+    t =   223.64s     Synthesize event
+    t =   223.71s         Find the Application 'com.apple.webapp'
+    t =   223.91s         Find the Application 'com.apple.webapp'
+    t =   224.08s         Find the Application 'com.apple.webapp'
+    t =   224.57s     Wait for com.apple.webapp to idle
+2026-12-26 17:36:36.217354+0000 T-Runner[8646:45561] [connection] nw_socket_handle_socket_event [C35.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:36:36.217589+0000 T-Runner[8646:45561] [connection] nw_endpoint_flow_failed_with_error [C35.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:36:38.190703+0000 T-Runner[8646:36366] [connection] nw_socket_handle_socket_event [C36.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:36:38.191585+0000 T-Runner[8646:36366] [connection] nw_endpoint_flow_failed_with_error [C36.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:36:47.608449+0000 T-Runner[8646:47961] [connection] nw_socket_handle_socket_event [C37.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:36:47.608975+0000 T-Runner[8646:47961] [connection] nw_endpoint_flow_failed_with_error [C37.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   236.05s Requesting snapshot of accessibility hierarchy for app with pid 14379
+    t =   241.46s Requesting snapshot of accessibility hierarchy for app with pid 14379
+2026-12-26 17:36:53.829975+0000 T-Runner[8646:47961] [connection] nw_socket_handle_socket_event [C38.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:36:53.830301+0000 T-Runner[8646:47961] [connection] nw_endpoint_flow_failed_with_error [C38.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   242.26s Checking existence of `Button (First Match)`
+    t =   242.55s Checking existence of `Cell (First Match)`
+    t =   242.80s Checking existence of `Any (First Match)`
+    t =   243.49s Checking existence of `Button (First Match)`
+    t =   243.72s Checking existence of `Cell (First Match)`
+    t =   243.94s Checking existence of `Any (First Match)`
+    t =   244.67s Checking existence of `Button (First Match)`
+    t =   244.93s Checking existence of `Cell (First Match)`
+    t =   245.13s Checking existence of `Any (First Match)`
+2026-12-26 17:36:57.451507+0000 T-Runner[8646:47961] [connection] nw_socket_handle_socket_event [C39.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:36:57.451907+0000 T-Runner[8646:47961] [connection] nw_endpoint_flow_failed_with_error [C39.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:37:10.125874+0000 T-Runner[8646:48818] [connection] nw_socket_handle_socket_event [C40.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:37:10.126769+0000 T-Runner[8646:48818] [connection] nw_endpoint_flow_failed_with_error [C40.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   258.72s Tap Application 'com.apple.webapp'[0.00, 0.00] -> (362.0, 746.0)
+    t =   258.73s     Wait for com.apple.webapp to idle
+    t =   258.73s     Find the Application 'com.apple.webapp'
+    t =   259.01s     Check for interrupting elements affecting "Web" Application
+    t =   259.23s     Synthesize event
+    t =   259.26s         Find the Application 'com.apple.webapp'
+    t =   259.44s         Find the Application 'com.apple.webapp'
+    t =   259.57s         Find the Application 'com.apple.webapp'
+    t =   260.00s     Wait for com.apple.webapp to idle
+2026-12-26 17:37:11.619204+0000 T-Runner[8646:36366] [connection] nw_socket_handle_socket_event [C41.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:37:11.619573+0000 T-Runner[8646:36366] [connection] nw_endpoint_flow_failed_with_error [C41.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:37:13.592356+0000 T-Runner[8646:36366] [connection] nw_socket_handle_socket_event [C42.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:37:13.592708+0000 T-Runner[8646:36366] [connection] nw_endpoint_flow_failed_with_error [C42.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   262.01s Waiting 2.0s for "Allow" Button to exist
+    t =   263.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =   263.08s         Checking existence of `"Allow" Button`
+    t =   263.49s         Capturing element debug description
+    t =   264.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =   264.01s         Checking existence of `"Allow" Button`
+    t =   264.34s         Capturing element debug description
+    t =   264.35s     Checking existence of `"Allow" Button`
+    t =   264.76s Collecting debug information to assist test failure triage
+    t =   264.76s     Requesting snapshot of accessibility hierarchy for app with pid 14379
+    t =   265.44s Waiting 2.0s for "Allow" Button to exist
+    t =   266.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =   266.45s         Checking existence of `"Allow" Button`
+    t =   267.75s         Capturing element debug description
+    t =   267.76s     Checking existence of `"Allow" Button`
+    t =   270.91s Collecting debug information to assist test failure triage
+    t =   270.91s     Requesting snapshot of accessibility hierarchy for app with pid 1829
+2026-12-26 17:37:23.016927+0000 T-Runner[8646:36366] [connection] nw_socket_handle_socket_event [C43.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:37:23.017228+0000 T-Runner[8646:36366] [connection] nw_endpoint_flow_failed_with_error [C43.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:37:23.184085+0000 T-Runner[8646:49866] [connection] nw_socket_handle_socket_event [C44.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:37:23.184367+0000 T-Runner[8646:49866] [connection] nw_endpoint_flow_failed_with_error [C44.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   276.21s Tap Application 'com.apple.webapp'[0.00, 0.00] -> (362.0, 746.0)
+    t =   276.21s     Wait for com.apple.webapp to idle
+    t =   276.23s     Find the Application 'com.apple.webapp'
+    t =   276.46s     Check for interrupting elements affecting "Web" Application
+    t =   276.66s     Synthesize event
+    t =   276.71s         Find the Application 'com.apple.webapp'
+    t =   276.90s         Find the Application 'com.apple.webapp'
+    t =   277.08s         Find the Application 'com.apple.webapp'
+    t =   277.63s     Wait for com.apple.webapp to idle
+2026-12-26 17:37:29.279180+0000 T-Runner[8646:49866] [connection] nw_socket_handle_socket_event [C45.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:37:29.279403+0000 T-Runner[8646:49866] [connection] nw_endpoint_flow_failed_with_error [C45.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:37:31.134109+0000 T-Runner[8646:49866] [connection] nw_socket_handle_socket_event [C46.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:37:31.134391+0000 T-Runner[8646:49866] [connection] nw_endpoint_flow_failed_with_error [C46.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-26 17:37:39.448967+0000 T-Runner[8646:49866] [connection] nw_socket_handle_socket_event [C47.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:37:39.449209+0000 T-Runner[8646:49866] [connection] nw_endpoint_flow_failed_with_error [C47.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   287.87s Requesting snapshot of accessibility hierarchy for app with pid 14379
+    t =   293.75s Requesting snapshot of accessibility hierarchy for app with pid 14379
+2026-12-26 17:37:46.089824+0000 T-Runner[8646:49866] [connection] nw_socket_handle_socket_event [C48.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-26 17:37:46.090071+0000 T-Runner[8646:49866] [connection] nw_endpoint_flow_failed_with_error [C48.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   294.65s Terminate com.apple.webapp:14379
+    t =   297.67s Tap "تمرین" Icon
+    t =   297.67s     Wait for com.apple.springboard to idle
+    t =   297.68s     Find the "تمرین" Icon
+    t =   297.82s     Check for interrupting elements affecting "تمرین" Icon
+    t =   297.92s     Synthesize event
+    t =   298.30s     Wait for com.apple.springboard to idle
+    t =   304.81s Tap Application 'com.apple.webapp'[0.00, 0.00] -> (362.0, 746.0)
+    t =   304.81s     Wait for com.apple.webapp to idle
+    t =   304.84s     Find the Application 'com.apple.webapp'
+    t =   304.84s         Collecting debug information to assist test failure triage
+/Users/runner/work/tamrin/tamrin/ios/ui/T/PWA.swift:27: error: -[T.PWA testHome] : Failed to get matching snapshot: Application com.apple.webapp is not running
+    t =   306.69s Tear Down
+    t =   308.53s         Checking for crash reports corresponding to unexpected termination of com.apple.mobilesafari
+Test Case '-[T.PWA testHome]' failed (332.768 seconds).
+Test Suite 'PWA' failed at 2026-12-26 17:38:24.383.
+	 Executed 1 test, with 1 failure (0 unexpected) in 332.768 (332.773) seconds
+Test Suite 'T.xctest' failed at 2026-12-26 17:38:24.385.
+	 Executed 1 test, with 1 failure (0 unexpected) in 332.768 (332.776) seconds
+Test Suite 'All tests' failed at 2026-12-26 17:38:24.385.
+	 Executed 1 test, with 1 failure (0 unexpected) in 332.768 (332.777) seconds
+2026-12-26 17:39:10.670 xcodebuild[3825:16420] [MT] IDETestOperationsObserverDebug: 440.811 elapsed -- Testing started completed.
+2026-12-26 17:39:10.671 xcodebuild[3825:16420] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-26 17:39:10.671 xcodebuild[3825:16420] [MT] IDETestOperationsObserverDebug: 440.811 sec, +440.811 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-T-2026.12.26_17-29-33-+0000.xcresult
+
+Failing tests:
+	PWA.testHome()
+
+** TEST FAILED **
+
+Testing started

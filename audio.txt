@@ -1,0 +1,9 @@
+Apple Virtual Sound Device
+BlackHole 2ch
+Null Audio Device
+Apple Virtual Sound Device
+BlackHole 2ch
+Null Audio Device
+output audio device set to "BlackHole 2ch"
+input audio device set to "BlackHole 2ch"
+BlackHole 2ch
