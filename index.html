@@ -633,27 +633,33 @@ function isAssist(v){ return /assist|کمکی|dip|دیپ/i.test(((v&&v.en)||'')+
 function bwKg(){ try{ const L=JSON.parse(localStorage.getItem('bf_wt')||'[]')||[]; const q=L.filter(x=>x&&+x.w>0).sort((a,b)=>a.d<b.d?-1:1).pop(); if(q&&dDiff(q.d,today())<=45) return +q.w; }catch(e){} return 103; }
 function minW(kb){ let m=+(localStorage.getItem('bf_'+kb+'w')||0)||0;
   try{ (JSON.parse(localStorage.getItem('bf_'+kb+'h')||'[]')||[]).forEach(q=>{ if(q&&+q.w>0&&(!m||+q.w<m)) m=+q.w; }); }catch(e){} return m; }
+// 🆕 حرکتِ تازه (سری ۱۰۴): تا ۳ جلسه رکورد نداره، ضریبِ ۰٫۷/۰٫۸۵ معنی نمی‌ده (وزنه‌ی سبکِ بارِ اول هی سبک‌تر می‌شد).
+// بارِ اول = مبنای رکوردِ قدیمی (ref0) یا انتخابِ خودش؛ بارِ ۲ و ۳ = همون قبلی یا یه پله بیشتر. رکوردِ امروز حساب نمی‌شه تا وسطِ تمرین عدد عوض نشه.
+function pastH(kb){ try{ const T=today(); return (JSON.parse(localStorage.getItem('bf_'+kb+'h')||'[]')||[]).filter(q=>q&&+q.w>0&&q.d<T).sort((a,b)=>a.d<b.d?-1:1); }catch(e){ return []; } }
 function todayHTML(e,kb,cur){ kb=kb||e.id; const st=COACH.st, sec=e.unit==='s', U=sec?' ثانیه':' kg', noW=!(e.step>0);
-  const last=+(localStorage.getItem('bf_'+kb+'w')||0)||0, S=stageScheme(e,st);
-  if(!noW && isAssist(cur||e)){ const bw=bwKg(), best=minW(kb), tag0=st==='light'?'🩹 سبک':(st==='build'?'🔁 برگشت':'📈 عادی');
+  const V=cur||e, R0=+V.ref0||0, NEW=/^s104/.test(e.id), H=NEW?pastH(kb):[], fresh=NEW&&H.length>0&&H.length<3;
+  const again=l=>' (اگه دفعه‌ی قبل راحت بود؛ وگرنه همون '+faNum(l)+')';
+  const last=NEW?(H.length?+H[H.length-1].w:0):(+(localStorage.getItem('bf_'+kb+'w')||0)||0), S=stageScheme(V!==e&&V.mode?Object.assign({},e,{mode:V.mode,rest0:V.rest,rest:V.rest}):e,st);
+  if(!noW && isAssist(cur||e)){ const bw=bwKg(), own=NEW?(H.length?Math.min.apply(null,H.map(q=>+q.w)):0):minW(kb), best=own||R0, tag0=st==='light'?'🩹 سبک':(st==='build'?'🔁 برگشت':'📈 عادی');
     let v=0, more='';
-    if(best>0){ if(st==='light') v=bw-0.7*(bw-best); else if(st==='build') v=bw-0.85*(bw-best); else { v=(last>0?last:best)-e.step; more=' (یه پله کمکِ کمتر از دفعه‌ی قبل)'; }
+    if(best>0){ if(fresh){ v=st==='light'?last:last-e.step; more=st==='light'?' (مثل دفعه‌ی قبل)':again(last); } else if(st==='light') v=bw-0.7*(bw-best); else if(st==='build') v=bw-0.85*(bw-best); else if(!own) v=bw-0.9*(bw-best); else { v=(last>0?last:best)-e.step; more=' (یه پله کمکِ کمتر از دفعه‌ی قبل)'; }
       v=Math.min(rndStep(Math.max(v,e.step),e.step), Math.floor(bw/e.step)*e.step); }
     const wt=best>0?('با کمکِ <b>'+faNum(v)+'</b> kg'+more):'یه وزنه‌ی کمکیِ سنگین که راحت بزنی — عددش رو پایین ثبت کن';
-    const rec=best>0?(' · بهترینت: '+faNum(best)+' kg کمک'):'';
+    const rec=best>0?(own?' · بهترینت: '+faNum(best)+' kg کمک':' · مبنا: '+faNum(best)+' kg کمک ('+V.refN+')'):'';
     const head=S?(S.sets+(S.reps?' '+S.reps:'')):(e.scheme0||e.scheme);
     return '<div class="tt">🎯 امروز: '+head+' · '+wt+'</div><div class="ts">'+tag0+' · 🤝 دستگاهِ کمکی: وزنه‌ی بیشتر = راحت‌تر'+(S?' · '+S.how+' · استراحت '+S.rest:' · استراحت '+(e.rest0||e.rest))+rec+'</div>'; }
-  const ref=refW(kb);
+  const own=NEW?(H.length?Math.max.apply(null,H.map(q=>+q.w)):0):refW(kb), ref=own||R0;
   let wt='';
   if(!noW){
     if(ref>0){ let v, more='';
-      if(st==='light') v=rndStep(ref*0.7,e.step); else if(st==='build') v=rndStep(ref*0.85,e.step);
+      if(fresh){ v=st==='light'?last:last+e.step; more=st==='light'?' (مثل دفعه‌ی قبل)':again(last); }
+      else if(st==='light') v=rndStep(ref*0.7,e.step); else if(st==='build') v=rndStep(ref*0.85,e.step);
       else if(last>0&&last>=ref*0.9){ v=last+e.step; more=' (یا یه تکرار بیشتر از دفعه‌ی قبل)'; } else v=rndStep(ref*0.9,e.step);
       wt=(sec?'هر ست ':(st==='normal'&&e.mode==='pyr'&&!SHORT?'ست آخر با ':'با '))+'<b>'+faNum(v)+'</b>'+U+more; }
     else wt=sec?'هر ست تا جایی که راحت نگه داری':(st==='normal'?'وزنه‌ای که فقط همین تعداد رو بتونی':'یه وزنه‌ی سبک که راحت بزنی');
   }
   const tag=st==='light'?'🩹 سبک':(st==='build'?'🔁 برگشت':'📈 عادی');
-  const rec=(ref>0&&!noW)?(' · رکوردت: '+faNum(ref)+U):'';
+  const rec=(ref>0&&!noW)?(own?' · رکوردت: '+faNum(ref)+U:' · مبنا: '+faNum(ref)+U+' ('+V.refN+')'):'';
   if(S) return '<div class="tt">🎯 امروز: '+S.sets+(S.reps?' '+S.reps:'')+(wt?' · '+wt:'')+'</div><div class="ts">'+tag+' · '+S.how+' · استراحت '+S.rest+rec+'</div>';
   return '<div class="tt">🎯 امروز: '+(e.scheme0||e.scheme)+(wt?' · '+wt:'')+'</div><div class="ts">'+tag+' · استراحت '+(e.rest0||e.rest)+rec+'</div>'; }
 function wk103(){ try{ if(localStorage.getItem('bf_serblock')!=='103') return 1;
@@ -695,6 +701,102 @@ SERIES[103]=(function(){ const w=wk103();
 (function(){ try{ if(localStorage.getItem('bf_s103go')||!localStorage.getItem('bf_ts')) return;
   const now=Date.now(); let T={}; try{ T=JSON.parse(localStorage.getItem('bf_ts')||'{}')||{}; }catch(e){}
   const kv={bf_s103go:'1',bf_serial:'103',bf_serblock:'103',bf_blockstart:today()};
+  Object.keys(kv).forEach(k=>{ localStorage.setItem(k,kv[k]); T[k]=now; });
+  localStorage.setItem('bf_ts',JSON.stringify(T));
+ }catch(e){} })();
+// 💪 سری ۱۰۴ — زاویه‌ی تازه (آرمان ۲۶.۱۲ «بساز» + «تایید»). دستی چیده شده، نه با AI.
+// آی‌دی‌ها نو (s104*) → رکوردهای قبلی دست نمی‌خورن. ref0 = مبنای وزنه از رکوردِ واقعیِ خودش تا وقتی حرکت هنوز رکوردِ خودش رو نداره؛
+// حرکتی که رکوردی نداشت ref0 نداره (عددِ حدسی نمی‌ذاریم). هر جفت (اصلی/جایگزین) واحد و پله‌ی یکسان داره، چون applyVariant هر دو رو از حرکتِ اصلی می‌خونه.
+const S104=(function(){
+ const f=(L,id)=>L.find(e=>e.id===id), DB='وزنِ یه دمبل';
+ const push=[
+  {id:'s104a1',n:'پرس بالاسینه دمبل',en:'Incline Dumbbell Press',zone:'دمبل + نیمکت شیب‌دار',mus:'سینه‌ی بالا',mode:'pyr',scheme:'۳ ست: ۱۲ ← ۱۰ ← ۸ تکرار',rest:'۱۲۰ ثانیه',w:'',step:2,wlabel:DB,ph:'🏋️',
+   gif:'2021/02/Incline-Dumbbell-Press.gif',still:'Incline_Dumbbell_Press',vid:'8iPEnn-ltC8',de:'Schrägbank (30°) + Kurzhanteln',alt:'اسمیت (Smith) با نیمکت شیب‌دار',
+   why:'بالای سینه تو سری ۱۰۳ حرکتِ مستقیم نداشت.',adv:'نیمکت رو حدود ۳۰ درجه بذار، نه بیشتر، وگرنه می‌ره رو شونه. دمبل‌ها تا کنارِ بالای سینه پایین، آرنج ~۴۵ درجه از بدن.',tip:'کتف‌ها عقب و چسبیده به نیمکت.',
+   swap:{n:'فلای بالاسینه دمبل',en:'Incline Dumbbell Fly',de:'Schrägbank + Kurzhanteln (Fliegende)',zone:'دمبل + نیمکت شیب‌دار',mode:'fail',rest:'۶۰ ثانیه',gif:'2021/02/Incline-dumbbell-Fly.gif',vid:'idAvu2HvqSQ',
+    adv:'خیلی سبک‌تر از پرس. آرنج کمی خم و ثابت؛ دست‌ها رو باز کن تا کششِ سینه رو حس کنی، پایین‌تر از خطِ شونه نرو. بالا مثل بغل کردنِ یه درخت جمع کن.'}},
+  {id:'s104a2',n:'دیپ کمکی (برای سینه)',en:'Assisted Chest Dip',zone:'دستگاهِ کمکیِ دیپ/بارفیکس',mus:'پایین سینه / پشت‌بازو',mode:'pyr',scheme:'۳ ست: ۱۲ ← ۱۰ ← ۸ تکرار',rest:'۱۲۰ ثانیه',w:'',step:2.5,ph:'🤝',ref0:54,refN:'دیپِ ۳۰ نوامبر',
+   gif:'2021/06/Assisted-Chest-Dip.gif',still:'Dips_-_Chest_Version',vid:'g3o0dC_qCns',de:'Dip-/Klimmzug-Assistent (Gegengewicht)',alt:'پرس سینه دستگاه',
+   why:'کلِ وزنِ بدن رو جابه‌جا می‌کنی، ولی با کمکِ دستگاه.',adv:'تنه رو کمی خم کن جلو و چونه پایین تا فشار بیاد رو سینه. پایین تا جایی که بازو موازیِ زمین شه، نه پایین‌تر.',tip:'شونه درد گرفت؟ همون‌جا وایسا و برو سراغِ حرکتِ دیگه.',
+   swap:{n:'فلای کابل از پایین',en:'Low Cable Crossover',de:'Kabelzug (Rollen unten)',zone:'Functional (کابل)',mode:'fail',rest:'۶۰ ثانیه',gif:'2021/02/Low-Cable-Crossover.gif',vid:'eQ_NBB6OBH4',
+    adv:'هر دو قرقره رو بذار پایین. یه قدم جلو، دست‌ها از کنارِ ران تا جلوی صورت بالا و وسط بیان، بالا ۱ ثانیه فشار. وزنه‌ی یه طرف رو ثبت کن.'}},
+  {id:'s104a3',n:'نشر جانب دمبل',en:'Dumbbell Lateral Raise',zone:'دمبل',mus:'سرشانه‌ی کناری',mode:'fail',scheme:'۳×۱۲–۱۵ · ست آخر تا ناتوانی 🔥',rest:'۶۰ ثانیه',w:'',step:2,ph:'🛡️',
+   gif:'2021/02/Dumbbell-Lateral-Raise.gif',still:'Side_Lateral_Raise',vid:'3VcKaXpzqRo',de:'Kurzhanteln (Seitheben)',alt:'نشر جانب کابل',
+   why:'شونه رو از بغل پهن‌تر نشون می‌ده؛ پرس سرشانه این قسمت رو کم می‌زنه.',adv:'از بغل تا هم‌سطحِ شونه بالا، آرنج کمی خم و جلودار. پایین آروم، ۲ ثانیه. وزنِ یه دمبل رو ثبت کن.',tip:'سبک بزن؛ تاب دادی یعنی سنگینه.',
+   swap:{n:'نشر جانب کابل',en:'Cable Lateral Raise',de:'Kabelzug (Rolle unten, einarmig)',zone:'Functional (کابل)',gif:'2021/02/Cable-Lateral-Raise.gif',vid:'PPrzBWZDOhA',
+    adv:'قرقره پایین، کابل از جلوی بدن رد می‌شه و دستِ دورتر می‌گیردش. تا هم‌سطحِ شونه بالا، پایین آروم. اول یه دست، بعد اون یکی.'}},
+  {id:'s104a4',n:'پشت‌بازو خوابیده دمبل',en:'Dumbbell Skull Crusher',zone:'دمبل + نیمکت',mus:'پشت‌بازو',mode:'fail',scheme:'۳×۱۲–۱۵ · ست آخر تا ناتوانی 🔥',rest:'۶۰ ثانیه',w:'',step:2,wlabel:DB,ph:'💪',
+   gif:'2021/06/Dumbbell-Skull-Crusher.gif',still:'Lying_Dumbbell_Tricep_Extension',vid:'ir5PsbniVSc',de:'Flachbank + Kurzhanteln',alt:'پشت‌بازو از بالای سر با کابل',
+   why:'زاویه‌ی تازه، نه سیم‌کشِ همیشگی.',adv:'رو نیمکتِ صاف، کفِ دست‌ها رو به هم. بازوها ثابت و کمی مایل به سمتِ سر؛ فقط آرنج خم شه و دمبل‌ها کنارِ گوش بیان پایین.',tip:'اول سبک: دمبل نزدیکِ سرته. ستِ آخر رو هم کامل تا ناتوانی نرو.',
+   swap:{n:'پشت‌بازو تک‌دست از بالای سر',en:'Seated One-Arm Dumbbell Triceps Extension',de:'Kurzhantel, sitzend (einarmig über Kopf)',zone:'دمبل',gif:'2021/06/Seated-One-Arm-Dumbbell-Triceps-Extension.gif',vid:'kZ-ReOdn2qk',
+    adv:'نشسته، بازو کنارِ گوش و ثابت. دمبل پشتِ سر پایین تا کشش رو حس کنی، بعد کامل صاف کن. دستِ آزاد می‌تونه آرنج رو نگه داره. کمر قوس نده.'}}
+ ];
+ const pull=[
+  {id:'s104b1',n:'زیربغل دست‌جمع',en:'Close-Grip Lat Pulldown',zone:'Strength (Matrix)',mus:'پشت / لتِ پایینی',mode:'pyr',scheme:'۳ ست: ۱۲ ← ۱۰ ← ۸ تکرار',rest:'۱۲۰ ثانیه',w:'',step:2.5,ph:'🧗',ref0:52,refN:'زیربغل سیم‌کشِ ۱۱ نوامبر',
+   gif:'2021/06/Close-Grip-Lat-Pulldown.gif',still:'V-Bar_Pulldown',vid:'OTkdHxxAjt8',de:'Latzug mit engem V-Griff',alt:'بارفیکس کمکی (Klimmzug-Assistent)',
+   why:'با دستگیره‌ی جمع، آرنج جلوتر می‌ره و پایینِ لت بیشتر کار می‌کنه.',adv:'دستگیره‌ی V رو وصل کن. سینه بالا، کمی عقب، دستگیره رو تا بالای سینه بکش و آرنج‌ها رو ببر پایین کنارِ بدن. بالا بذار کامل کشیده شه.',tip:'با کمر تاب نده.',
+   swap:{n:'زیربغل تک‌دست کابل',en:'One-Arm Cable Lat Pulldown',de:'Latzug / Kabelzug oben (einarmig)',zone:'کابل',mode:'fail',rest:'۶۰ ثانیه',gif:'2021/06/Cable-One-Arm-Lat-Pulldown.gif',vid:'M9xUoJYtXtc',
+    adv:'یه دستگیره‌ی تکی. بالا بذار شونه کشیده شه، بعد آرنج رو بکش سمتِ جیبِ شلوارت. وزنه خیلی کمتر از دو دسته. اول یه دست، بعد اون یکی.'}},
+  {id:'s104b2',n:'روئینگ تک‌دست دمبل',en:'One-Arm Dumbbell Row',zone:'دمبل + نیمکت',mus:'پشت',mode:'pyr',scheme:'۳ ست: ۱۲ ← ۱۰ ← ۸ تکرار (هر دست)',rest:'۱۲۰ ثانیه',w:'',step:2,wlabel:DB,ph:'🚣',
+   gif:'2021/02/Dumbbell-Row.gif',still:'One-Arm_Dumbbell_Row',vid:'pYcpY20QaE8',de:'Flachbank + Kurzhantel (einarmiges Rudern)',alt:'قایقی نشسته',
+   why:'هر طرف جدا کار می‌کنه، ضعفِ یه سمت پشتِ اون یکی قایم نمی‌شه.',adv:'یه زانو و یه دست رو نیمکت، کمر صاف مثل میز. دمبل رو بکش سمتِ لگن، نه سمتِ شونه. پایین بذار کامل کشیده شه.',tip:'تنه نچرخه.',
+   swap:{n:'روئینگ دمبل، سینه روی نیمکت',en:'Chest-Supported Incline Dumbbell Row',de:'Schrägbank + Kurzhanteln (Bauchlage)',zone:'دمبل + نیمکت شیب‌دار',gif:'2021/06/Incline-Dumbbell-Row.gif',vid:'tZUYS7X50so',
+    adv:'نیمکت ۳۰ تا ۴۵ درجه، سینه روش، پاها محکم رو زمین. هر دو دمبل رو بکش سمتِ لگن و کتف‌ها رو جمع کن. کمر اصلاً فشار نمی‌گیره.'}},
+  {id:'s104b3',n:'نشر خم دمبل',en:'Chest-Supported Rear Delt Fly',zone:'دمبل + نیمکت شیب‌دار',mus:'سرشانه پشتی',mode:'fail',scheme:'۳×۱۵ · ست آخر تا ناتوانی 🔥',rest:'۶۰ ثانیه',w:'',step:2,ph:'🔙',
+   gif:'2021/02/Dumbbell-Reverse-Fly.gif',still:'Reverse_Flyes',vid:'iCbVhDNpG-Y',de:'Schrägbank + Kurzhanteln (Reverse Fly)',alt:'نشر خم دستگاه (Butterfly Reverse)',
+   why:'پشتِ شونه؛ برای صاف وایسادن وقتی کلِ روز پشتِ میزی.',adv:'سینه رو نیمکتِ شیب‌دار. دمبل‌های سبک رو از بغل باز کن تا هم‌سطحِ شونه، آرنج کمی خم. پایین آروم. وزنِ یه دمبل رو ثبت کن.',tip:'خیلی سبک شروع کن؛ عضله‌ی کوچیکیه.',
+   swap:{n:'نشر خم کابل',en:'Cable Rear Delt Fly',de:'Kabelzug (Rollen auf Schulterhöhe, überkreuz)',zone:'Functional (کابل)',gif:'2021/02/cable-rear-delt-fly.gif',vid:'er15V96hG5U',
+    adv:'قرقره‌ها هم‌سطحِ شونه، بدونِ دستگیره. دستِ راست کابلِ چپ، دستِ چپ کابلِ راست. دست‌ها رو صاف باز کن به عقب، ۱ ثانیه نگه دار، آروم برگرد. وزنه‌ی یه طرف رو ثبت کن.'}},
+  {id:'s104b4',n:'جلوبازو چکشی',en:'Hammer Curl',zone:'دمبل',mus:'جلوبازو / ساعد',mode:'fail',scheme:'۳×۱۰–۱۲ · ست آخر تا ناتوانی 🔥',rest:'۶۰ ثانیه',w:'',step:2,wlabel:DB,ph:'🔨',ref0:12,refN:'جلوبازو دمبلِ ۱۱ نوامبر',
+   gif:'2021/02/Hammer-Curl.gif',still:'Hammer_Curls',vid:'zC3nLlEvin4',de:'Kurzhanteln (Hammergriff)',alt:'جلوبازو لاری دستگاه',
+   why:'ساعد و بغلِ بازو رو هم می‌زنه؛ بازو کلفت‌تر دیده می‌شه.',adv:'کفِ دست‌ها رو به هم، مثل چکش گرفتن. آرنج چسبیده به بدن، بالا تا جلوی شونه، پایین ۲ ثانیه.',tip:'با کمر تاب نده.',
+   swap:{n:'جلوبازو دمبل روی نیمکت شیب‌دار',en:'Seated Incline Dumbbell Curl',de:'Schrägbank (60°) + Kurzhanteln',zone:'دمبل + نیمکت شیب‌دار',gif:'2021/02/Seated-Incline-Dumbbell-Curl.gif',vid:'soxrZlIl35U',
+    adv:'پشت به نیمکتِ ۶۰ درجه تکیه بده، دست‌ها آویزون پشتِ خطِ بدن. فقط ساعد بیاد بالا. از جلوبازوی معمولی سبک‌تر بردار، چون بازو کشیده شروع می‌کنه.'}}
+ ];
+ const legs=[
+  {id:'s104c1',n:'هک‌اسکوات',en:'Hack Squat',zone:'Strength (Sled)',mus:'کل پا',mode:'pyr',scheme:'۳ ست: ۱۲ ← ۱۰ ← ۸ تکرار',rest:'۱۲۰ ثانیه',w:'',step:5,ph:'🦵',ref0:40,refN:'هک‌اسکواتِ ۳۰ نوامبر',
+   gif:'2021/02/Sled-Hack-Squat.gif',still:'Hack_Squat',vid:'hglQExHCM9Q',de:'Hackenschmidt-Kniebeuge',alt:'پرس پا',
+   why:'کمر تکیه داره، پس فشار رو پاست نه رو کمر.',adv:'پشت و باسن چسبیده به پد، پاها به عرضِ شونه وسطِ صفحه. پایین تا ران موازیِ صفحه شه، زانو هم‌جهتِ پنجه. بالا زانو رو قفل نکن.',tip:'موقعِ هل دادن نفس رو بده بیرون، حبسش نکن.',
+   swap:{n:'پرس پا',en:'Leg Press',de:'Beinpresse 45°',zone:'Strength (۴۵° Matrix)',gif:'2015/11/Leg-Press.gif',vid:'K5n2vg3oZa4',ref0:260,refN:'پرس پای ۱۲ جولای',
+    adv:'مبنای وزنه‌ش مالِ جولایه؛ اگه سنگین بود راحت کمش کن و عددِ واقعی رو ثبت کن. پایین تا جایی که کمر از پد بلند نشه. بالا زانو رو قفل نکن، نفس رو حبس نکن.'}},
+  {id:'s104c2',n:'لانج عقب دمبل',en:'Dumbbell Rear Lunge',zone:'دمبل (فضای باز)',mus:'ران / باسن',mode:'fail',scheme:'۳×۱۰–۱۲ (هر پا)',rest:'۹۰ ثانیه',w:'',step:2,wlabel:DB,ph:'🚶',
+   gif:'2021/05/Dumbbell-Rear-Lunge.gif',still:'Dumbbell_Rear_Lunge',vid:'sjlsISvHyZs',de:'Kurzhanteln (Ausfallschritt rückwärts)',alt:'جلو پا دستگاه',
+   why:'قدمِ عقب برای زانو راحت‌تر از قدمِ جلوئه.',adv:'یه قدم بلند به عقب، زانوی عقب تا نزدیکِ زمین، وزن روی پاشنه‌ی پای جلو، بعد برگرد. تنه صاف. تعدادِ هر پا رو ثبت کن.',tip:'بارِ اول بدونِ دمبل امتحان کن. تعادلت به هم خورد؟ یه دست رو بگیر به یه جا.',
+   swap:{n:'اسکوات با دمبل جلوی سینه',en:'Dumbbell Goblet Squat',de:'Kurzhantel oder Kettlebell (Goblet Squat)',zone:'دمبل / کتل‌بل',gif:'2021/06/kettlebell-goblet-squat.gif',vid:'CkFzgR55gho',
+    adv:'یه دمبل رو عمودی جلوی سینه بگیر. پا کمی بازتر از عرضِ شونه، پنجه کمی بیرون. بشین بینِ پاهات، سینه بالا، پاشنه‌ها رو زمین.'}},
+  {id:'s104d1',n:'پشت پا نشسته',en:'Seated Leg Curl',zone:'Strength (Matrix)',mus:'همسترینگ',mode:'fail',scheme:'۳×۱۲–۱۵ · ست آخر تا ناتوانی 🔥',rest:'۶۰ ثانیه',w:'',step:2.5,ph:'🦿',ref0:52,refN:'پشت پا نشسته‌ی ۵ دسامبر',
+   gif:'2021/08/Seated-Leg-Curl.gif',still:'Seated_Leg_Curl',vid:'oFxEDkppbSQ',de:'Beinbeuger sitzend',alt:'پشت پا خوابیده',
+   why:'پشتِ ران رو تنها کار می‌کنه و نشسته به کمر فشار نمیاد.',adv:'پد بالای مچ بشینه و زانو هم‌راستای محورِ دستگاه. تا آخر بکش پایین، ۱ ثانیه فشار، برگشت ۲ تا ۳ ثانیه.',tip:'با تنه جلو و عقب نرو.',
+   swap:{n:'پشت پا خوابیده',en:'Lying Leg Curl',de:'Beinbeuger liegend',zone:'Strength (Matrix)',gif:'2021/02/Leg-Curl.gif',vid:'vl5nUdE9mWM',ref0:39,refN:'پشت پا خوابیده‌ی ۱۲ جولای',
+    adv:'لگن چسبیده به پد. پاشنه رو تا نزدیکِ باسن بیار، ۱ ثانیه مکث، پایین آروم. باسن بلند شد یعنی سنگینه.'}},
+  {id:'s104d2',n:'کشش کابل از بین پا',en:'Cable Pull-Through',zone:'Functional (کابل)',mus:'باسن / همسترینگ',mode:'fail',scheme:'۳×۱۲–۱۵',rest:'۹۰ ثانیه',w:'',step:2,ph:'🍑',
+   gif:'2021/06/Cable-Pull-Through.gif',still:'Pull_Through',vid:'4oZ_0_bQcOg',de:'Kabelzug unten mit Seil',alt:'هیپ‌تراست (Hip-Thrust)',
+   why:'کارِ هیپ‌تراست، بدونِ اینکه میله بیاد رو شکمت.',adv:'پشت به دستگاه، طناب از قرقره‌ی پایین، از بینِ پا بگیرش و دو قدم برو جلو. باسن رو بده عقب، کمر صاف، بعد با فشارِ باسن صاف وایسا.',tip:'با دست نکش؛ دست فقط طنابه.',
+   swap:{n:'گلوت‌بریج با دمبل',en:'Dumbbell Glute Bridge',de:'Kurzhantel Glute Bridge (روی مت)',zone:'دمبل + مت',gif:'2022/01/Dumbbell-Glute-Bridge.gif',vid:'PSMW7iSi2BU',
+    adv:'پشت رو مت، زانو خم، پاشنه‌ها زمین. دمبل رو با دو دست روی لگن نگه دار، نه روی شکم. با پاشنه هل بده بالا تا شونه، لگن و زانو یه خط شن. بالا ۱ ثانیه فشار.'}},
+  {id:'s104e1',n:'کرانچ برعکس',en:'Reverse Crunch',zone:'مت',mus:'شکم',mode:'fail',scheme:'۳×۱۰–۱۵',rest:'۴۵ ثانیه',w:'',step:0,ph:'🔥',
+   gif:'2021/02/Reverse-Crunch-1.gif',still:'Reverse_Crunch',vid:'XY8KzdDcMFg',de:'Matte (Reverse Crunch)',alt:'کرانچ کابل',
+   why:'پایینِ شکم؛ به گردن فشار نمیاد.',adv:'رو مت، زانوها ۹۰ درجه. لگن رو از زمین بلند کن و زانوها رو بیار سمتِ سینه، بعد آروم برگرد.',tip:'با تاب دادنِ پا نه، با شکم.',
+   swap:{n:'ددباگ (شکم)',en:'Dead Bug',de:'Matte (Dead Bug)',zone:'مت',gif:'2021/02/Dead-Bug.gif',vid:'GbSC02oU3To',
+    adv:'رو کمر، دست‌ها بالا، زانوها ۹۰ درجه. دستِ راست و پای چپ رو آروم صاف کن تا نزدیکِ زمین، برگرد، بعد برعکس. کمر تمامِ مدت چسبیده به زمین. هر دو طرف = یک تکرار.'}},
+  {id:'s104e2',n:'پلانک بغل',en:'Side Plank',zone:'مت',mus:'کُر',mode:'fail',scheme:'۳ ست نگه‌داشتن (هر طرف)',rest:'۴۵ ثانیه',w:'',step:5,unit:'s',wlabel:'زمان',ph:'🧱',
+   gif:'2021/05/Side-Bridge.gif',still:'Side_Bridge',vid:'ohaXbjftkYc',de:'Matte (Seitstütz)',alt:'پلانک',
+   why:'بغلِ شکم و کمر رو محکم می‌کنه.',adv:'آرنج زیرِ شونه، بدن از سر تا پا یه خطِ صاف، لگن نیفته. فقط نگه دار؛ بالا و پایین کردنِ تو گیف لازم نیست. ثانیه‌ی هر طرف رو ثبت کن.',tip:'سخت بود؟ زانوها رو بذار زمین.',
+   swap:{n:'پلانک',en:'Plank',de:'Matte (Unterarmstütz)',zone:'مت',gif:'2021/02/plank.gif',vid:'mwlp75MS6Rg',ref0:30,refN:'پلانکِ ۵ دسامبر',
+    adv:'آرنج زیرِ شونه، شکم و باسن سفت، کمر نه گود نه قوز. نفس بکش، حبس نکن.'}},
+  f(S1.legs,'legs8'), f(S1.legs,'legs9')      // اختیاری: ساق و داخل/خارج ران، با همون آی‌دی و همون رکوردها
+ ];
+ return {push:push,pull:pull,legs:legs};
+})();
+SERIES[104]={name:'سری ۱۰۴ — زاویه‌ی تازه 💪',data:S104,
+  cardio: COACH.st==='light'?'۲۰ دقیقه سبک: کراس، دوچرخه یا تردمیل'
+         :COACH.st==='build'?'۲۵ دقیقه: کراس، دوچرخه یا تردمیل'
+         :'۳۰ دقیقه: کراس، دوچرخه یا تردمیلِ شیب‌دار'};
+// ⏩ یک‌بار از ۱۰۳ می‌ره رو ۱۰۴: فقط اگه هنوز رو ۱۰۳ه و امروز تیکی نخورده (وسطِ تمرین برنامه عوض نمی‌شه).
+// تاریخِ شروع ثابته تا همه‌ی دستگاه‌ها یه عدد بنویسن؛ بعد از ۳۱.۰۱ هیچ دستگاهِ قدیمی‌ای دیگه سوییچ نمی‌کنه.
+(function(){ try{ if(localStorage.getItem('bf_s104go')||!localStorage.getItem('bf_ts')||localStorage.getItem('bf_serial')!=='103'||trainedToday()||today()>'2027-01-31') return;
+  const now=Date.now(); let T={}; try{ T=JSON.parse(localStorage.getItem('bf_ts')||'{}')||{}; }catch(e){}
+  const kv={bf_s104go:'1',bf_serial:'104',bf_serblock:'104',bf_blockstart:'2026-12-26'};
   Object.keys(kv).forEach(k=>{ localStorage.setItem(k,kv[k]); T[k]=now; });
   localStorage.setItem('bf_ts',JSON.stringify(T));
  }catch(e){} })();
@@ -827,7 +929,7 @@ function targets(e,kb){ kb=kb||e.id;   // kb = کلیدِ رکورد (اصلی: 
 function card(e){
   const wlab=e.wlabel||'وزنه', U=e.unit==='s'?'ث':'kg', mb=e.mode==='pyr'?'<span class="b pyr">پلکانی ↗</span>':'<span class="b fail">تا ناتوانی 🔥</span>';
   const noW=!(e.step>0);
-  const lt = e.id==='legs6' ? '📊 ثبت کن: ست آخرت چند ثانیه نگه داشتی'
+  const lt = e.unit==='s' ? '📊 ثبت کن: ست آخرت چند ثانیه نگه داشتی'
     : noW ? '📊 ثبت کن: ست آخرت چند تا زدی'
     : '📊 ثبت کن: ست آخرت — وزنه و تعداد';
   const t=targets(e);
@@ -918,9 +1020,10 @@ document.addEventListener('click',ev=>{
 // 🔁 حرکتِ اصلی / جایگزین — یه هفته در میون، خودکار (هفته‌ی فرد: اصلی، هفته‌ی زوج: جایگزین)
 // رکوردِ هر کدوم جداست: اصلی رو کلیدِ id، جایگزین رو کلیدِ id~a (وزنه، تکرار، روند). قاطی نمی‌شن.
 // دکمه‌ی 🔁 فقط همین هفته رو دستی عوض می‌کنه (bf_swapov_id = "هفته:۰/۱")؛ هفته‌ی بعد دوباره خودکار.
-const SWAP_ANCHOR='2026-09-14';                                        // ۰۹.۱۰: یه هفته جلو کشیده شد تا همین هفته جایگزین‌ها فعال باشن (درخواست آرمان) — این هفته جایگزین، هفته‌ی بعد اصلی
+const SWAP_ANCHOR=ACTIVE===104?'2026-12-28':'2026-09-14';   // سری ۱۰۴: هفته‌ی ۲۸.۱۲ با حرکت‌های اصلی شروع می‌شه
+                                                                               // ۰۹.۱۰: یه هفته جلو کشیده شد تا همین هفته جایگزین‌ها فعال باشن (درخواست آرمان) — این هفته جایگزین، هفته‌ی بعد اصلی
 function wkIdx(){ return Math.floor((new Date(today())-new Date(SWAP_ANCHOR))/604800000); }
-function autoAlt(){ return ((wkIdx()%2)+2)%2===1; }
+function autoAlt(d){ const w=wkIdx()+(d||0); return w>=0&&w%2===1; }   // d=1 → هفته‌ی بعد · قبل از هفته‌ی صفر = اصلی
 function wantAlt(id){ const ov=localStorage.getItem('bf_swapov_'+id); if(ov){ const p=ov.split(':'); if(+p[0]===wkIdx()) return p[1]==='1'; } return autoAlt(); }
 function applyVariant(id,useAlt,persist){
   const e=META[id]; if(!e||!e.swap) return;
@@ -981,7 +1084,7 @@ Object.keys(META).forEach(id=>{ if(META[id].swap) applyVariant(id, wantAlt(id), 
   let tmr=0;
   function set(v){ on=v; clearTimeout(tmr);
     Object.keys(META).forEach(id=>{ if(!META[id].swap) return;
-      applyVariant(id, on?!autoAlt():wantAlt(id), false);
+      applyVariant(id, on?autoAlt(1):wantAlt(id), false);
       const card=document.getElementById('ex-'+id); if(!card) return;
       card.querySelectorAll('input').forEach(i=>{ i.disabled=on; });
       card.style.outline=on?'2px dashed #b7a3ff':'';
