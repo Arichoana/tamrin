@@ -1,0 +1,173 @@
+{
+ "session_err_1": "{\"value\":{\"error\":\"session not created\",\"message\":\"Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Finding or launching a compatible remote Safari and waiting for its RWIApplication to appear.\",\"stacktrace\":\"\"}}",
+ "caps": {
+  "safari:deviceName": "iPhone 17",
+  "safari:platformVersion": "26.2",
+  "safari:automaticInspection": false,
+  "webkit:WebRTC": {
+   "DisableICECandidateFiltering": false,
+   "DisableInsecureMediaCapture": false
+  },
+  "webkit:alwaysAllowAutoplay": false,
+  "browserVersion": "26.2",
+  "safari:deviceType": "iPhone",
+  "strictFileInteractability": false,
+  "browserName": "Safari",
+  "safari:useSimulator": true,
+  "safari:platformBuildVersion": "23C54",
+  "setWindowRect": false,
+  "safari:deviceUDID": "FC67E6B0-AA11-4A98-B330-1A05649FBB2D",
+  "safari:automaticProfiling": false,
+  "acceptInsecureCerts": false,
+  "safari:experimentalWebSocketUrl": false,
+  "platformName": "iOS",
+  "safari:diagnose": false
+ },
+ "http": {
+  "secure": true,
+  "mr": true,
+  "serial": "104",
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1",
+  "types": [
+   "audio/mp4",
+   "audio/mp4;codecs=mp4a.40.2",
+   "audio/webm",
+   "audio/webm;codecs=opus"
+  ],
+  "vfab": [
+   336,
+   594,
+   388,
+   646
+  ],
+  "view": [
+   402,
+   714
+  ],
+  "off": true,
+  "md": true,
+  "rfab": [
+   131,
+   654,
+   271,
+   700
+  ],
+  "overflow": 0
+ },
+ "s1": null,
+ "warm": [
+  "",
+  "",
+  "",
+  "moved up for the test"
+ ],
+ "speech": {
+  "mid": {
+   "fab": "",
+   "sheet": {
+    "items": [],
+    "show": false,
+    "msg": "",
+    "btns": [],
+    "last": null,
+    "fab": "",
+    "heard": ""
+   },
+   "tip": "✕",
+   "ac": null
+  },
+  "res": {
+   "items": [],
+   "show": false,
+   "msg": "",
+   "btns": [],
+   "last": null,
+   "fab": "",
+   "heard": ""
+  }
+ },
+ "apply": {
+  "ERR": "{\"value\":{\"error\":\"no such element\",\"message\":\"\",\"stacktrace\":\"\"}}"
+ },
+ "silent": {
+  "mid": {
+   "fab": "",
+   "sheet": {
+    "items": [],
+    "show": false,
+    "msg": "",
+    "btns": [],
+    "last": null,
+    "fab": "",
+    "heard": ""
+   },
+   "tip": "✕",
+   "ac": null
+  },
+  "res": {
+   "items": [],
+   "show": false,
+   "msg": "",
+   "btns": [],
+   "last": null,
+   "fab": "",
+   "heard": ""
+  }
+ },
+ "cancel": {
+  "ERR": "{\"value\":{\"error\":\"element not interactable\",\"message\":\"\",\"stacktrace\":\"\"}}"
+ },
+ "realmic": {
+  "r": {
+   "items": [],
+   "show": false,
+   "msg": "",
+   "btns": [],
+   "last": null,
+   "fab": "rec",
+   "heard": ""
+  },
+  "tr": [
+   "Mock audio device 1|live"
+  ]
+ },
+ "realmic_stop": {
+  "items": [],
+  "show": true,
+  "msg": "⏳ دارم می‌فهمم چی گفتی…",
+  "btns": [],
+  "last": {
+   "mime": "audio/mp4; codecs=mp4a.40.2",
+   "kb": 369
+  },
+  "fab": "",
+  "heard": ""
+ },
+ "typed": {
+  "input": [
+   258,
+   306
+  ],
+  "vv": [
+   0,
+   714,
+   1
+  ]
+ },
+ "days": {
+  "days": "2",
+  "legs": "none"
+ },
+ "tab_push": {
+  "over": 0
+ },
+ "tab_pull": {
+  "over": 0
+ },
+ "tab_diet": {
+  "over": 0
+ },
+ "tab_tv": {
+  "over": 0
+ }
+}

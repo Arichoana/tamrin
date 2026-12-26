@@ -1,0 +1,7 @@
+127.0.0.1 - - [26/Dec/2026 17:01:04] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 17:01:16] "GET /manifest.webmanifest HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 17:01:19] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 17:01:19] "GET /sw.js HTTP/1.1" 404 -
+127.0.0.1 - - [26/Dec/2026 17:02:31] "GET /a5.m4a HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 17:03:13] "GET /silence.m4a HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 17:03:48] "GET /a1.m4a HTTP/1.1" 200 -
