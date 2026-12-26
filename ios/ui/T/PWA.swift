@@ -40,10 +40,12 @@ final class PWA: XCTestCase {
     tap([sf], ["Close", "Dismiss", "close"], 3); nap(1)
     if !tap([sf], ["Share", "ShareButton"], 1) {
       tap([sf], ["More", "MoreMenuButton", "MoreButton", "More Menu", "Page Menu", "PageFormatMenuButton"], 4); nap(1.5); shot("h02_more"); tree("h02_more", sf); tap([sf, sb], ["Share", "ShareButton"], 4) }
-    nap(2.5); shot("h03_share"); tree("h03_share", sf)
-    if !tap([sf, sb], ["Add to Home Screen"], 2) { for i in 0..<4 {
-        if i == 0 { tap([sf, sb], ["View More", "More", "Show More"], 1); nap(1) } else { sf.swipeUp(); nap(1) }
-        if tap([sf, sb], ["Add to Home Screen"], 1) { break } } }
+    nap(6); shot("h03_share"); tree("h03_share", sf); tree("h03_share_sb", sb)
+    if !tap([sf, sb], ["Add to Home Screen"], 2) {
+      tap([sf, sb], ["View More", "Show More", "View More Actions"], 2); nap(2); shot("h03b_more"); tree("h03b_more", sf)
+      for _ in 0..<4 { if tap([sf, sb], ["Add to Home Screen"], 1) { break }
+        let a = sf.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85)), b = sf.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)); a.press(forDuration: 0.05, thenDragTo: b); nap(1.5) }
+      shot("h03c_scrolled") }
     nap(3); shot("h04_add"); tree("h04_add", sf)
     tap([sf, sb], ["Add"], 4); nap(4); shot("h05_added")
     XCUIDevice.shared.press(.home); nap(2); shot("h06_home"); tree("h06_home", sb)
