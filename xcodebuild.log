@@ -1,0 +1,547 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building "-only-testing:UITests/AppTest/testB_Close" -project Tamrin.xcodeproj -scheme Tamrin -destination id=9B6F560B-8E6C-40E7-BE2F-A28DFCD9B041 -derivedDataPath /tmp/dd "START_URL=http://localhost:8125/index.html"
+
+Build settings from command line:
+    START_URL = http://localhost:8125/index.html
+
+2026-12-27 15:37:44.027397+0000 UITests-Runner[25038:67653] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-27 15:37:44.804514+0000 UITests-Runner[25038:67653] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-27 15:38:29.517.
+Test Suite 'UITests.xctest' started at 2026-12-27 15:38:29.519.
+Test Suite 'AppTest' started at 2026-12-27 15:38:29.520.
+Test Case '-[UITests.AppTest testB_Close]' started.
+    t =     0.01s Start Test at 2026-12-27 15:38:29.529
+    t =     2.54s Set Up
+2026-12-27 15:38:32.413832+0000 UITests-Runner[25038:68666] [connection] nw_socket_handle_socket_event [C1.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:38:32.414344+0000 UITests-Runner[25038:68666] [connection] nw_endpoint_flow_failed_with_error [C1.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =     4.56s Opening default application for URL http://localhost:8125/index.html
+    t =    13.29s     Wait for com.apple.mobilesafari to idle
+    t =   113.65s Waiting 3.0s for Button (First Match) to exist
+    t =   114.72s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   114.72s         Checking existence of `Button (First Match)`
+    t =   115.76s         Capturing element debug description
+    t =   116.66s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   116.66s         Checking existence of `Button (First Match)`
+    t =   116.96s         Capturing element debug description
+    t =   116.96s     Checking existence of `Button (First Match)`
+    t =   118.42s Collecting debug information to assist test failure triage
+    t =   118.42s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+2026-12-27 15:40:28.297210+0000 UITests-Runner[25038:69828] [connection] nw_socket_handle_socket_event [C2.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:40:28.298781+0000 UITests-Runner[25038:69828] [connection] nw_endpoint_flow_failed_with_error [C2.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   118.81s Waiting 5.0s for Button (First Match) to exist
+    t =   119.87s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   119.87s         Checking existence of `Button (First Match)`
+    t =   120.56s         Capturing element debug description
+    t =   120.85s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   120.85s         Checking existence of `Button (First Match)`
+    t =   121.38s         Capturing element debug description
+    t =   121.89s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   121.89s         Checking existence of `Button (First Match)`
+    t =   122.51s         Capturing element debug description
+    t =   122.82s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   122.82s         Checking existence of `Button (First Match)`
+    t =   123.44s         Capturing element debug description
+    t =   123.81s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   123.81s         Checking existence of `Button (First Match)`
+    t =   124.11s         Capturing element debug description
+    t =   124.11s     Checking existence of `Button (First Match)`
+    t =   125.14s Collecting debug information to assist test failure triage
+    t =   125.15s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+    t =   125.39s Waiting 3.0s for Button (First Match) to exist
+    t =   126.42s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   126.42s         Checking existence of `Button (First Match)`
+    t =   126.90s         Capturing element debug description
+    t =   127.41s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   127.41s         Checking existence of `Button (First Match)`
+    t =   127.98s         Capturing element debug description
+    t =   128.77s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   128.77s         Checking existence of `Button (First Match)`
+    t =   128.78s         Capturing element debug description
+    t =   128.78s     Checking existence of `Button (First Match)`
+    t =   132.56s Collecting debug information to assist test failure triage
+    t =   132.56s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+2026-12-27 15:40:42.365419+0000 UITests-Runner[25038:77015] [connection] nw_socket_handle_socket_event [C3.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:40:42.365832+0000 UITests-Runner[25038:77015] [connection] nw_endpoint_flow_failed_with_error [C3.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   132.86s Waiting 5.0s for Button (First Match) to exist
+    t =   133.89s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   133.89s         Checking existence of `Button (First Match)`
+    t =   134.51s         Capturing element debug description
+    t =   134.89s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   134.89s         Checking existence of `Button (First Match)`
+    t =   135.29s         Capturing element debug description
+    t =   135.89s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   135.89s         Checking existence of `Button (First Match)`
+    t =   136.61s         Capturing element debug description
+    t =   136.90s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   136.90s         Checking existence of `Button (First Match)`
+    t =   137.48s         Capturing element debug description
+    t =   137.87s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   137.87s         Checking existence of `Button (First Match)`
+    t =   138.16s         Capturing element debug description
+    t =   138.17s     Checking existence of `Button (First Match)`
+    t =   139.00s Collecting debug information to assist test failure triage
+    t =   139.00s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+    t =   139.41s Waiting 3.0s for Button (First Match) to exist
+    t =   140.45s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   140.45s         Checking existence of `Button (First Match)`
+    t =   140.86s         Capturing element debug description
+    t =   141.47s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   141.47s         Checking existence of `Button (First Match)`
+    t =   141.98s         Capturing element debug description
+    t =   142.41s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   142.41s         Checking existence of `Button (First Match)`
+    t =   142.67s         Capturing element debug description
+    t =   142.67s     Checking existence of `Button (First Match)`
+    t =   143.08s Collecting debug information to assist test failure triage
+    t =   143.08s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+2026-12-27 15:40:52.904605+0000 UITests-Runner[25038:76904] [connection] nw_socket_handle_socket_event [C4.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:40:52.905702+0000 UITests-Runner[25038:76904] [connection] nw_endpoint_flow_failed_with_error [C4.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   143.40s Waiting 5.0s for Button (First Match) to exist
+    t =   144.43s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   144.43s         Checking existence of `Button (First Match)`
+    t =   145.04s         Capturing element debug description
+    t =   145.43s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   145.43s         Checking existence of `Button (First Match)`
+    t =   145.94s         Capturing element debug description
+    t =   146.43s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   146.43s         Checking existence of `Button (First Match)`
+    t =   147.03s         Capturing element debug description
+    t =   147.43s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   147.45s         Checking existence of `Button (First Match)`
+    t =   148.09s         Capturing element debug description
+    t =   148.41s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   148.41s         Checking existence of `Button (First Match)`
+    t =   148.62s         Capturing element debug description
+    t =   148.62s     Checking existence of `Button (First Match)`
+    t =   149.06s Collecting debug information to assist test failure triage
+    t =   149.07s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+    t =   149.38s Waiting 3.0s for Button (First Match) to exist
+    t =   150.43s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   150.43s         Checking existence of `Button (First Match)`
+    t =   151.70s         Capturing element debug description
+    t =   152.39s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   152.39s         Checking existence of `Button (First Match)`
+    t =   152.69s         Capturing element debug description
+    t =   152.70s     Checking existence of `Button (First Match)`
+    t =   153.15s Collecting debug information to assist test failure triage
+    t =   153.15s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+2026-12-27 15:41:03.067437+0000 UITests-Runner[25038:77012] [connection] nw_socket_handle_socket_event [C5.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:41:03.068635+0000 UITests-Runner[25038:77012] [connection] nw_endpoint_flow_failed_with_error [C5.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   153.63s Waiting 5.0s for Button (First Match) to exist
+    t =   154.67s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   154.67s         Checking existence of `Button (First Match)`
+    t =   155.20s         Capturing element debug description
+    t =   155.72s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   155.72s         Checking existence of `Button (First Match)`
+    t =   155.99s         Capturing element debug description
+    t =   156.69s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   156.69s         Checking existence of `Button (First Match)`
+    t =   157.19s         Capturing element debug description
+    t =   157.70s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   157.70s         Checking existence of `Button (First Match)`
+    t =   158.95s         Capturing element debug description
+    t =   158.95s     Checking existence of `Button (First Match)`
+    t =   190.09s     Checking existence of `Button (First Match)` (retry 1)
+    t =   203.97s Collecting debug information to assist test failure triage
+    t =   203.97s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+    t =   210.73s Waiting 3.0s for Button (First Match) to exist
+    t =   212.05s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   212.05s         Checking existence of `Button (First Match)`
+    t =   214.24s         Capturing element debug description
+    t =   214.25s     Checking existence of `Button (First Match)`
+    t =   219.42s Collecting debug information to assist test failure triage
+    t =   219.42s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+2026-12-27 15:42:09.800489+0000 UITests-Runner[25038:76904] [connection] nw_socket_handle_socket_event [C6.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:42:09.801761+0000 UITests-Runner[25038:76904] [connection] nw_endpoint_flow_failed_with_error [C6.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   223.15s Waiting 5.0s for Button (First Match) to exist
+    t =   224.16s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   224.18s         Checking existence of `Button (First Match)`
+    t =   225.12s         Capturing element debug description
+    t =   225.37s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   225.39s         Checking existence of `Button (First Match)`
+    t =   225.88s         Capturing element debug description
+    t =   226.18s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   226.18s         Checking existence of `Button (First Match)`
+    t =   226.37s         Capturing element debug description
+    t =   227.19s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   227.19s         Checking existence of `Button (First Match)`
+    t =   227.61s         Capturing element debug description
+    t =   228.16s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   228.16s         Checking existence of `Button (First Match)`
+    t =   228.48s         Capturing element debug description
+    t =   228.48s     Checking existence of `Button (First Match)`
+    t =   229.04s Collecting debug information to assist test failure triage
+    t =   229.04s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+    t =   229.57s Waiting 3.0s for Button (First Match) to exist
+    t =   230.58s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   230.58s         Checking existence of `Button (First Match)`
+    t =   231.17s         Capturing element debug description
+    t =   231.57s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   231.57s         Checking existence of `Button (First Match)`
+    t =   232.05s         Capturing element debug description
+    t =   232.63s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   232.64s         Checking existence of `Button (First Match)`
+    t =   232.88s         Capturing element debug description
+    t =   232.89s     Checking existence of `Button (First Match)`
+    t =   233.83s Collecting debug information to assist test failure triage
+    t =   233.83s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+2026-12-27 15:42:23.814743+0000 UITests-Runner[25038:83628] [connection] nw_socket_handle_socket_event [C7.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:42:23.815164+0000 UITests-Runner[25038:83628] [connection] nw_endpoint_flow_failed_with_error [C7.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   234.71s Waiting 5.0s for Button (First Match) to exist
+    t =   235.74s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   235.74s         Checking existence of `Button (First Match)`
+    t =   235.99s         Capturing element debug description
+    t =   236.78s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   236.78s         Checking existence of `Button (First Match)`
+    t =   237.17s         Capturing element debug description
+    t =   237.77s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   237.77s         Checking existence of `Button (First Match)`
+    t =   238.10s         Capturing element debug description
+    t =   238.72s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   238.72s         Checking existence of `Button (First Match)`
+    t =   238.96s         Capturing element debug description
+    t =   239.72s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   239.72s         Checking existence of `Button (First Match)`
+    t =   240.01s         Capturing element debug description
+    t =   240.01s     Checking existence of `Button (First Match)`
+    t =   240.52s Collecting debug information to assist test failure triage
+    t =   240.52s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+    t =   240.74s Waiting 8.0s for Button (First Match) to exist
+    t =   241.77s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   241.78s         Checking existence of `Button (First Match)`
+    t =   242.00s         Capturing element debug description
+    t =   242.83s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   242.83s         Checking existence of `Button (First Match)`
+    t =   243.11s         Capturing element debug description
+    t =   243.83s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   243.83s         Checking existence of `Button (First Match)`
+    t =   244.03s         Capturing element debug description
+    t =   244.75s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   244.75s         Checking existence of `Button (First Match)`
+    t =   244.96s         Capturing element debug description
+    t =   245.77s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   245.77s         Checking existence of `Button (First Match)`
+    t =   246.11s         Capturing element debug description
+    t =   246.87s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   246.87s         Checking existence of `Button (First Match)`
+    t =   247.43s         Capturing element debug description
+    t =   247.75s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   247.75s         Checking existence of `Button (First Match)`
+    t =   248.00s         Capturing element debug description
+    t =   248.75s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   248.75s         Checking existence of `Button (First Match)`
+    t =   249.00s         Capturing element debug description
+    t =   249.01s     Checking existence of `Button (First Match)`
+    t =   249.29s Collecting debug information to assist test failure triage
+    t =   249.29s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+2026-12-27 15:42:38.989464+0000 UITests-Runner[25038:77460] [connection] nw_socket_handle_socket_event [C8.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:42:38.989812+0000 UITests-Runner[25038:77460] [connection] nw_endpoint_flow_failed_with_error [C8.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-27 15:42:54.207711+0000 UITests-Runner[25038:77460] [connection] nw_socket_handle_socket_event [C9.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:42:54.208300+0000 UITests-Runner[25038:77460] [connection] nw_endpoint_flow_failed_with_error [C9.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   264.75s Waiting 3.0s for Button (First Match) to exist
+    t =   265.78s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   265.79s         Checking existence of `Button (First Match)`
+    t =   267.70s         Capturing element debug description
+    t =   267.77s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   267.77s         Checking existence of `Button (First Match)`
+    t =   268.03s         Capturing element debug description
+    t =   268.04s     Checking existence of `Button (First Match)`
+    t =   268.42s Collecting debug information to assist test failure triage
+    t =   268.42s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+2026-12-27 15:42:58.137558+0000 UITests-Runner[25038:77460] [connection] nw_socket_handle_socket_event [C10.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:42:58.137839+0000 UITests-Runner[25038:77460] [connection] nw_endpoint_flow_failed_with_error [C10.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-27 15:43:05.392554+0000 UITests-Runner[25038:86088] [connection] nw_socket_handle_socket_event [C11.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:43:05.392865+0000 UITests-Runner[25038:86088] [connection] nw_endpoint_flow_failed_with_error [C11.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-27 15:43:05.499546+0000 UITests-Runner[25038:86088] [connection] nw_socket_handle_socket_event [C12.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:43:05.500077+0000 UITests-Runner[25038:86088] [connection] nw_endpoint_flow_failed_with_error [C12.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   275.99s Waiting 8.0s for Button (First Match) to exist
+    t =   277.03s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   277.03s         Checking existence of `Button (First Match)`
+    t =   277.33s         Capturing element debug description
+    t =   278.03s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   278.03s         Checking existence of `Button (First Match)`
+    t =   278.32s         Capturing element debug description
+    t =   279.04s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   279.04s         Checking existence of `Button (First Match)`
+    t =   279.38s         Capturing element debug description
+    t =   280.01s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   280.01s         Checking existence of `Button (First Match)`
+    t =   280.46s         Capturing element debug description
+    t =   281.07s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   281.08s         Checking existence of `Button (First Match)`
+    t =   281.37s         Capturing element debug description
+    t =   282.08s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   282.08s         Checking existence of `Button (First Match)`
+    t =   282.38s         Capturing element debug description
+    t =   283.09s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   283.09s         Checking existence of `Button (First Match)`
+    t =   283.33s         Capturing element debug description
+    t =   284.00s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   284.00s         Checking existence of `Button (First Match)`
+    t =   284.25s         Capturing element debug description
+    t =   284.25s     Checking existence of `Button (First Match)`
+    t =   284.49s Collecting debug information to assist test failure triage
+    t =   284.49s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+2026-12-27 15:43:14.266485+0000 UITests-Runner[25038:84685] [connection] nw_socket_handle_socket_event [C13.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:43:14.268098+0000 UITests-Runner[25038:84685] [connection] nw_endpoint_flow_failed_with_error [C13.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   291.78s Setting device orientation to Landscape Left
+    t =   291.79s     Device orientation changed to Landscape Left
+    t =   292.43s     Interface orientation changed to Landscape Right
+    t =   292.44s     Wait for com.apple.mobilesafari to idle
+    t =   301.69s Setting device orientation to Portrait
+    t =   301.75s     Device orientation changed to Portrait
+    t =   302.06s     Interface orientation changed to Portrait
+    t =   302.08s     Wait for com.apple.mobilesafari to idle
+2026-12-27 15:43:41.985266+0000 UITests-Runner[25038:87682] [connection] nw_socket_handle_socket_event [C14.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:43:41.985638+0000 UITests-Runner[25038:87682] [connection] nw_endpoint_flow_failed_with_error [C14.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   312.56s Waiting 3.0s for Button (First Match) to exist
+    t =   313.61s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   313.61s         Checking existence of `Button (First Match)`
+    t =   314.28s         Capturing element debug description
+    t =   314.57s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   314.57s         Checking existence of `Button (First Match)`
+    t =   314.87s         Capturing element debug description
+    t =   315.56s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   315.56s         Checking existence of `Button (First Match)`
+    t =   315.88s         Capturing element debug description
+    t =   315.88s     Checking existence of `Button (First Match)`
+    t =   316.79s Collecting debug information to assist test failure triage
+    t =   316.79s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+2026-12-27 15:43:46.608292+0000 UITests-Runner[25038:87682] [connection] nw_socket_handle_socket_event [C15.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:43:46.609078+0000 UITests-Runner[25038:87682] [connection] nw_endpoint_flow_failed_with_error [C15.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-27 15:43:53.451877+0000 UITests-Runner[25038:87683] [connection] nw_socket_handle_socket_event [C16.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:43:53.452260+0000 UITests-Runner[25038:87683] [connection] nw_endpoint_flow_failed_with_error [C16.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-27 15:43:53.540314+0000 UITests-Runner[25038:87682] [connection] nw_socket_handle_socket_event [C17.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:43:53.542795+0000 UITests-Runner[25038:87682] [connection] nw_endpoint_flow_failed_with_error [C17.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   324.07s Waiting 8.0s for Button (First Match) to exist
+    t =   325.13s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   325.13s         Checking existence of `Button (First Match)`
+    t =   325.54s         Capturing element debug description
+    t =   326.14s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   326.15s         Checking existence of `Button (First Match)`
+    t =   326.56s         Capturing element debug description
+    t =   327.08s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   327.08s         Checking existence of `Button (First Match)`
+    t =   327.41s         Capturing element debug description
+    t =   328.14s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   328.14s         Checking existence of `Button (First Match)`
+    t =   328.86s         Capturing element debug description
+    t =   329.08s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   329.08s         Checking existence of `Button (First Match)`
+    t =   329.45s         Capturing element debug description
+    t =   330.11s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   330.11s         Checking existence of `Button (First Match)`
+    t =   330.45s         Capturing element debug description
+    t =   331.09s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   331.09s         Checking existence of `Button (First Match)`
+    t =   331.47s         Capturing element debug description
+    t =   332.08s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   332.08s         Checking existence of `Button (First Match)`
+    t =   332.39s         Capturing element debug description
+    t =   332.39s     Checking existence of `Button (First Match)`
+    t =   332.68s Collecting debug information to assist test failure triage
+    t =   332.68s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+2026-12-27 15:44:02.463661+0000 UITests-Runner[25038:92498] [connection] nw_socket_handle_socket_event [C18.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:44:02.464086+0000 UITests-Runner[25038:92498] [connection] nw_endpoint_flow_failed_with_error [C18.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   339.96s Setting device orientation to Landscape Left
+    t =   339.96s     Device orientation changed to Landscape Left
+    t =   340.20s     Interface orientation changed to Landscape Right
+    t =   340.22s     Wait for com.apple.mobilesafari to idle
+    t =   345.30s Setting device orientation to Portrait
+    t =   345.30s     Device orientation changed to Portrait
+    t =   345.59s     Interface orientation changed to Portrait
+    t =   345.59s     Wait for com.apple.mobilesafari to idle
+2026-12-27 15:44:25.282910+0000 UITests-Runner[25038:94496] [connection] nw_socket_handle_socket_event [C19.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:44:25.283857+0000 UITests-Runner[25038:94496] [connection] nw_endpoint_flow_failed_with_error [C19.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   355.79s Waiting 3.0s for Button (First Match) to exist
+    t =   356.83s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   356.83s         Checking existence of `Button (First Match)`
+    t =   357.68s         Capturing element debug description
+    t =   357.88s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   357.88s         Checking existence of `Button (First Match)`
+    t =   358.34s         Capturing element debug description
+    t =   358.79s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   358.79s         Checking existence of `Button (First Match)`
+    t =   359.09s         Capturing element debug description
+    t =   359.09s     Checking existence of `Button (First Match)`
+    t =   359.51s Collecting debug information to assist test failure triage
+    t =   359.51s     Requesting snapshot of accessibility hierarchy for app with pid 25950
+2026-12-27 15:44:29.302378+0000 UITests-Runner[25038:95553] [connection] nw_socket_handle_socket_event [C20.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:44:29.304698+0000 UITests-Runner[25038:95553] [connection] nw_endpoint_flow_failed_with_error [C20.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-27 15:44:35.784094+0000 UITests-Runner[25038:94496] [connection] nw_socket_handle_socket_event [C21.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:44:35.784466+0000 UITests-Runner[25038:94496] [connection] nw_endpoint_flow_failed_with_error [C21.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-27 15:44:35.821864+0000 UITests-Runner[25038:93282] [connection] nw_socket_handle_socket_event [C22.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:44:35.823363+0000 UITests-Runner[25038:93282] [connection] nw_endpoint_flow_failed_with_error [C22.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   366.32s Terminate com.apple.mobilesafari:25950
+2026-12-27 15:44:37.878973+0000 UITests-Runner[25038:93282] [connection] nw_socket_handle_socket_event [C23.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:44:37.879228+0000 UITests-Runner[25038:93282] [connection] nw_endpoint_flow_failed_with_error [C23.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   368.37s Open app.tamrin.trainer
+    t =   368.37s     Launch app.tamrin.trainer
+    t =   379.44s         Setting up automation session
+    t =   383.29s         Wait for app.tamrin.trainer to idle
+    t =   398.42s Waiting 3.0s for Button (First Match) to exist
+    t =   399.43s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   399.43s         Checking existence of `Button (First Match)`
+    t =   400.31s Find the Button (First Match)
+2026-12-27 15:45:10.606768+0000 UITests-Runner[25038:94496] [connection] nw_socket_handle_socket_event [C24.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:45:10.607720+0000 UITests-Runner[25038:94496] [connection] nw_endpoint_flow_failed_with_error [C24.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   401.13s Tap "T5" Button[0.50, 0.50]
+    t =   401.13s     Wait for app.tamrin.trainer to idle
+    t =   401.14s     Find the "T5" Button
+    t =   401.79s     Check for interrupting elements affecting "T5" Button
+    t =   402.28s     Synthesize event
+    t =   402.29s         Find the "T5" Button
+    t =   403.23s         Find the "T5" Button
+    t =   404.25s         Find the "T5" Button
+    t =   410.44s     Wait for app.tamrin.trainer to idle
+    t =   410.46s Waiting 5.0s for Button (First Match) to exist
+    t =   411.48s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   411.48s         Checking existence of `Button (First Match)`
+    t =   412.34s         Capturing element debug description
+    t =   412.54s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   412.54s         Checking existence of `Button (First Match)`
+    t =   413.72s         Capturing element debug description
+    t =   414.54s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   414.54s         Checking existence of `Button (First Match)`
+    t =   415.75s         Capturing element debug description
+    t =   415.75s     Checking existence of `Button (First Match)`
+2026-12-27 15:45:27.316052+0000 UITests-Runner[25038:94496] [connection] nw_socket_handle_socket_event [C25.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:45:27.317805+0000 UITests-Runner[25038:94496] [connection] nw_endpoint_flow_failed_with_error [C25.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   419.14s Waiting 8.0s for Button (First Match) to exist
+    t =   420.14s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   420.14s         Checking existence of `Button (First Match)`
+    t =   420.74s Tap Button (First Match)
+    t =   420.74s     Wait for app.tamrin.trainer to idle
+    t =   420.75s     Find the Button (First Match)
+    t =   421.29s     Check for interrupting elements affecting "کافه فیلم 🎬 فیلم و سریال · ۲۴/۷" Button
+    t =   421.58s     Synthesize event
+    t =   422.11s     Wait for app.tamrin.trainer to idle
+2026-12-27 15:45:31.717415+0000 UITests-Runner[25038:95553] [connection] nw_socket_handle_socket_event [C26.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:45:31.718974+0000 UITests-Runner[25038:95553] [connection] nw_endpoint_flow_failed_with_error [C26.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-27 15:45:39.973079+0000 UITests-Runner[25038:96364] [connection] nw_socket_handle_socket_event [C27.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:45:39.973808+0000 UITests-Runner[25038:96364] [connection] nw_endpoint_flow_failed_with_error [C27.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   430.50s Waiting 3.0s for Button (First Match) to exist
+    t =   431.52s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   431.52s         Checking existence of `Button (First Match)`
+    t =   432.20s Find the Button (First Match)
+2026-12-27 15:45:42.595102+0000 UITests-Runner[25038:100227] [connection] nw_socket_handle_socket_event [C28.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:45:42.596324+0000 UITests-Runner[25038:100227] [connection] nw_endpoint_flow_failed_with_error [C28.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   433.12s Tap "بستن" Button[0.50, 0.50]
+    t =   433.12s     Wait for app.tamrin.trainer to idle
+    t =   433.13s     Find the "بستن" Button
+    t =   433.66s     Check for interrupting elements affecting "بستن" Button
+    t =   434.02s     Synthesize event
+    t =   434.03s         Find the "بستن" Button
+    t =   445.22s         Find the "بستن" Button
+    t =   448.03s         Find the "بستن" Button
+    t =   450.26s     Wait for app.tamrin.trainer to idle
+2026-12-27 15:46:07.024200+0000 UITests-Runner[25038:102658] [connection] nw_socket_handle_socket_event [C29.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:46:07.024585+0000 UITests-Runner[25038:102658] [connection] nw_endpoint_flow_failed_with_error [C29.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-27 15:46:07.437869+0000 UITests-Runner[25038:103286] [connection] nw_socket_handle_socket_event [C30.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:46:07.438190+0000 UITests-Runner[25038:103286] [connection] nw_endpoint_flow_failed_with_error [C30.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   458.03s Waiting 8.0s for Button (First Match) to exist
+    t =   459.05s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   459.06s         Checking existence of `Button (First Match)`
+    t =   466.38s         Capturing element debug description
+    t =   466.41s     Checking existence of `Button (First Match)`
+    t =   487.85s Tap Button (First Match)
+    t =   487.85s     Wait for app.tamrin.trainer to idle
+    t =   487.86s     Find the Button (First Match)
+    t =   488.38s     Check for interrupting elements affecting "کافه فیلم 🎬 فیلم و سریال · ۲۴/۷" Button
+    t =   488.95s     Synthesize event
+    t =   489.39s     Wait for app.tamrin.trainer to idle
+2026-12-27 15:46:38.974688+0000 UITests-Runner[25038:104511] [connection] nw_socket_handle_socket_event [C31.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:46:38.977584+0000 UITests-Runner[25038:104511] [connection] nw_endpoint_flow_failed_with_error [C31.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   496.56s Setting device orientation to Landscape Left
+    t =   496.60s     Device orientation changed to Landscape Left
+    t =   497.66s     Interface orientation changed to Landscape Right
+    t =   497.79s     Wait for app.tamrin.trainer to idle
+    t =   502.49s Setting device orientation to Portrait
+    t =   502.51s     Device orientation changed to Portrait
+    t =   503.38s     Interface orientation changed to Portrait
+    t =   504.03s     Wait for app.tamrin.trainer to idle
+2026-12-27 15:46:59.844496+0000 UITests-Runner[25038:102658] [connection] nw_socket_handle_socket_event [C32.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:46:59.844821+0000 UITests-Runner[25038:102658] [connection] nw_endpoint_flow_failed_with_error [C32.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   510.35s Waiting 3.0s for Button (First Match) to exist
+    t =   511.39s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   511.39s         Checking existence of `Button (First Match)`
+    t =   513.62s         Capturing element debug description
+    t =   513.62s     Checking existence of `Button (First Match)`
+    t =   526.09s Find the Button (First Match)
+2026-12-27 15:47:17.644294+0000 UITests-Runner[25038:105008] [connection] nw_socket_handle_socket_event [C33.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:47:17.646058+0000 UITests-Runner[25038:105008] [connection] nw_endpoint_flow_failed_with_error [C33.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   528.32s Tap "بستن" Button[0.50, 0.50]
+    t =   528.32s     Wait for app.tamrin.trainer to idle
+    t =   528.32s     Find the "بستن" Button
+    t =   529.70s     Check for interrupting elements affecting "بستن" Button
+    t =   530.83s     Synthesize event
+    t =   530.83s         Find the "بستن" Button
+    t =   532.89s         Find the "بستن" Button
+    t =   534.61s         Find the "بستن" Button
+    t =   536.13s     Wait for app.tamrin.trainer to idle
+2026-12-27 15:47:32.664794+0000 UITests-Runner[25038:104992] [connection] nw_socket_handle_socket_event [C34.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:47:32.665183+0000 UITests-Runner[25038:104992] [connection] nw_endpoint_flow_failed_with_error [C34.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-27 15:47:32.703914+0000 UITests-Runner[25038:104992] [connection] nw_socket_handle_socket_event [C35.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:47:32.704497+0000 UITests-Runner[25038:104992] [connection] nw_endpoint_flow_failed_with_error [C35.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   543.20s Waiting 8.0s for Button (First Match) to exist
+    t =   544.26s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   544.26s         Checking existence of `Button (First Match)`
+    t =   545.16s Tap Button (First Match)
+    t =   545.16s     Wait for app.tamrin.trainer to idle
+    t =   545.20s     Find the Button (First Match)
+    t =   546.75s     Check for interrupting elements affecting "کافه فیلم 🎬 فیلم و سریال · ۲۴/۷" Button
+    t =   547.44s     Synthesize event
+    t =   547.86s     Wait for app.tamrin.trainer to idle
+2026-12-27 15:47:37.449842+0000 UITests-Runner[25038:105528] [connection] nw_socket_handle_socket_event [C36.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:47:37.450994+0000 UITests-Runner[25038:105528] [connection] nw_endpoint_flow_failed_with_error [C36.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   555.03s Setting device orientation to Landscape Left
+    t =   555.04s     Device orientation changed to Landscape Left
+    t =   556.08s     Interface orientation changed to Landscape Right
+    t =   556.31s     Wait for app.tamrin.trainer to idle
+    t =   561.43s Setting device orientation to Portrait
+    t =   561.44s     Device orientation changed to Portrait
+    t =   562.65s     Interface orientation changed to Portrait
+    t =   562.71s     Wait for app.tamrin.trainer to idle
+2026-12-27 15:48:01.448951+0000 UITests-Runner[25038:105528] [connection] nw_socket_handle_socket_event [C37.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:48:01.483047+0000 UITests-Runner[25038:105528] [connection] nw_endpoint_flow_failed_with_error [C37.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   572.27s Waiting 3.0s for Button (First Match) to exist
+    t =   573.28s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   573.29s         Checking existence of `Button (First Match)`
+    t =   575.49s     Checking existence of `Button (First Match)`
+    t =   577.03s Find the Button (First Match)
+2026-12-27 15:48:30.698320+0000 UITests-Runner[25038:107488] [connection] nw_socket_handle_socket_event [C38.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:48:30.699015+0000 UITests-Runner[25038:107488] [connection] nw_endpoint_flow_failed_with_error [C38.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   601.64s Tap "بستن" Button[0.50, 0.50]
+    t =   601.64s     Wait for app.tamrin.trainer to idle
+    t =   601.66s     Find the "بستن" Button
+    t =   602.85s     Check for interrupting elements affecting "بستن" Button
+    t =   603.28s     Synthesize event
+    t =   603.28s         Find the "بستن" Button
+    t =   604.01s         Find the "بستن" Button
+    t =   604.71s         Find the "بستن" Button
+    t =   605.63s     Wait for app.tamrin.trainer to idle
+2026-12-27 15:48:42.751215+0000 UITests-Runner[25038:105528] [connection] nw_socket_handle_socket_event [C39.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:48:42.751708+0000 UITests-Runner[25038:105528] [connection] nw_endpoint_flow_failed_with_error [C39.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-27 15:48:43.038816+0000 UITests-Runner[25038:105528] [connection] nw_socket_handle_socket_event [C40.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:48:43.039439+0000 UITests-Runner[25038:105528] [connection] nw_endpoint_flow_failed_with_error [C40.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+2026-12-27 15:48:43.092253+0000 UITests-Runner[25038:110235] [connection] nw_socket_handle_socket_event [C41.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 15:48:43.092608+0000 UITests-Runner[25038:110235] [connection] nw_endpoint_flow_failed_with_error [C41.1.1 ::1.8125 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   613.71s Tear Down
+Test Case '-[UITests.AppTest testB_Close]' passed (617.099 seconds).
+Test Suite 'AppTest' passed at 2026-12-27 15:48:46.623.
+	 Executed 1 test, with 0 failures (0 unexpected) in 617.099 (617.104) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-27 15:48:46.644.
+	 Executed 1 test, with 0 failures (0 unexpected) in 617.099 (617.125) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 15:48:46.645.
+	 Executed 1 test, with 0 failures (0 unexpected) in 617.099 (617.128) seconds
+2026-12-27 15:48:51.595 xcodebuild[20965:57048] [MT] IDETestOperationsObserverDebug: 830.622 elapsed -- Testing started completed.
+2026-12-27 15:48:51.595 xcodebuild[20965:57048] [MT] IDETestOperationsObserverDebug: 0.001 sec, +0.001 sec -- start
+2026-12-27 15:48:51.595 xcodebuild[20965:57048] [MT] IDETestOperationsObserverDebug: 830.622 sec, +830.621 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-Tamrin-2026.12.27_15-35-00-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
