@@ -109,21 +109,29 @@
   .tvwrap video{display:none}
   .tvover{position:absolute; inset:0; z-index:5; display:none; touch-action:none}
   .tvwrap.fs .tvover{display:block}
-  .tvwrap.yt .tvover,.tvwrap.yt .tvhint{display:none!important}   /* آیفون: لایه‌ی سواپ جلوی دکمه‌ی پخشِ یوتیوب رو می‌گرفت (مکری پخش نمی‌شد) */
-  .tvctrl{position:absolute; left:0; right:0; bottom:0; z-index:6; display:none; align-items:center; justify-content:center; gap:8px; padding:14px 12px 18px; background:linear-gradient(transparent,rgba(0,0,0,.82))}
-  .tvwrap.fs .tvctrl.show{display:flex}
-  .tvctrl button{background:rgba(255,255,255,.17); border:none; color:#fff; font-family:inherit; font-size:20px; line-height:1; padding:9px 16px; border-radius:12px; cursor:pointer}
-  .tvctrl #tvname{flex:1; text-align:center; color:#fff; font-weight:800; font-size:13.5px; min-width:0}
+  .tvwrap.yt .tvover,.tvwrap.yt .tvhint{display:none!important}   /* یوتیوب هنوز پخش نشده: لایه‌ی سواپ جلوی دکمه‌ی پخشش رو نگیره (مکری ۲۹.۱۱). پخش که شد، .yt برداشته می‌شه */
+  .tvwrap.yt.fs .tvctrl{display:flex; top:0; bottom:auto; background:linear-gradient(rgba(0,0,0,.82),transparent); padding-top:12px; padding-bottom:16px; padding-right:calc(66px + env(safe-area-inset-right,0px))}   /* نوار بالا، وسط و پایین مالِ خودِ یوتیوب */
+  .tvctrl{position:absolute; left:0; right:0; bottom:0; z-index:6; direction:ltr; display:none; align-items:center; justify-content:center; gap:8px; padding:14px calc(14px + env(safe-area-inset-right,0px)) 18px calc(14px + env(safe-area-inset-left,0px)); background:linear-gradient(transparent,rgba(0,0,0,.82))}
+  .tvwrap.fs .tvctrl.show,.tvwrap.fs.aud .tvctrl{display:flex}
+  .tvctrl button{flex:none; min-width:52px; height:44px; background:rgba(255,255,255,.2); border:none; color:#fff; font-family:inherit; font-size:20px; line-height:44px; padding:0 12px; border-radius:12px; cursor:pointer; touch-action:manipulation; -webkit-user-select:none; user-select:none}
+  .tvctrl button.off{background:#ef4444}
+  .tvctrl #tvname{flex:1; direction:rtl; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; color:#fff; font-weight:800; font-size:13.5px; min-width:0}
   .tvhint{position:absolute; top:0; left:0; right:0; z-index:7; text-align:center; color:#fff; font-size:12px; background:rgba(0,0,0,.5); padding:7px; display:none}
   .tvwrap.fs .tvhint.show{display:block}
   .tvwrap:fullscreen{aspect-ratio:auto; border:0; border-radius:0}
-  .tvclose{position:absolute; top:10px; inset-inline-end:10px; z-index:8; display:none; width:44px; height:44px; padding:0; line-height:42px; text-align:center; background:rgba(0,0,0,.65); color:#fff; border:1px solid rgba(255,255,255,.4); border-radius:50%; font-family:inherit; font-size:18px; font-weight:800; cursor:pointer}   /* فقط آیکون — ولی ۴۴px که انگشت راحت بگیردش */
+  .tvclose{position:absolute; top:10px; right:calc(10px + env(safe-area-inset-right,0px)); z-index:8; display:none; width:44px; height:44px; padding:0; line-height:42px; text-align:center; background:rgba(0,0,0,.65); color:#fff; border:1px solid rgba(255,255,255,.4); border-radius:50%; font-family:inherit; font-size:18px; font-weight:800; cursor:pointer}   /* فقط آیکون — ولی ۴۴px که انگشت راحت بگیردش */
   .tvwrap.fs .tvclose{display:block}
   .tvwrap.pfs{position:fixed; inset:0; z-index:9998; width:100vw; height:100vh; height:100dvh; aspect-ratio:auto; border:0; border-radius:0; margin:0}   /* تمام‌صفحه‌ی داخلِ صفحه — آیفون div رو تمام‌صفحه نمی‌کنه */
+  /* 📱 گوشی عمودیه (یا چرخشش قفله): کلِ پلیر ۹۰ درجه می‌چرخه. سمتِ چپِ پلیر = بالای گوشی. گوشی خودش افقی شد → این کلاس برداشته می‌شه */
+  .tvwrap.pfs.rot{inset:auto; top:0; left:0; width:100vh; width:100dvh; height:100vw; transform-origin:0 0; transform:rotate(90deg) translateY(-100%)}
+  .tvwrap.rot .tvctrl{padding-left:calc(14px + env(safe-area-inset-top,0px)); padding-right:calc(14px + env(safe-area-inset-bottom,0px))}
+  .tvwrap.rot.yt.fs .tvctrl{padding-right:calc(66px + env(safe-area-inset-bottom,0px))}
+  .tvwrap.rot .tvclose{right:calc(10px + env(safe-area-inset-bottom,0px))}
   body.tvpfs{overflow:hidden}
   .tvbar{display:flex; gap:8px; margin-bottom:12px; display:none}
   .tvbar.on{display:flex}
   .tvbar button, .tvbar a#tvfb{flex:1; text-align:center; text-decoration:none; background:var(--card); border:1px solid var(--line); color:var(--txt); font-family:inherit; font-size:12.5px; font-weight:700; padding:9px; border-radius:10px; cursor:pointer}
+  .tvbar #tvmute2{flex:none; width:46px; font-size:16px; padding:5px 0}
   .tvbar .tvfull{background:#ef4444; border-color:#ef4444; color:#fff}
   .tvgrid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
   .tvch{background:var(--card); border:1px solid var(--line); border-radius:13px; padding:11px 12px; cursor:pointer; font-family:inherit; color:var(--txt); text-align:right}
@@ -1831,9 +1839,9 @@ const API='https://tamrin-api.arichoana.workers.dev', APPKEY='bfk-arman-7q2m9x4t
   {n:'پرشیانا کمدی',c:'😄 طنز و سرگرمی',m:'hls',url:'https://comedyhls.persiana.live/hls/stream.m3u8',fb:'https://www.persianagroup.tv/live.html?ch=comedy'},
   {n:'پرشیانا پلاس',c:'🎨 فرهنگی و هنری',m:'hls',url:'https://euhls.persiana.live/hls/stream.m3u8',fb:'https://www.persianagroup.tv/live.html?ch=plus'}
  ];
- host.innerHTML='<div class="dayhead">📺 بزن رو کانال ← <b>بزرگ/افقی</b> پخش می‌شه. تو تمام‌صفحه: <b>↔ بکش</b> = کانالِ بعدی/قبلی · <b>تپ</b> = نوارِ دکمه‌ها (⟨ ⟩ و خروج ✕). بیرونِ تمام‌صفحه <b>🔳 شناور</b> هم داری.</div>'+
-   '<div class="tvwrap" id="tvwrap"><video id="tvvideo" playsinline controls></video><iframe id="tvframe" src="about:blank" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="origin"></iframe><div class="tvhint" id="tvhint">↔ بکش: کانالِ بعدی/قبلی · تپ: دکمه‌ها</div><div class="tvover" id="tvover"></div><div class="tvctrl" id="tvctrl"><button type="button" id="tvprev">⟨</button><span id="tvname"></span><button type="button" id="tvnext">⟩</button><button type="button" id="tvexit">✕</button></div><button type="button" class="tvclose" id="tvclose" aria-label="بستن" title="بستن">✕</button></div>'+
-   '<div class="tvbar" id="tvbar"><button type="button" class="tvfull" id="tvfull">⛶ تمام‌صفحه</button><a id="tvfb" href="#" target="_blank" rel="noopener" style="display:none;background:#3a2f14;border-color:#7a5a2a;color:#ffcf66">▶ پلیرِ اصلی</a><button type="button" id="tvpip">🔳 شناور</button><button type="button" id="tvstop">✕ قطع پخش</button></div>'+
+ host.innerHTML='<div class="dayhead">📺 بزن رو کانال ← <b>بزرگ/افقی</b> پخش می‌شه. تو تمام‌صفحه: <b>↔ بکش</b> = کانالِ بعدی/قبلی · <b>تپ</b> = نوارِ دکمه‌ها (⏮ ⏭ کانال، ⏸ مکث، 🔊 صدا) · ✕ = کوچیک. بیرونِ تمام‌صفحه <b>🔳 شناور</b> هم داری.</div>'+
+   '<div class="tvwrap" id="tvwrap"><video id="tvvideo" playsinline controls></video><iframe id="tvframe" src="about:blank" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="origin"></iframe><div class="tvhint" id="tvhint">↔ بکش: کانالِ بعدی/قبلی · تپ: دکمه‌ها</div><div class="tvover" id="tvover"></div><div class="tvctrl" id="tvctrl"><button type="button" id="tvprev" aria-label="کانالِ قبلی">⏮</button><button type="button" id="tvplay" aria-label="مکث">⏸</button><span id="tvname"></span><button type="button" id="tvmute" aria-label="قطعِ صدا">🔊</button><button type="button" id="tvnext" aria-label="کانالِ بعدی">⏭</button></div><button type="button" class="tvclose" id="tvclose" aria-label="بستن" title="بستن">✕</button></div>'+
+   '<div class="tvbar" id="tvbar"><button type="button" class="tvfull" id="tvfull">⛶ تمام‌صفحه</button><button type="button" id="tvmute2" aria-label="قطعِ صدا">🔊</button><a id="tvfb" href="#" target="_blank" rel="noopener" style="display:none;background:#3a2f14;border-color:#7a5a2a;color:#ffcf66">▶ پلیرِ اصلی</a><button type="button" id="tvpip">🔳 شناور</button><button type="button" id="tvstop">✕ قطع پخش</button></div>'+
    '<div class="tvgrid">'+CH.map((ch,i)=>'<button type="button" class="tvch" data-i="'+i+'"><div class="tn">'+ch.n+'</div><div class="tc">'+ch.c+'</div></button>').join('')+'</div>'+
    '<div class="tvnote">🔗 پخش از پلیرِ رسمیِ خودِ کانال‌هاست. 🎬 کافه‌فیلم و انقلابِ ملی استریمِ مستقیمِ رایگانن و گاهی چند دقیقه لوس/قطع می‌شن — اون‌وقت دکمه‌ی <b style="color:#ffcf66">▶ پلیرِ اصلی</b> ظاهر می‌شه که تو تبِ جدا بازش می‌کنه. کانالِ دیگه‌ای خواستی، بگو.</div>';
  // 🎵 موزیک — پلی‌لیست‌های اسپاتیفای (آی‌دی‌ها با oEmbed خودِ اسپاتیفای چک شده). لینکِ open.spotify.com رو آیفون مستقیم تو اپِ اسپاتیفای باز می‌کنه:
@@ -1900,15 +1908,49 @@ const API='https://tamrin-api.arichoana.workers.dev', APPKEY='bfk-arman-7q2m9x4t
  let curCh=null, curBtn=null, stallI=null, stallN=0, lastCT=0, healN=0;         // 🩺 خوددرمانیِ پخشِ یخ‌زده
  function ensureHls(){ if(window.Hls) return Promise.resolve(true); if(hlsP) return hlsP;   // hls.js فقط اولین بارِ TV لود می‌شه
    hlsP=new Promise(res=>{ const s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js'; s.onload=()=>res(true); s.onerror=()=>res(false); document.head.appendChild(s); }); return hlsP; }
- function showFrame(){ vid.style.display='none'; fr.style.display='block'; wrap.classList.add('yt'); }   // ۲۹.۱۱: یوتیوب → لایه‌ی سواپ برداشته می‌شه تا دکمه‌ی پخشِ خودِ یوتیوب رو آیفون زده شه
- function showVid(){ fr.style.display='none'; vid.style.display='block'; wrap.classList.remove('yt'); }
+ function showFrame(){ vid.style.display='none'; fr.style.display='block'; wrap.classList.remove('aud'); wrap.classList.add('yt'); }   // ۲۹.۱۱: یوتیوب → تا پخش نشده لایه‌ی سواپ نیست که دکمه‌ی پخشِ خودِ یوتیوب رو آیفون زده شه
+ function showVid(){ fr.style.display='none'; vid.style.display='block'; wrap.classList.remove('yt','aud'); }
+ // 🔊 صدا و مکث برای همه‌ی کانال‌ها (آرمان ۲۷.۱۲ #752). userMute = فقط خواستِ خودش و با عوض شدنِ کانال می‌مونه؛ آیکون همیشه حالِ واقعیِ پلیره
+ const muteB=[document.getElementById('tvmute'),document.getElementById('tvmute2')], playB=document.getElementById('tvplay');
+ let userMute=false, needTap=false, pausedAt=0, yt=null, ytT=null;             // yt = حالِ پلیرِ یوتیوب {st,muted,try}
+ const isYt=()=>fr.style.display==='block';
+ function icons(){ const m=isYt()?(yt&&yt.muted!=null?yt.muted:userMute):vid.muted, p=isYt()?!(yt&&(yt.st===1||yt.st===3)):vid.paused;
+   muteB.forEach(b=>{ b.textContent=m?'🔇':'🔊'; b.classList.toggle('off',m); b.setAttribute('aria-label',m?'وصلِ صدا':'قطعِ صدا'); });
+   playB.textContent=p?'▶️':'⏸'; playB.setAttribute('aria-label',p?'پخش':'مکث'); }
+ function ytCmd(f,a){ try{ fr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[],id:1,channel:'widget'}),'https://www.youtube-nocookie.com'); }catch(e){} }
+ function toggleMute(){
+   if(isYt()){ userMute=!(yt&&yt.muted!=null?yt.muted:userMute); ytCmd(userMute?'mute':'unMute'); if(yt) yt.muted=userMute; }
+   else { userMute=!vid.muted; vid.muted=userMute; if(!userMute&&needTap){ needTap=false; if(curCh&&curBtn) curBtn.querySelector('.tc').textContent=curCh.c; } if(!userMute&&!pausedAt&&vid.paused) vid.play().catch(()=>{}); }
+   icons(); if(wrap.classList.contains('fs')) flashCtrl(); }
+ function togglePlay(){
+   if(isYt()){ if(yt) ytCmd(yt.st===1||yt.st===3?'pauseVideo':'playVideo'); }
+   else if(!vid.paused){ pausedAt=Date.now(); vid.pause(); }
+   else { const long=pausedAt&&Date.now()-pausedAt>15000; pausedAt=0; if(long&&curCh&&curBtn) play(curCh,curBtn); else vid.play().catch(()=>{}); }   // پخشِ زنده بعد از مکثِ طولانی: از نو وصل شو، نه از جای قدیمی
+   if(wrap.classList.contains('fs')) flashCtrl(); }
+ ['volumechange','play','pause','playing','emptied'].forEach(e=>vid.addEventListener(e,()=>{ if(!isYt()) icons(); }));
+ vid.addEventListener('playing',()=>wrap.classList.toggle('aud',!isYt()&&vid.videoWidth===0&&curCh&&/رادیو/.test(curCh.n)));   // 📻 تصویر نداره → نوار همیشه پیدا
+ // یوتیوب خودش خبر می‌ده پخش شد / مکث / بی‌صدا / خطا
+ function ytOpen(v){ clearInterval(ytT); yt={st:-1,muted:null,v:v}; fr.src='https://www.youtube-nocookie.com/embed/'+v+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+   const me=yt; let n=0; ytT=setInterval(()=>{ if(yt!==me||me.on||++n>60){ clearInterval(ytT); return; } try{ fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'https://www.youtube-nocookie.com'); }catch(e){} },500); icons(); }
+ function ytClose(){ clearInterval(ytT); yt=null; fr.src='about:blank'; }
+ window.addEventListener('message',e=>{ if(!yt||e.source!==fr.contentWindow||e.origin!=='https://www.youtube-nocookie.com') return;
+   let d=null; try{ d=typeof e.data==='string'?JSON.parse(e.data):e.data; }catch(x){} if(!d||!d.event) return;
+   if(!yt.on){ yt.on=true; ['onStateChange','onError'].forEach(x=>ytCmd('addEventListener',[x])); if(userMute) ytCmd('mute'); }
+   const inf=d.info; let st=null;
+   if(d.event==='onStateChange') st=inf; else if(inf&&typeof inf==='object'){ if(typeof inf.playerState==='number') st=inf.playerState; if(typeof inf.muted==='boolean') yt.muted=inf.muted; }
+   if(d.event==='onError'){ yt.err=inf; const h=curBtn&&curBtn.querySelector('.tc'); if(h) h.textContent='😕 این ویدیو باز نشد. ⏭ بزن یا «▶ پخش نشد؟ تو یوتیوب»'; if(healN<2&&curCh&&curBtn&&/^yt/.test(curCh.m)){ healN++; play(curCh,curBtn); return; } }
+   if(typeof st==='number'&&st!==yt.st){ yt.st=st; if(st===1) healN=0; wrap.classList.toggle('yt',!(st===1||(st===3&&!wrap.classList.contains('yt')))); if(st===1&&wrap.classList.contains('fs')) flashCtrl(); }   // پخش شد → سواپ مثلِ بقیه‌ی کانال‌ها؛ مکث/پایان/خطا → دکمه‌های خودِ یوتیوب آزاد
+   icons(); });
  function killHls(){ if(hls){ try{hls.destroy()}catch(e){} hls=null; } try{ vid.pause(); vid.removeAttribute('src'); vid.load(); }catch(e){} }
- const canNative=!!(wrap.requestFullscreen || wrap.webkitRequestFullscreen);   // آیفون‌سافاری: false (فقط <video> رو تمام‌صفحه می‌کنه، نه div)
+ const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+ const canNative=!IOS && !!(wrap.requestFullscreen || wrap.webkitRequestFullscreen);   // ۲۷.۱۲: تو اپِ آیفون این تابع هست ولی افقی نمی‌کنه و سواپ رو می‌گیره → آیفون همیشه تمام‌صفحه‌ی داخلِ صفحه
  const forcePseudo=()=>{ try{ return localStorage.getItem('ui_tvpseudo')==='1'; }catch(e){ return false; } };   // سوییچِ مخفی: تمام‌صفحه‌ی داخلِ صفحه رو زوری کن
  function pseudoFs(on){                                                          // 📱 تمام‌صفحه‌ی داخلِ صفحه: باکس fixed رو کلِ ویوپورت — سواپِ کانال، نوارِ دکمه‌ها و ✕ همون‌جور کار می‌کنن
-   wrap.classList.toggle('pfs',on); wrap.classList.toggle('fs',on); document.body.classList.toggle('tvpfs',on);
+   wrap.classList.toggle('pfs',on); wrap.classList.toggle('fs',on); document.body.classList.toggle('tvpfs',on); turn(); vid.controls=!on;
    if(on){ hint.classList.add('show'); setTimeout(()=>hint.classList.remove('show'),3500); flashCtrl(); }
    else { ctrl.classList.remove('show'); hint.classList.remove('show'); } }
+ function turn(){ wrap.classList.toggle('rot',wrap.classList.contains('pfs')&&(IOS||forcePseudo())&&window.innerHeight>window.innerWidth); }   // عمودیه → بچرخون
+ window.addEventListener('resize',turn);
  async function goFull(){                                                        // تمام‌صفحه = خودِ باکس (تا لایه‌ی سواپ/کنترلِ خودمون کار کنه)
    if(canNative && !forcePseudo()){
      try{ if(wrap.requestFullscreen) await wrap.requestFullscreen(); else wrap.webkitRequestFullscreen(); }catch(e){ pseudoFs(true); return; }
@@ -1936,14 +1978,14 @@ const API='https://tamrin-api.arichoana.workers.dev', APPKEY='bfk-arman-7q2m9x4t
    if(healN>=4){ const tc=curBtn.querySelector('.tc'); if(tc) tc.textContent='😕 استریم قطع شد'; if(curFb) fbBtn.style.display='inline-block'; return; }
    healN++; const tc=curBtn.querySelector('.tc'); if(tc) tc.textContent='🔄 وصل‌شدنِ دوباره…';
    play(curCh,curBtn); }
- function stop(){ if(wrap.classList.contains('pfs')) pseudoFs(false); fr.src='about:blank'; killHls(); clearTimeout(wd); stopStall(); curCh=null; curBtn=null; healN=0; fbBtn.style.display='none'; wrap.classList.remove('on'); bar.classList.remove('on'); host.querySelectorAll('.tvch').forEach(b=>b.classList.remove('on')); }
+ function stop(){ if(wrap.classList.contains('pfs')) pseudoFs(false); ytClose(); killHls(); userMute=false; needTap=false; pausedAt=0; wrap.classList.remove('aud'); clearTimeout(wd); stopStall(); curCh=null; curBtn=null; healN=0; fbBtn.style.display='none'; wrap.classList.remove('on'); bar.classList.remove('on'); host.querySelectorAll('.tvch').forEach(b=>b.classList.remove('on')); }
  async function play(ch,b){
    try{ document.querySelectorAll('#podaudio,#talkaudio').forEach(a=>{ if(!a.paused) a.pause(); }); }catch(e){}   // 🎧 کانال روشن شد → پادکست‌ها مکث
    host.querySelectorAll('.tvch').forEach(x=>x.classList.toggle('on',x===b));
    curIdx=CH.indexOf(ch); { const nm=document.getElementById('tvname'); if(nm) nm.textContent=ch.n; }
    stopStall(); if(ch!==curCh) healN=0; curCh=ch; curBtn=b;                     // کانالِ نو → شمارنده‌ی درمان از نو
    wrap.classList.add('on'); bar.classList.add('on'); wrap.scrollIntoView({behavior:'smooth',block:'nearest'});
-   killHls(); clearTimeout(wd); fbBtn.style.display='none'; fbBtn.textContent='▶ پلیرِ اصلی'; curFb=null; fr.src='about:blank'; const tc=b.querySelector('.tc');
+   killHls(); clearTimeout(wd); fbBtn.style.display='none'; fbBtn.textContent='▶ پلیرِ اصلی'; curFb=null; ytClose(); needTap=false; pausedAt=0; const tc=b.querySelector('.tc');
    if(ch.m==='ytrand'||ch.m==='ytweek'){ showFrame(); tc.textContent='🎲 در حالِ انتخابِ ویدیو…';   // 🎲 یه ویدیوی مشخص (نه پلی‌لیست) — رو آیفون مطمئن‌تره
      try{
        let L;
@@ -1954,7 +1996,7 @@ const API='https://tamrin-api.arichoana.workers.dev', APPKEY='bfk-arman-7q2m9x4t
        let pool=L;
        if(ch.m==='ytweek'){ const cs=[...new Set(L.map(x=>x.c))]; const c=cs[Math.floor(Math.random()*cs.length)]; pool=L.filter(x=>x.c===c); }   // اول کانالِ رندوم، بعد ویدیو — کانالِ پرکار همه رو نگیره
        let x=pool[Math.floor(Math.random()*pool.length)]; if(pool.length>1&&x.v===ch._last) x=pool.find(y=>y.v!==ch._last)||x; ch._last=x.v;
-       fr.src='https://www.youtube-nocookie.com/embed/'+x.v+'?autoplay=1&playsinline=1&rel=0';
+       ytOpen(x.v);
        const ttl=(x.c?x.c.replace(/\s*\(.*$/,'')+' · ':'')+(x.t||''); tc.textContent=ttl.length>80?ttl.slice(0,78)+'…':ttl;
        curFb='https://www.youtube.com/watch?v='+x.v; fbBtn.href=curFb; fbBtn.textContent='▶ پخش نشد؟ تو یوتیوب'; fbBtn.style.display='inline-block';   // همیشه راهِ یه‌ضربه‌ای به اپِ یوتیوب
      }catch(e){ tc.textContent='❌ نت وصل نشد — دوباره بزن'; }
@@ -1962,10 +2004,10 @@ const API='https://tamrin-api.arichoana.workers.dev', APPKEY='bfk-arman-7q2m9x4t
    if(ch.m==='site'){ showFrame(); fr.src=ch.url; return; }
    if(ch.m==='hls'){ showVid(); tc.textContent='⏳ در حالِ اتصال…'; curFb=ch.fb||null; fbBtn.href=curFb||'#';   // استریمِ مستقیم با hls.js
      // 🔇 آرمان ۱۱.۱۱: «کانال عوض می‌کنم یهو صدا موت می‌شه» — قبلاً اگه play() رد می‌شد بی‌صدا می‌شد و دیگه هیچ‌وقت صدا برنمی‌گشت.
-     vid.muted=false;
-     const playLoud=()=>vid.play().catch(()=>{ vid.muted=true; vid.play().catch(()=>{}); tc.textContent='🔇 بی‌صدا شروع شد — یه بار رو تصویر بزن تا صدا بیاد';
-       wrap.addEventListener('click',function un(){ vid.muted=false; vid.play().catch(()=>{}); tc.textContent=ch.c; },{once:true}); });
-     vid.addEventListener('playing',function _ok(){ vid.removeEventListener('playing',_ok); clearTimeout(wd); fbBtn.style.display='none'; tc.textContent=ch.c; healN=0; startStall(); },{once:true});   // پخش راه افتاد → پزشکِ داخلی روشن + شمارنده صفر
+     vid.muted=userMute; icons();
+     const playLoud=()=>vid.play().catch(e=>{ if(curCh!==ch||(e&&e.name==='AbortError')) return;   // کانال وسطِ وصل شدن عوض شد ≠ «صدا ممنوعه» (قبلاً همین باعث می‌شد کانالِ بعدی بی‌صدا شه)
+       vid.muted=true; needTap=true; vid.play().catch(()=>{}); tc.textContent='🔇 بی‌صدا شروع شد — یه بار رو تصویر بزن تا صدا بیاد'; });
+     vid.onplaying=()=>{ vid.onplaying=null; if(curCh!==ch) return; clearTimeout(wd); fbBtn.style.display='none'; if(!needTap) tc.textContent=ch.c; healN=0; startStall(); };   // پخش راه افتاد → پزشکِ داخلی روشن + شمارنده صفر
      clearTimeout(wd); wd=setTimeout(()=>{ if(vid.videoWidth===0 && vid.readyState<3){ tc.textContent='😕 این استریمِ رایگان الان لوسه'; if(curFb) fbBtn.style.display='inline-block'; } },13000);   // واچ‌داگ: پخش نشد → دکمه‌ی پلیرِ رسمی
      if(vid.canPlayType('application/vnd.apple.mpegurl') && /iPhone|iPad|iPod/.test(navigator.userAgent)){ vid.src=ch.url; playLoud(); return; }   // آیفون: پخشِ خودِ سافاری، همون لحظه‌ی زدن (با صدا)
      await ensureHls();
@@ -1983,38 +2025,40 @@ const API='https://tamrin-api.arichoana.workers.dev', APPKEY='bfk-arman-7q2m9x4t
    showFrame(); tc.textContent='⏳ در حالِ گرفتنِ پخشِ زنده…';                    // یوتیوب: آی‌دیِ لایوِ همین لحظه از Worker
    try{
      const d=await (await fetch(API+'/tv?ch='+ch.id)).json();
-     if(d&&d.videoId){ fr.src='https://www.youtube-nocookie.com/embed/'+d.videoId+'?autoplay=1&playsinline=1'; tc.textContent=ch.c;
+     if(d&&d.videoId){ ytOpen(d.videoId); tc.textContent=ch.c;
        curFb='https://www.youtube.com/watch?v='+d.videoId; fbBtn.href=curFb; fbBtn.textContent='▶ پخش نشد؟ تو یوتیوب'; fbBtn.style.display='inline-block'; }   // آرمان ۱۱.۱۱: تو آیفون گاهی امبد پخش نمی‌کنه → همیشه راهِ یه‌ضربه‌ای به اپِ یوتیوب
      else{ tc.textContent='😕 الان لایو نیست — تو یوتیوب باز می‌کنم'; window.open('https://www.youtube.com/channel/'+ch.id+'/live','_blank'); }
    }catch(e){ tc.textContent='❌ نت وصل نشد — دوباره بزن'; }
  }
+ wrap.addEventListener('click',e=>{ if(needTap&&!e.target.closest('#tvmute')){ needTap=false; vid.muted=userMute; vid.play().catch(()=>{}); if(curCh&&curBtn) curBtn.querySelector('.tc').textContent=curCh.c; } });   // یه شنونده برای همه‌ی کانال‌ها (قبلاً روی هم جمع می‌شدن و دکمه‌ی صدا رو خنثی می‌کردن)
  host.addEventListener('click',ev=>{
    const b=ev.target.closest('.tvch');
    if(b){ const ch=CH[+b.dataset.i]; if(ch.m==='link'){ window.open(ch.url,'_blank'); return; } play(ch,b); goFull(); return; }   // اولش بزرگ؛ دکمه‌ی خروجِ خودِ پلیر → برمی‌گرده به کوچیکِ پرتره
    if(ev.target.closest('#tvfull')){ goFull(); return; }
    if(ev.target.closest('#tvfb')){ if(!curFb) ev.preventDefault(); return; }   // لینکِ واقعی (نه window.open) — تو اپِ هوم‌اسکرینِ آیفون window.open کاری نمی‌کرد
+   if(ev.target.closest('#tvmute2')){ toggleMute(); return; }
    if(ev.target.closest('#tvpip')){ enterPip(); return; }
    if(ev.target.closest('#tvstop')){ stop(); return; }
  });
  // ↔ سواپِ کانال + نوارِ کنترل (فقط تو تمام‌صفحه، رو لایه‌ی شفاف که هم برای ویدیو هم آیفریم کار کنه)
  const cyc=CH.map((c,i)=>i).filter(i=>CH[i].m!=='link');                        // چرخه فقط روی کانالای قابلِ‌پخش‌درجا (نه لینک‌ها)
  function cycle(dir){ if(curIdx<0||!cyc.length) return; let pos=cyc.indexOf(curIdx); if(pos<0) pos=0; const ni=cyc[(pos+dir+cyc.length)%cyc.length]; const btn=host.querySelector('.tvch[data-i="'+ni+'"]'); if(btn) play(CH[ni],btn); flashCtrl(); }
- let ctrlT=null; function flashCtrl(){ ctrl.classList.add('show'); clearTimeout(ctrlT); ctrlT=setTimeout(()=>ctrl.classList.remove('show'),3000); }
+ let ctrlT=null; function flashCtrl(){ ctrl.classList.add('show'); clearTimeout(ctrlT); ctrlT=setTimeout(()=>ctrl.classList.remove('show'),4000); }
  function toggleCtrl(){ if(ctrl.classList.contains('show')) ctrl.classList.remove('show'); else flashCtrl(); }
  let sx=0,sy=0,stt=0,moved=false,lastTouch=0;
  over.addEventListener('touchstart',e=>{ const t=e.changedTouches[0]; sx=t.clientX; sy=t.clientY; stt=Date.now(); moved=false; },{passive:true});
  over.addEventListener('touchmove',e=>{ const t=e.changedTouches[0]; if(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10) moved=true; },{passive:true});
- over.addEventListener('touchend',e=>{ lastTouch=Date.now(); const t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+ over.addEventListener('touchend',e=>{ lastTouch=Date.now(); const t=e.changedTouches[0], vx=t.clientX-sx, vy=t.clientY-sy, rot=wrap.classList.contains('rot'), dx=rot?vy:vx, dy=rot?-vx:vy;   // چرخیده: افقیِ پلیر = عمودیِ گوشی
    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.4){ cycle(dx<0?1:-1); }         // چپ = بعدی، راست = قبلی
    else if(!moved && Date.now()-stt<400){ toggleCtrl(); } });
  over.addEventListener('click',()=>{ if(Date.now()-lastTouch<600) return; toggleCtrl(); });   // موس/دسکتاپ (کلیکِ مصنوعیِ بعدِ تپ نادیده)
  document.getElementById('tvprev').addEventListener('click',()=>cycle(-1));
  document.getElementById('tvnext').addEventListener('click',()=>cycle(1));
  function exitFs(){ if(wrap.classList.contains('pfs')){ pseudoFs(false); return; } try{ if(document.exitFullscreen) document.exitFullscreen(); else if(document.webkitExitFullscreen) document.webkitExitFullscreen(); }catch(e){} }
- document.getElementById('tvexit').addEventListener('click',exitFs);
+ muteB[0].addEventListener('click',toggleMute); playB.addEventListener('click',togglePlay);
  document.getElementById('tvclose').addEventListener('click',exitFs);           // ✕ بستنِ همیشه‌پیدا تو تمام‌صفحه
  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && wrap.classList.contains('pfs')) pseudoFs(false); });   // دسکتاپ: Esc از تمام‌صفحه‌ی داخلِ صفحه درمیاره
- document.addEventListener('fullscreenchange',()=>{ if(wrap.classList.contains('pfs')) return; const fs=(document.fullscreenElement===wrap); wrap.classList.toggle('fs',fs);
+ document.addEventListener('fullscreenchange',()=>{ if(wrap.classList.contains('pfs')) return; const fs=(document.fullscreenElement===wrap); wrap.classList.toggle('fs',fs); vid.controls=!fs;
    if(fs){ hint.classList.add('show'); setTimeout(()=>hint.classList.remove('show'),3500); flashCtrl(); }
    else{ try{ screen.orientation.unlock(); }catch(e){} ctrl.classList.remove('show'); hint.classList.remove('show'); } });
  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{ if(t.dataset.day!=='tv' && (curCh||fr.src!=='about:blank'||hls||!vid.paused)) stop(); }));   // ۱۱.۱۱: پخشِ مستقیمِ آیفون (بی hls.js) هم قطع شه — «صدای کافه فیلم از یه جا میاد»   // رفتی سراغِ تمرین؟ پخش قطع شه که صداش مزاحم نشه
