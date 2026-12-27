@@ -52,6 +52,18 @@ final class AppTest: XCTestCase {
     log("=== TV in the app"); app.launch(); nap(10); tv(app, "t"); app.terminate()
     log("=== TV in Safari"); XCUIDevice.shared.system.open(URL(string: base + "/index.html")!); nap(14); shot("s0_safari"); tv(sf, "s"); sf.terminate(); log("=== TV done")
   }
+  // turn the phone, turn it back, close: three times each in Safari and in the app
+  func closeAfterTurn(_ a: XCUIApplication, _ p: String) {
+    openTV(a)
+    for i in 1...3 { ch(a, "کافه فیلم"); nap(7)
+      if i > 1 { XCUIDevice.shared.orientation = .landscapeLeft; nap(4); XCUIDevice.shared.orientation = .portrait; nap(5) }
+      shot(p + "\(i)a"); btn(a, "بستن"); nap(6); shot(p + "\(i)b"); log("closed \(i)") }
+  }
+  func testB_Close() {
+    continueAfterFailure = true
+    log("=== close in Safari"); XCUIDevice.shared.system.open(URL(string: base + "/index.html")!); nap(14); closeAfterTurn(sf, "cs"); sf.terminate()
+    log("=== close in the app"); app.launch(); nap(12); closeAfterTurn(app, "ca"); log("=== close done")
+  }
   func testApp() {
     continueAfterFailure = true
     addUIInterruptionMonitor(withDescription: "any") { _ in true }
