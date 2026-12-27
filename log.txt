@@ -1,0 +1,143 @@
+15:35:28 === close in Safari
+15:35:49 MISSING T5
+15:35:59 MISSING T5
+15:36:08 MISSING T5
+15:36:16 page false 402x714
+15:36:31 store after 8s bf_days=null bf_serial=null bf_s104c1w=null bf_s104c1r=null bf_done_s104c1=null bf_s104c2w=null bf_s104a1w=null bf_s104a1r=null bf_done_s104a1=null
+15:36:37 api requestFullscreen=false webkit=false orientation.lock=false sw=true
+15:36:38 insets bottom 0 top 0 inner 402x714 ua Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1 rec true mp4 true
+15:36:54 page false 402x714
+15:36:55 insets bottom 0 top 0 inner 402x714 ua Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Mobile/15E148 Safari/604.1 rec true mp4 true
+15:36:57 press T5 (4.0, 66.0, 34.0, 28.0)
+15:36:58 api requestFullscreen=false webkit=false orientation.lock=false sw=true
+15:36:59 store after 8s bf_days=2 bf_serial=104 bf_s104c1w=40 bf_s104c1r=12 bf_done_s104c1=2026-12-26 bf_s104c2w=10 bf_s104a1w=18 bf_s104a1r=8 bf_done_s104a1=2026-12-27
+15:37:03 tv tab open, try 4
+15:37:08 channel کافه فیلم
+15:37:24 MISSING بستن
+15:37:30 closed 1
+15:37:32 channel کافه فیلم
+15:37:53 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊▶️ paused=false muted=false t=0.0 0x0 audio=undefined fsEl=false | ⏳ در حالِ اتصال…
+15:37:59 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=0.0 0x0 audio=undefined fsEl=false | 😕 این استریمِ رایگان الان لوسه
+15:38:02 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=0.0 0x0 audio=undefined fsEl=false | 😕 این استریمِ رایگان الان لوسه
+15:38:03 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=85.4 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:05 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=87.4 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:07 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=89.4 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:09 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=91.4 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:11 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=93.4 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:12 press بستن (348.0, 722.0, 44.0, 44.0)
+15:38:14 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=95.5 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:14 hit touchstart tvclose
+15:38:14 hit touchend tvclose
+15:38:14 hit click tvclose
+15:38:15 tv SAFARI 402x714 [tvwrap on] box 16,55,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=97.5 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:17 tv SAFARI 402x714 [tvwrap on] box 16,55,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=99.5 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:19 tv SAFARI 402x714 [tvwrap on] box 16,55,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=101.6 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:20 closed 2
+15:38:21 tv SAFARI 402x714 [tvwrap on] box 16,55,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=103.6 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:23 channel کافه فیلم
+15:38:23 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=0.0 0x0 audio=undefined fsEl=false | ⏳ در حالِ اتصال…
+15:38:25 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=86.5 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:27 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=88.5 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:29 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=90.5 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:31 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=92.5 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:33 tv SAFARI 874x402 [tvwrap on pfs fs] box 0,0,874,402 کافه فیلم 🔊⏸ paused=false muted=false t=94.5 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:35 tv SAFARI 874x402 [tvwrap on pfs fs] box 0,0,874,402 کافه فیلم 🔊⏸ paused=false muted=false t=96.5 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:37 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=98.5 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:39 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=100.5 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:41 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=102.5 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:43 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=104.5 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:44 press بستن (348.0, 722.0, 44.0, 44.0)
+15:38:45 tv SAFARI 402x714 [tvwrap on pfs fs rot] box 0,0,402,714 کافه فیلم 🔊⏸ paused=false muted=false t=106.6 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:45 hit touchstart tvclose
+15:38:46 hit touchend tvclose
+15:38:46 hit click tvclose
+15:38:47 tv SAFARI 402x714 [tvwrap on] box 16,55,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=108.6 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:49 tv SAFARI 402x714 [tvwrap on] box 16,55,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=110.6 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:51 tv SAFARI 402x714 [tvwrap on] box 16,55,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=112.6 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:38:52 closed 3
+15:38:53 === close in the app
+15:39:52 page false 402x812
+15:39:57 api requestFullscreen=true webkit=true orientation.lock=false sw=false
+15:39:58 page false 402x812
+15:39:59 api requestFullscreen=true webkit=true orientation.lock=false sw=false
+15:40:00 insets bottom 34 top 0 inner 402x812 ua Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) TamrinApp/1.0 rec true mp4 true
+15:40:03 press T5 (4.0, 66.0, 34.0, 28.0)
+15:40:05 store after 8s bf_days=2 bf_serial=104 bf_s104c1w=40 bf_s104c1r=12 bf_done_s104c1=2026-12-26 bf_s104c2w=10 bf_s104a1w=18 bf_s104a1r=8 bf_done_s104a1=2026-12-27
+15:40:07 tv tab open, try 1
+15:40:11 channel کافه فیلم
+15:40:23 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊▶️ paused=false muted=false t=0.0 0x0 audio=undefined fsEl=false | ⏳ در حالِ اتصال…
+15:40:23 press بستن (348.0, 786.0, 44.0, 44.0)
+15:40:26 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=85.1 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:27 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=87.1 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:29 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=89.2 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:29 hit touchstart tvclose
+15:40:29 hit touchend tvclose
+15:40:29 hit click tvclose
+15:40:31 tv APP 402x812 [tvwrap on] box 16,104,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=91.2 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:33 tv APP 402x812 [tvwrap on] box 16,104,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=93.2 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:36 tv APP 402x812 [tvwrap on] box 16,104,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=95.2 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:36 closed 1
+15:40:37 tv APP 402x812 [tvwrap on] box 16,104,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=97.2 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:39 tv APP 402x812 [tvwrap on] box 16,104,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=99.2 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:40 channel کافه فیلم
+15:40:41 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=85.0 0x0 audio=undefined fsEl=false | ⏳ در حالِ اتصال…
+15:40:43 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=86.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:45 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=88.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:47 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=90.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:49 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=92.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:51 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=94.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:57 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=98.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:57 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=96.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:57 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=100.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:40:59 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=102.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:01 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=104.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:03 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=106.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:05 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=108.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:07 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=110.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:09 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=112.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:11 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=114.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:13 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=116.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:15 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=118.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:17 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=120.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:20 tv APP 874x402 [tvwrap on pfs fs rot] box 0,0,874,812 کافه فیلم 🔊⏸ paused=false muted=false t=115.0 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:22 tv APP 874x402 [tvwrap on pfs fs] box 0,0,874,402 کافه فیلم 🔊⏸ paused=false muted=false t=117.0 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:24 tv APP 402x812 [tvwrap on pfs fs] box 472,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=119.1 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:26 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=121.1 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:28 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=123.1 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:30 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=125.1 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:32 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=127.1 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:33 press بستن (348.0, 786.0, 44.0, 44.0)
+15:41:34 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=129.1 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:36 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=131.1 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:38 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=133.1 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:39 hit touchstart tvclose
+15:41:39 hit touchend tvclose
+15:41:39 hit click tvclose
+15:41:40 tv APP 402x812 [tvwrap on] box 16,104,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=135.1 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:42 tv APP 402x812 [tvwrap on] box 16,104,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=137.1 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:44 tv APP 402x812 [tvwrap on] box 16,104,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=139.1 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:45 closed 2
+15:41:46 tv APP 402x812 [tvwrap on] box 16,104,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=141.2 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:47 channel کافه فیلم
+15:41:48 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=0.0 0x0 audio=undefined fsEl=false | ⏳ در حالِ اتصال…
+15:41:50 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=85.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:52 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=87.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:54 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=89.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:56 tv APP 874x402 [tvwrap on pfs fs] box 0,0,874,402 کافه فیلم 🔊⏸ paused=false muted=false t=91.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:41:58 tv APP 874x402 [tvwrap on pfs fs] box 0,0,874,402 کافه فیلم 🔊⏸ paused=false muted=false t=93.9 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:42:01 tv APP 402x812 [tvwrap on pfs fs] box 472,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=96.0 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:42:02 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=98.0 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:42:04 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=100.0 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:42:06 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=102.0 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:42:07 press بستن (348.0, 786.0, 44.0, 44.0)
+15:42:08 tv APP 402x812 [tvwrap on pfs fs rot] box 0,0,402,812 کافه فیلم 🔊⏸ paused=false muted=false t=104.0 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:42:09 hit touchstart tvclose
+15:42:09 hit touchend tvclose
+15:42:09 hit click tvclose
+15:42:10 tv APP 402x812 [tvwrap on] box 16,104,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=106.0 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:42:12 tv APP 402x812 [tvwrap on] box 16,104,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=108.0 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:42:14 tv APP 402x812 [tvwrap on] box 16,104,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=110.0 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:42:15 closed 3
+15:42:15 === close done
+15:42:16 tv APP 402x812 [tvwrap on] box 16,104,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=112.0 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
+15:42:18 tv APP 402x812 [tvwrap on] box 16,104,370,208 کافه فیلم 🔊⏸ paused=false muted=false t=114.0 1280x720 audio=undefined fsEl=false | 🎬 فیلم و سریال · ۲۴/۷
