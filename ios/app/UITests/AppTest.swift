@@ -31,15 +31,17 @@ final class AppTest: XCTestCase {
     if b.waitForExistence(timeout: 3) { log("press \(l) \(b.frame)"); b.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() } else { log("MISSING \(l)") } }
   func at(_ a: XCUIApplication, _ x: Double, _ y: Double) -> XCUICoordinate { a.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)) }
   func drag(_ a: XCUIApplication, _ x: Double, _ y: Double, _ x2: Double, _ y2: Double, _ n: String) { at(a, x, y).press(forDuration: 0.03, thenDragTo: at(a, x2, y2), withVelocity: .fast, thenHoldForDuration: 0); log("drag \(n)") }
+  func openTV(_ a: XCUIApplication) { for i in 1...6 { btn(a, "T5"); if a.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "کافه فیلم")).firstMatch.waitForExistence(timeout: 5) { log("tv tab open, try \(i)"); nap(1); return } } }
   func tv(_ a: XCUIApplication, _ p: String) {
-    btn(a, "T5"); nap(2); ch(a, "کافه فیلم"); nap(9); shot(p + "1_cafe")
+    openTV(a); ch(a, "کافه فیلم"); nap(9); shot(p + "1_cafe")
     drag(a, 0.5, 0.65, 0.5, 0.40, "to the next channel"); nap(8); shot(p + "2_next")
     drag(a, 0.5, 0.40, 0.5, 0.65, "back"); nap(7)
     at(a, 0.5, 0.5).tap(); log("tap on the picture"); nap(1); shot(p + "3_bar"); btn(a, "قطعِ صدا"); nap(3)
     btn(a, "کانالِ بعدی"); nap(7); shot(p + "4_still_muted")
     at(a, 0.5, 0.5).tap(); nap(1); btn(a, "وصلِ صدا"); nap(3); btn(a, "مکث"); nap(3); btn(a, "پخش"); nap(3)
     XCUIDevice.shared.orientation = .landscapeLeft; nap(4); shot(p + "5_turned"); XCUIDevice.shared.orientation = .portrait; nap(4); shot(p + "6_back")
-    btn(a, "بستن"); nap(2); shot(p + "7_small"); btn(a, "T5"); nap(1)
+    btn(a, "بستن"); nap(2); shot(p + "7_small"); btn(a, "قطعِ صدا"); nap(3); btn(a, "وصلِ صدا"); nap(3)
+    openTV(a); ch(a, "ایران اینترنشنال"); nap(8); shot(p + "7b_iran"); for i in 1...3 { drag(a, 0.5, 0.40, 0.5, 0.65, "previous \(i)"); nap(6) }; shot(p + "7c_prev"); btn(a, "بستن"); nap(1); openTV(a)
     ch(a, "رادیو فردا"); nap(8); shot(p + "8_radio"); drag(a, 0.5, 0.65, 0.5, 0.40, "radio to youtube"); nap(14); shot(p + "9_youtube")
     if a.buttons["قطعِ صدا"].firstMatch.exists == false { at(a, 0.5, 0.5).tap(); log("tap on youtube"); nap(6); shot(p + "10_youtube_tap") }
     btn(a, "قطعِ صدا"); nap(3); btn(a, "وصلِ صدا"); nap(3); drag(a, 0.5, 0.65, 0.5, 0.40, "youtube to youtube"); nap(12); shot(p + "11_youtube2")

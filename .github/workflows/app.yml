@@ -68,7 +68,7 @@ jobs:
         run: |
           xcrun simctl bootstatus "$(cut -d' ' -f1 udid.txt)" -b | tail -n 1
           for i in $(seq 1 60); do curl -sf http://localhost:8125/index.html | grep -q ciiphone && break; sleep 1; done
-          cd ios/app && xcodebuild test-without-building -project Tamrin.xcodeproj -scheme Tamrin -destination "id=$(cut -d' ' -f1 ../../udid.txt)" -derivedDataPath /tmp/dd START_URL=http://localhost:8125/index.html > ../../out/xcodebuild.log 2>&1 || true
+          cd ios/app && xcodebuild test-without-building $(git log -1 --format=%s | grep -q '\[tv\]' && echo -only-testing:UITests/AppTest/testA_TV) -project Tamrin.xcodeproj -scheme Tamrin -destination "id=$(cut -d' ' -f1 ../../udid.txt)" -derivedDataPath /tmp/dd START_URL=http://localhost:8125/index.html > ../../out/xcodebuild.log 2>&1 || true
           tail -c 1500 ../../out/xcodebuild.log
       - name: Publish results
         if: always()
