@@ -1178,6 +1178,7 @@ document.querySelectorAll('input[data-k]').forEach(inp=>{
     if(isW) recordHist(kb,v,0,parseFloat(localStorage.getItem('bf_'+kb+'r')));                 // 📈 روندِ وزنه (آپسرتِ امروز) — روندِ جایگزین جداست
     else if(e&&!(e.step>0)) recordHist(kb,v);                                                   // حرکتِ بی‌وزنه (کرانچ): روند از روی تکرار
     else { const w=parseFloat(localStorage.getItem('bf_'+kb+'w')); if(e&&w>0) recordHist(kb,w,v,parseFloat(inp._prev)); } };   // تکرار کنارِ وزنه‌ی همون روز
+  inp._log=logSet;                                                       // تیکِ خودکار و بستنِ اپ هم از همین ثبت می‌کنن
   inp.addEventListener('blur',()=>{ if(inp._typed&&inp.value===inp._prev) logSet(); });      // همون عددِ قبلی رو دوباره زد → مرورگر change نمی‌ده، ولی جلسه‌ی امروزه
   inp.addEventListener('focus',()=>{ inp._typed=false; inp._prev=inp.value; setTimeout(()=>{ try{ if(document.activeElement===inp) inp.select(); }catch(e){} },0); });   // تپِ اول: کلِ عدد هایلایت شه (ادیتِ راحت)؛ تپِ بعدی خودِ مرورگر مکان‌نما می‌ذاره
   inp.addEventListener('change',()=>{                                    // 🤔 پرشِ مشکوک نسبت به رکوردِ قبلی؟ فقط می‌پرسه — چیزی رو خودش پاک نمی‌کنه
@@ -1221,6 +1222,15 @@ document.querySelectorAll('input[data-done]').forEach(cb=>{
   });
 });
 
+// 🩹 حرکتی که تیک خورده و عددش همون روز تایپ شده ولی تو تاریخچه نیست (یا تکرارش جا مونده) → از رو مُهرِ زمانِ خودِ عددها کاملش کن.
+(function(){ try{ let ch=0; const TT=JSON.parse(localStorage.getItem('bf_ts')||'{}')||{}, on=(k,D)=>{ if(!(+TT[k]>0)) return false; const x=new Date(+TT[k]); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')===D; };
+  Object.keys(localStorage).forEach(k=>{ const m=/^bf_(.+)w$/.exec(k); if(!m) return; const kb=m[1], id=kb.split('~')[0], e=META[id], D=localStorage.getItem('bf_done_'+id); if(!e||!(e.step>0)||!D||!on(k,D)) return;
+    const w=parseFloat(localStorage.getItem(k)), rk='bf_'+kb+'r', r=on(rk,D)?parseFloat(localStorage.getItem(rk)):0; if(!(w>0)) return;
+    const h=JSON.parse(localStorage.getItem('bf_'+kb+'h')||'[]')||[], q=h.find(p=>p&&p.d===D);
+    if(q){ if(q.r||!(r>0)||q.w!==w) return; q.r=r; } else { const p={d:D,w:w}; if(r>0) p.r=r; h.push(p); h.sort((a,b)=>a.d<b.d?-1:1); }
+    const hk='bf_'+kb+'h'; localStorage.setItem(hk,JSON.stringify(h)); TT[hk]=Math.max(+TT[hk]||0,+TT[k]||0,r>0?+TT[rk]||0:0)+1; ch=1; });   // مُهر = لحظه‌ی تایپ، نه الان: تاریخچه‌ی تازه‌ترِ دستگاهِ دیگه رو پاک نمی‌کنه
+  if(ch) localStorage.setItem('bf_ts',JSON.stringify(TT)); }catch(err){} })();
+
 // ✅ عددها وارد شد → حرکت خودش تیک می‌خوره (آرمان ۲۷.۱۲: «وقتی جفت عددها رو وارد کردم … تیکش بخوره راحت‌تر می‌شم»).
 // هر دو کادر پُره و لااقل یکی‌ش همین الان تایپ شده → با بیرون اومدن از کادرها، یا ۱٫۲ ثانیه بعدِ تایپِ هر دو. حرکتِ بی‌وزنه: فقط تکرار.
 // تیکی که خودش امروز برداشته، تا فردا خودکار برنمی‌گرده (ui_notick_، فقط رو همین گوشی).
@@ -1228,7 +1238,13 @@ document.querySelectorAll('input[data-done]').forEach(cb=>{
   const boxes=log=>Array.from(log.querySelectorAll('input[data-k]')), suf=i=>i.dataset.k.slice(-1), idOf=log=>boxes(log)[0].dataset.k.slice(0,-1).split('~')[0];
   const need=log=>{ const e=META[idOf(log)]; return boxes(log).filter(i=>!(e&&e.unit==='s')||suf(i)==='w'); };   // ثانیه‌ای (پلانک): فقط زمان لازمه، تکرار نه
   const logOf=t=>(t&&t.matches&&t.matches('.log input[data-k]'))?t.closest('.log'):null;
+  // 🩹 ۲۹.۱۲: تاریخچه فقط با بیرون اومدن از کادر ثبت می‌شد؛ تیکِ خودکار زودتر می‌خوره و گوشی قفل می‌شد → عددِ همون روز جا می‌موند.
+  function keep(log){ const B=boxes(log), kb=B[0].dataset.k.slice(0,-1), miss=!loggedToday(kb), W=B.find(i=>suf(i)==='w'), R=B.find(i=>suf(i)==='r');
+    if(R&&parseFloat(R.value)>0&&(R._typed||miss)) R._log(); if(W&&(W._typed||!loggedToday(kb))) W._log(); }   // تکرار خودش وزنه رو هم می‌نویسه
+  const keepTyped=()=>document.querySelectorAll('.log input[data-k]').forEach(i=>{ if(i._typed) i._log(); });
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') keepTyped(); }); window.addEventListener('pagehide',keepTyped);   // قبل از آپلودِ موقعِ بستن
   function fire(log){ clearTimeout(log._tt); const B=need(log); if(!B.length||B.some(i=>i.disabled||!(parseFloat(i.value)>0))) return;
+    keep(log);
     const id=idOf(log), cb=document.querySelector('input[data-done="'+id+'"]');
     if(!cb||cb.checked||localStorage.getItem('ui_notick_'+id)===today()) return;
     cb.checked=true; cb.dispatchEvent(new Event('change',{bubbles:true}));
