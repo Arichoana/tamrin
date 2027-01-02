@@ -389,7 +389,7 @@
     <h1>برنامه تمرین — Push / Pull / Legs</h1>
     <div class="sub">۳ روز در هفته · مقاومتی · هدف: کات + عضله</div>
     <div class="chips">
-      <span class="chip"><b>۱۷۸</b> سانت</span><span class="chip">الان: <b>۱۰۳</b> کیلو</span><span class="chip">هدف: <b>۸۵</b> (تا فوریه)</span>
+      <span class="chip"><b>۱۷۸</b> سانت</span><span class="chip">الان: <b id="wtchip">۱۰۸</b> کیلو</span><span class="chip">هدف: <b>۸۵</b> (تا فوریه)</span>
       <span class="chip"><b>۴۲</b> سال</span><span class="chip">کسری روزانه: <b>~۹۰۰</b> کالری</span>
       <span class="chip">جلسات کل: <b id="cnt-all">۰</b></span>
     </div>
@@ -664,9 +664,9 @@ function stageScheme(e,st){ const big=isBig(e), sec=e.unit==='s';
   return null; }
 function rndStep(v,step){ return Math.max(step, Math.round(v/step)*step); }
 // 🤝 دستگاهِ کمکی (آرمان ۲۶.۱۰: «دیپ با دستگاه، هرچی وزنه سنگین‌تر بذارم راحت‌تره»): بهترین = کمترین کمک؛ سبک = کمکِ بیشتر.
-// بارِ واقعی = وزنِ بدن − کمک. وزنِ بدن = آخرین وزنِ ثبت‌شده‌ی ۴۵ روزِ اخیر، وگرنه ۱۰۳.
+// بارِ واقعی = وزنِ بدن − کمک. وزنِ بدن = آخرین وزنِ ثبت‌شده‌ی ۴۵ روزِ اخیر، وگرنه ۱۰۸ (وزنِ اعلامیِ خودش، ۰۲.۰۱.۲۰۲۷).
 function isAssist(v){ return /assist|کمکی|dip|دیپ/i.test(((v&&v.en)||'')+' '+((v&&v.n)||'')); }
-function bwKg(){ try{ const L=JSON.parse(localStorage.getItem('bf_wt')||'[]')||[]; const q=L.filter(x=>x&&+x.w>0).sort((a,b)=>a.d<b.d?-1:1).pop(); if(q&&dDiff(q.d,today())<=45) return +q.w; }catch(e){} return 103; }
+function bwKg(){ try{ const L=JSON.parse(localStorage.getItem('bf_wt')||'[]')||[]; const q=L.filter(x=>x&&+x.w>0).sort((a,b)=>a.d<b.d?-1:1).pop(); if(q&&dDiff(q.d,today())<=45) return +q.w; }catch(e){} return 108; }
 // رکوردهای روزهای قبل (امروز حساب نمی‌شه تا وسطِ تمرین 🎯 عوض نشه)
 function pastH(kb){ try{ const T=today(); return (JSON.parse(localStorage.getItem('bf_'+kb+'h')||'[]')||[]).filter(q=>q&&+q.w>0&&q.d<T).sort((a,b)=>a.d<b.d?-1:1); }catch(e){ return []; } }
 function loggedToday(kb){ try{ return (JSON.parse(localStorage.getItem('bf_'+kb+'h')||'[]')||[]).some(q=>q&&q.d===today()); }catch(e){ return false; } }
@@ -1429,6 +1429,7 @@ function toJalali(gy,gm,gd){var g=[0,31,59,90,120,151,181,212,243,273,304,334];v
    bad.forEach(d=>{ const x=xOf(d); s+='<polygon points="'+x.toFixed(1)+','+(H-7)+' '+(x-4).toFixed(1)+','+H+' '+(x+4).toFixed(1)+','+H+'" fill="#ef4444"/>'; });
    document.getElementById('wtsvg').innerHTML=s;
    const lastW=wt.length?(+wt[wt.length-1].w||0):null;
+   { const c=document.getElementById('wtchip'), l=wt[wt.length-1]; if(c&&l&&l.d>='2027-01-02'&&+l.w>0) c.textContent=faNum(+l.w); }   // چیپِ بالای صفحه همیشه آخرین وزنِ ثبت‌شده رو نشون بده
    let st;
    if(lastW!=null){ const lost=(START-lastW), togo=(lastW-GOAL);
      st='<b>شروع:</b> '+faNum(START)+' → <b>الان:</b> '+faNum(lastW)+' kg · <b>کم‌کرده:</b> '+faNum(lost.toFixed(1))+' kg · <b>تا هدف:</b> '+faNum(togo.toFixed(1))+' kg';
